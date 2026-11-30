@@ -19,14 +19,15 @@
       --r:22px; --r-s:14px;
       --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
     }
-    * { box-sizing: border-box }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 12px }
+    *, *::before, *::after { box-sizing: border-box }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 12px; max-width: 100% }
     body {
       margin: 0; background: var(--page); color: var(--dark);
       font-family: var(--font); font-size: 17px; line-height: 1.7;
+      max-width: 100%;
     }
     a { color: var(--orange-ink) }
-    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 18px }
+    .wrap { max-width: 1280px; width: 100%; min-width: 0; margin: 0 auto; padding: 0 18px }
     h1,h2,h3,p,ul,ol,dl { margin: 0 }
     :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 8px }
     .top { padding-top: 20px; padding-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap }
@@ -76,7 +77,7 @@
     details.loc > summary::-webkit-details-marker { display: none }
     details.loc .loc-body { padding: 0 12px 14px }
     .loc-label { font-size: 13px; font-weight: 700; color: var(--brown); margin: 8px 4px 6px }
-    .chips { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px }
+    .chips { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; max-width: 100%; min-width: 0 }
     .chip {
       appearance: none; cursor: pointer; border-radius: 999px;
       background: var(--white); border: 1.5px solid var(--line);
@@ -89,11 +90,13 @@
     .board {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px; margin: 18px 0 32px; align-items: start;
+      width: 100%; max-width: 100%; min-width: 0;
     }
     .col, .pin-ra-tien, .pin-moi, .nhom-ra-tien {
       background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 12px;
       box-shadow: var(--shadow-s); min-height: 72px;
       scroll-margin-top: 12px;
+      width: 100%; max-width: 100%; min-width: 0;
     }
     .pin-ra-tien {
       border: 2px solid #9B1C1C; background: #FFF8F7; margin: 0 0 16px;
@@ -173,7 +176,7 @@
     .badge.loai-cu { background: #F0E8E8; color: #6B4A4A }
     .card dd.late { color: var(--late) }
     .need { margin-top: 10px; background: var(--warnbg); border-left: 4px solid var(--orange); border-radius: 10px; padding: 8px 10px; font-size: 14px }
-    .note { margin-top: 8px; font-size: 13px; color: var(--brown) }
+    .note { margin-top: 8px; font-size: 13px; color: var(--brown); overflow-wrap: anywhere; word-break: break-word; white-space: normal; max-width: 100% }
     .links { margin-top: 8px; font-size: 13px; word-break: break-word }
     .links a { font-weight: 600 }
     .path { color: var(--brown); cursor: help }
@@ -288,6 +291,18 @@ details.chi-tiet>summary{
   .wrap{padding-left:18px;padding-right:18px}
 }
 
+    /* Chống tràn ngang trên điện thoại (Lark iPhone, GN-276) */
+    /* Không khóa cuộn dọc: không đặt overflow-x:hidden/clip trên cả html và body. Nội dung đã vừa nên không tràn ngang. */
+    html, body { overflow-x: visible !important; overflow-y: visible !important; max-width: 100% }
+    .card, .stack, section, details, dl, .board, .col, .sec-body, .sec-nav,
+    .pin-ra-tien, .pin-moi, .nhom-ra-tien, article, header, .wrap, .hero, .loc {
+      max-width: 100%; min-width: 0;
+    }
+    img, svg, video, iframe, table { max-width: 100%; height: auto }
+    .card header, .sec-nav, .col-h { flex-wrap: wrap }
+    h3, dd, p, .note, .need, .links, .path, .goc, .lead, .card, li {
+      overflow-wrap: anywhere; word-break: break-word; white-space: normal;
+    }
   </style>
 </head>
 <body id="dau-trang">
@@ -963,10 +978,10 @@ Phát Lộc ảnh còn «Chào jk mkt», đã dặn cắt trạng thái đăng n
   <div class="goc">Mã gốc: t100075</div>
 </article>
 
-<article class="card" id="the-GN-206" data-phong="Quảng cáo Chiến lược &amp; Phản biện" data-cot="dang_lam" data-muc="Làm ngay" data-loai="Việc mới giao" data-ra-tien="không" data-ma="GN-206">
+<article class="card" id="the-GN-206" data-phong="Quảng cáo Chiến lược &amp; Phản biện" data-cot="dang_lam" data-muc="Làm ngay" data-loai="Việc cũ" data-ra-tien="không" data-ma="GN-206">
   <header>
     <span class="ma">GN-206</span>
-    <span class="badge muc-lam-ngay">Làm ngay</span><span class="badge loai-moi">Việc mới giao</span>
+    <span class="badge muc-lam-ngay">Làm ngay</span><span class="badge loai-cu">Việc cũ</span>
   </header>
   <h3>Sửa thư mời quản trị nhóm, chấm lại đạt từ 8 điểm, chỉ gửi khi đã có bộ 12 prompt miễn phí</h3>
   <dl>
@@ -1167,10 +1182,10 @@ Phát Lộc ảnh còn «Chào jk mkt», đã dặn cắt trạng thái đăng n
   <div class="goc">Mã gốc: t2516u</div>
 </article>
 
-<article class="card" id="the-GN-241" data-phong="Điều phối" data-cot="dang_lam" data-muc="Làm ngay" data-loai="Việc mới giao" data-ra-tien="không" data-ma="GN-241">
+<article class="card" id="the-GN-241" data-phong="Điều phối" data-cot="dang_lam" data-muc="Làm ngay" data-loai="Việc cũ" data-ra-tien="không" data-ma="GN-241">
   <header>
     <span class="ma">GN-241</span>
-    <span class="badge muc-lam-ngay">Làm ngay</span><span class="badge loai-moi">Việc mới giao</span>
+    <span class="badge muc-lam-ngay">Làm ngay</span><span class="badge loai-cu">Việc cũ</span>
   </header>
   <h3>Dựng bản sổ việc trên Lark cho nhân viên, cùng 3 cột với bản này</h3>
   <dl>
@@ -2116,10 +2131,10 @@ Nháp hoàn công Tuệ Nhi: Phúc Trí chấm ĐẠT 8,2 trên md5 e0c81a26. Ch
   <div class="goc">Mã gốc: t2517u t2518u</div>
 </article>
 
-<article class="card" id="the-GN-240" data-phong="Điều phối" data-cot="xong" data-muc="Bình thường" data-loai="Việc mới giao" data-ra-tien="không" data-ma="GN-240">
+<article class="card" id="the-GN-240" data-phong="Điều phối" data-cot="xong" data-muc="Bình thường" data-loai="Việc cũ" data-ra-tien="không" data-ma="GN-240">
   <header>
     <span class="ma">GN-240</span>
-    <span class="badge muc-binh-thuong">Bình thường</span><span class="badge loai-moi">Việc mới giao</span><span class="badge ok">Đã xong</span>
+    <span class="badge muc-binh-thuong">Bình thường</span><span class="badge loai-cu">Việc cũ</span><span class="badge ok">Đã xong</span>
   </header>
   <h3>Anh đồng ý hệ tổ chức việc 6 điểm, áp dụng từ 02:05 29/11</h3>
   <dl>
@@ -2134,10 +2149,10 @@ Nháp hoàn công Tuệ Nhi: Phúc Trí chấm ĐẠT 8,2 trên md5 e0c81a26. Ch
   <div class="goc">Mã gốc: t2520u</div>
 </article>
 
-<article class="card" id="the-GN-208" data-phong="Điều phối" data-cot="xong" data-muc="Bình thường" data-loai="Việc mới giao" data-ra-tien="không" data-ma="GN-208">
+<article class="card" id="the-GN-208" data-phong="Điều phối" data-cot="xong" data-muc="Bình thường" data-loai="Việc cũ" data-ra-tien="không" data-ma="GN-208">
   <header>
     <span class="ma">GN-208</span>
-    <span class="badge muc-binh-thuong">Bình thường</span><span class="badge loai-moi">Việc mới giao</span><span class="badge ok">Đã xong</span>
+    <span class="badge muc-binh-thuong">Bình thường</span><span class="badge loai-cu">Việc cũ</span><span class="badge ok">Đã xong</span>
   </header>
   <h3>Dựng sổ việc 3 cột, nhật ký trao đổi theo ngày và mẫu bản tin 08:00 / 17:30</h3>
   <dl>
