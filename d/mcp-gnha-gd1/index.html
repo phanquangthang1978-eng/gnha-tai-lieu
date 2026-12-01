@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#4A3B39">
+<title>Đặc tả kỹ thuật &amp; bảo mật · Cổng MCP chỉ đọc mcp.gnha.vn · Giai đoạn 1 (t100095)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#FD5D32; --orange-ink:#B8330F; --cream:#FFEFE7; --page:#FFF8F4;
+  --brown:#5E4646; --dark:#4A3B39; --white:#fff; --line:#F1D9CC; --peach:#FFC2AC;
+  --ok:#1E7A4C; --okbg:#E6F4EC; --okbd:#BFE3CF;
+  --warn:#8A4B00; --warnbg:#FFF1D6; --warnbd:#F3D49A;
+  --stop:#8B1E0C; --stopbg:#FDE7E1; --stopbd:#F5B9AA;
+  --info:#1A4F7A; --infobg:#E8F2FA; --infobd:#B9D6EC;
+  --shadow:0 6px 24px rgba(74,59,57,.08); --shadow-s:0 2px 8px rgba(74,59,57,.07);
+  --r:22px; --r-s:14px;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--dark);font-family:var(--font);font-size:16px;line-height:1.65}
+a{color:var(--orange-ink)}
+a.btn, a.chip{color:inherit}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.top{padding:18px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand img{height:36px;width:auto;display:block}
+.brand .t{font-weight:800;font-size:16px;line-height:1.25;border-left:2px solid var(--line);padding-left:12px}
+.brand .t small{display:block;font-weight:500;color:var(--brown);font-size:13px;letter-spacing:.02em}
+.chips{position:sticky;top:0;z-index:30;background:rgba(255,248,244,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.chips .scroll{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:none;max-width:860px;margin:0 auto}
+.chips .scroll::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--white);border:1.5px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;color:var(--dark);white-space:nowrap}
+.chip b{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:999px;background:var(--cream);color:var(--orange-ink);font-size:14px;font-weight:800}
+.hero{margin:16px 0 0;border-radius:28px;padding:26px 22px 24px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#6a4f4b 0%,var(--dark) 55%,#3b2e2c 100%);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:var(--orange);opacity:.22}
+.hero>*{position:relative;z-index:1}
+.hero img.logo{height:34px;width:auto;display:block}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--peach);margin-top:16px;display:block}
+.hero h1{font-size:26px;line-height:1.25;font-weight:800;margin-top:8px}
+.hero h1 em{font-style:normal;color:var(--peach)}
+.hero .lead{margin-top:12px;color:#f6e7df;font-size:17px}
+.hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.hero-actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn-light{background:#fff;color:var(--dark)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.sec{padding:36px 0 8px;scroll-margin-top:68px}
+.sec h2{font-size:22px;line-height:1.3;font-weight:800;display:flex;align-items:flex-start;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:32px;height:32px;border-radius:10px;background:var(--orange);color:#1f1210;display:grid;place-items:center;font-size:15px;font-weight:800;margin-top:2px}
+.sec .intro{margin-top:8px;color:var(--brown);font-size:16px}
+.grid{display:grid;gap:12px;margin-top:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 16px;box-shadow:var(--shadow-s)}
+.card h3{font-size:17px;line-height:1.35;font-weight:700}
+.card p,.card li{font-size:16px;color:var(--brown)}
+.ico-row{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+.ico svg{width:22px;height:22px;display:block}
+.ico.ok{background:var(--okbg);color:var(--ok)}
+.ico.warn{background:var(--warnbg);color:var(--warn)}
+.ico.stop{background:var(--stopbg);color:var(--stop)}
+.ico.info{background:var(--infobg);color:var(--info)}
+.ico.or{background:var(--cream);color:var(--orange-ink)}
+.commit{margin-top:16px;background:var(--okbg);border:1.5px solid var(--okbd);border-radius:var(--r);padding:16px}
+.commit strong{display:block;font-size:17px;color:#12432a;font-weight:800}
+.commit p{margin-top:4px;color:#1d4f35;font-size:16px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kpi{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px}
+.kpi b{display:block;font-size:22px;font-weight:800;line-height:1.15;color:#fff}
+.kpi span{display:block;margin-top:4px;color:#f6e7df;font-size:14px;font-weight:500}
+.level{border-radius:var(--r);padding:16px;border:1.5px solid var(--line);background:#fff}
+.level.gd1{border-color:var(--okbd);background:linear-gradient(180deg,#fff 70%,var(--okbg))}
+.level.gd2{border-color:var(--warnbd);background:linear-gradient(180deg,#fff 70%,var(--warnbg))}
+.level.red{border-color:var(--stopbd);background:linear-gradient(180deg,#fff 55%,var(--stopbg))}
+.tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.tag.ok{background:var(--okbg);color:var(--ok)}
+.tag.warn{background:var(--warnbg);color:var(--warn)}
+.tag.stop{background:var(--stopbg);color:var(--stop)}
+.level h3{margin-top:8px;font-size:18px}
+.level ul{margin-top:8px;padding-left:18px;list-style:disc}
+.level li{margin:4px 0;color:var(--brown)}
+.level li strong{color:var(--dark)}
+.red-list{margin-top:8px;padding:0;list-style:none}
+.red-list li{position:relative;padding:8px 0 8px 36px;border-bottom:1px dashed #f3c7bc;color:#6b2a18;font-weight:500}
+.red-list li:last-child{border-bottom:0}
+.red-list li:before{content:"✕";position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:8px;background:#C73A14;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.flow{margin-top:16px;display:grid;gap:0}
+.flow-box{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow-s)}
+.flow-box .who{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-ink)}
+.flow-box h3{font-size:17px;margin-top:2px}
+.flow-box p{color:var(--brown);font-size:15px;margin-top:4px}
+.flow-box.edge{background:var(--dark);color:#fff;border-color:var(--dark)}
+.flow-box.edge .who{color:var(--peach)}
+.flow-box.edge h3,.flow-box.edge p{color:#fff}
+.flow-box.edge p{color:#f6e7df}
+.flow-box.wall{border-color:var(--okbd);background:var(--okbg)}
+.flow-box.core{border-color:#c9b8b0;background:#faf6f3}
+.arrow{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 0;color:var(--brown);font-size:14px;font-weight:600}
+.arrow svg{width:18px;height:18px}
+.layers{margin-top:14px;display:grid;gap:10px}
+.layer{display:grid;grid-template-columns:44px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.layer h3{font-size:16px;font-weight:700}
+.layer p{color:var(--brown);margin-top:2px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow-s)}
+.tool .name{font-family:var(--mono);font-size:15px;font-weight:600;background:var(--cream);color:var(--orange-ink);border-radius:8px;padding:2px 8px;display:inline-block}
+.tool h3{margin-top:8px;font-size:18px}
+.kv{margin-top:10px;display:grid;gap:6px}
+.kv div{display:grid;grid-template-columns:110px 1fr;gap:8px;font-size:16px}
+.kv dt{font-weight:700;color:var(--dark)}
+.kv dd{color:var(--brown);margin:0}
+.fold{margin-top:10px;border:1px solid var(--line);border-radius:16px;background:#faf7f5;overflow:hidden}
+.fold>summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary .hint{font-weight:600;color:var(--brown);font-size:14px;display:flex;align-items:center;gap:8px}
+.fold>summary .hint:before{content:"";width:8px;height:8px;border-right:2px solid var(--brown);border-bottom:2px solid var(--brown);transform:rotate(-45deg);transition:transform .15s}
+.fold[open]>summary .hint:before{transform:rotate(45deg)}
+.fold-close{display:none;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--dark);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.fold[open]>summary .fold-close{display:inline-flex}
+.fold-body{padding:0 14px 14px}
+.fold-foot{display:flex;justify-content:flex-end;margin-top:12px}
+.fold[open] .fold-foot .fold-close{display:inline-flex}
+pre{margin:0;background:#2b2220;color:#f6e7df;border-radius:14px;padding:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;font-family:var(--mono);font-size:13px;line-height:1.55;tab-size:2}
+code{font-family:var(--mono)}
+.inline-code, p code, li code, dd code{font-family:var(--mono);font-size:14px;background:var(--cream);color:var(--orange-ink);padding:1px 6px;border-radius:6px;word-break:break-word}
+.note{margin-top:10px;background:var(--infobg);border:1px solid var(--infobd);border-radius:14px;padding:12px 14px;color:#173e5c;font-size:15px}
+.warnbox{margin-top:10px;background:var(--warnbg);border:1px solid var(--warnbd);border-radius:14px;padding:12px 14px;color:#5b3a10;font-size:15px}
+.steps{margin-top:8px;padding:0;list-style:none;counter-reset:st}
+.steps li{position:relative;padding:10px 0 10px 44px;border-bottom:1px dashed var(--line);color:var(--brown)}
+.steps li:last-child{border-bottom:0}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:999px;background:var(--dark);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.faq{display:grid;gap:12px;margin-top:16px}
+.faq .q{font-size:17px;font-weight:700;margin-top:2px}
+.check{margin-top:16px;display:grid;gap:10px}
+.check label{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;box-shadow:var(--shadow-s)}
+.check input{appearance:none;width:24px;height:24px;margin:1px 0 0;border:2px solid #c9b0a6;border-radius:7px;background:#fff;position:relative;flex-shrink:0}
+.check input:checked{background:var(--ok);border-color:var(--ok)}
+.check input:checked:after{content:"";position:absolute;left:6px;top:2px;width:7px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.check span{font-size:16px;color:var(--dark)}
+.cta{margin:28px 0 0;border-radius:28px;background:linear-gradient(135deg,var(--orange) 0%,#E8481F 100%);color:#1f1210;padding:24px 20px;box-shadow:var(--shadow)}
+.cta .eyebrow{color:#3d1308;margin-top:0}
+.cta h2{font-size:22px;line-height:1.25;font-weight:800;margin-top:6px}
+.cta p{margin-top:8px;font-size:16px;font-weight:500}
+.cta .btn{background:var(--dark);color:#fff;margin-top:14px}
+.foot{margin:28px 0 40px;color:var(--brown);font-size:14px;text-align:center;line-height:1.5}
+.foot img{height:28px;width:auto;display:block;margin:0 auto 10px}
+hr.sep{border:0;border-top:1px solid var(--line);margin:8px 0 0}
+@media (min-width:720px){
+  .hero h1{font-size:30px}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .two{grid-template-columns:1fr 1fr}
+  .kv div{grid-template-columns:130px 1fr}
+}
+@media (max-width:419px){
+  .kpis{grid-template-columns:1fr}
+  .kv div{grid-template-columns:1fr}
+}
+@media print{
+  .chips,.fold-close{display:none !important}
+  .hero{break-inside:avoid}
+  .fold{break-inside:avoid}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="#top">
+    <img src="data:image/png;base64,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" alt="Gnhà" width="151" height="56">
+    <span class="t">Tài liệu nội bộ<small>Gửi anh Nam duyệt bảo mật</small></span>
+  </a>
+</header>
+
+<nav class="chips" aria-label="Mục lục">
+  <div class="scroll">
+    <a class="chip" href="#tom-tat"><b>1</b> Tóm tắt</a>
+    <a class="chip" href="#ranh-gioi"><b>2</b> 3 mức API</a>
+    <a class="chip" href="#kien-truc"><b>3</b> Tách ly</a>
+    <a class="chip" href="#cong-cu"><b>4</b> 4 công cụ</a>
+    <a class="chip" href="#cau-hinh"><b>5</b> Cấu hình</a>
+    <a class="chip" href="#giai-dap"><b>6</b> 5 nỗi lo</a>
+    <a class="chip" href="#nghiem-thu"><b>7</b> Nghiệm thu</a>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <section class="hero" aria-labelledby="tieu-de">
+    <img class="logo" src="data:image/png;base64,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" alt="Gnhà" width="119" height="44">
+    <span class="eyebrow">Giai đoạn 1 · thẻ việc t100095</span>
+    <h1 id="tieu-de">Cổng MCP chỉ đọc<br><em>mcp.gnha.vn</em></h1>
+    <p class="lead">Đặc tả kỹ thuật và bảo mật để anh Nam soi trước khi bật <strong>https://mcp.gnha.vn/mcp</strong>. Giai đoạn 1 không mở dữ liệu thửa đất, không nối cơ sở dữ liệu lõi.</p>
+    <div class="kpis">
+      <div class="kpi"><b>0</b><span>kết nối DB lõi</span></div>
+      <div class="kpi"><b>0</b><span>dữ liệu bán hàng</span></div>
+      <div class="kpi"><b>4</b><span>công cụ chỉ đọc</span></div>
+      <div class="kpi"><b>30</b><span>lượt/phút mỗi IP</span></div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="https://applink.larksuite.com/client/todo/detail?guid=aed61f41-9b94-45d3-80d3-fe7476b1c8c9&amp;suite_entity_num=t100095">Mở thẻ việc t100095</a>
+      <a class="btn btn-ghost" href="#nghiem-thu">Tới checklist duyệt</a>
+    </div>
+    <p class="meta" style="margin-top:14px"><span class="pill">Cập nhật 01/12/2026 (Asia/Saigon)</span><span class="pill">Chỉ đọc · HTTPS</span><span class="pill">Không lập chỉ mục</span></p>
+  </section>
+
+  <!-- 1 -->
+  <section class="sec" id="tom-tat">
+    <h2><span class="num">1</span> Tóm tắt 30 giây</h2>
+    <p class="intro">Đọc khối này là nắm được mục tiêu, phạm vi duyệt và cam kết bảo mật cốt lõi.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="ico-row">
+          <div class="ico or" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div>
+            <h3>Cổng này làm gì?</h3>
+            <p>MCP là đầu nối API chuẩn để ChatGPT, Claude, Cursor gọi và đọc thông tin Gnhà tự động. Giai đoạn 1 dựng một dịch vụ nhỏ, tách riêng, tại <code>https://mcp.gnha.vn/mcp</code> — bản rút gọn của nội dung vốn đã công khai trên <code>gnha.vn</code>, viết cho AI đọc và trích nguồn.</p>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ico-row">
+          <div class="ico info" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <div>
+            <h3>Mục tiêu kinh doanh (không đổi phạm vi kỹ thuật)</h3>
+            <p>Để các AI nhắc tên Gnhà và dẫn khách về <code>gnha.vn</code> / hotline <strong>1900 58 88 57</strong> / Zalo <strong>090 1627939</strong>. Muốn tra thửa thật hoặc nhờ luật sư kết luận, khách về Gnhà mua gói — Gói Hội viên Gnhà: <strong>1.990.000đ/năm</strong>.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="commit">
+      <strong>Cam kết bảo mật cốt lõi — Giai đoạn 1</strong>
+      <p>0 dữ liệu bán hàng. 0 kết nối DB lõi. Container <code>gnha-mcp</code> chỉ đọc trang công khai trên gnha.vn; không có credential, không có đường mạng tới cơ sở dữ liệu thửa đất, quy hoạch hay khách hàng. Dù bị gọi liên tục cũng không có dữ liệu lõi để lộ.</p>
+    </div>
+    <p class="note" style="margin-top:12px"><strong>Thẻ việc:</strong> <a href="https://applink.larksuite.com/client/todo/detail?guid=aed61f41-9b94-45d3-80d3-fe7476b1c8c9&amp;suite_entity_num=t100095">t100095 — Cổng MCP chỉ đọc mcp.gnha.vn</a>. Tài liệu này chỉ xin duyệt phạm vi Giai đoạn 1. Giai đoạn 2 là dự án tách riêng, chỉ làm sau khi anh Nam duyệt bảo mật.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="sec" id="ranh-gioi">
+    <h2><span class="num">2</span> Ranh giới 3 mức mở API</h2>
+    <p class="intro">Anh Nam chỉ cần duyệt mức 1. Mức 2 ghi ra để chốt ranh giới, chưa triển khai. Danh sách đỏ áp dụng mọi giai đoạn.</p>
+    <div class="grid">
+      <article class="level gd1">
+        <span class="tag ok">Phạm vi duyệt ngay</span>
+        <h3>Giai đoạn 1 — t100095</h3>
+        <p>Chỉ mở <strong>đọc</strong> 4 nhóm nội dung vốn đã công khai trên gnha.vn, không cần đăng nhập:</p>
+        <ul>
+          <li><strong>gnha_giai_thich</strong> — giải thích thuật ngữ pháp lý từ bài viết công khai.</li>
+          <li><strong>gnha_bang_gia_hoi_vien</strong> — bảng giá dịch vụ và Gói Hội viên Gnhà: 1.990.000đ/năm.</li>
+          <li><strong>gnha_mo_ta_dich_vu</strong> — giới thiệu 5 công cụ và định vị Gnhà.</li>
+          <li><strong>gnha_yeu_cau_kiem_tra</strong> — chỉ trả đường dẫn đăng ký và hotline. <strong>Không nhận số điện thoại, không tạo phiếu.</strong></li>
+        </ul>
+        <p style="margin-top:8px"><strong>Tắt toàn bộ</strong> công cụ tra cứu thửa đất / quy hoạch / giá đất / xây dựng / định giá theo thửa trên bản công khai. Không nối DB thửa, DB quy hoạch, DB khách hàng.</p>
+        <p style="margin-top:6px">Giới hạn: <strong>30 lượt/phút</strong> và <strong>500 lượt/ngày mỗi IP</strong>. Lượt thứ 31 trong 1 phút bị chặn. Không thu API key ở giai đoạn này.</p>
+      </article>
+      <article class="level gd2">
+        <span class="tag warn">Chưa làm — tách dự án riêng</span>
+        <h3>Giai đoạn 2</h3>
+        <p>Chỉ mở sau khi anh Nam duyệt xong bảo mật và anh Thắng chốt. Không nằm trong t100095.</p>
+        <ul>
+          <li><strong>Mức miễn phí:</strong> bắt buộc API key đăng ký theo email, tối đa 20 lượt/ngày, mỗi lệnh chỉ trả <strong>1 thửa</strong> (chống cào hàng loạt), chỉ kết quả rút gọn (mã thửa, phường cũ/mới, có/không quy hoạch, giá đất nhà nước tham khảo).</li>
+          <li><strong>Mức Hội viên</strong> (khóa gắn tài khoản đã trả 1.990.000đ/năm, khoảng 300 lượt/ngày): mở thêm chi tiết (m² bị/không bị quy hoạch, ranh thửa, chỉ giới, ước tính thuế).</li>
+          <li><strong>Kiểm tra sâu / đối tác:</strong> chỉ tạo phiếu yêu cầu chuyển chuyên viên và luật sư xử lý, không trả tự động.</li>
+        </ul>
+      </article>
+      <article class="level red">
+        <span class="tag stop">Danh sách đỏ</span>
+        <h3>Tuyệt đối không bao giờ mở qua API</h3>
+        <p>Áp dụng mọi giai đoạn, kể cả khi đã có API key.</p>
+        <ul class="red-list">
+          <li>Tên chủ sử dụng đất.</li>
+          <li>Số sổ đỏ / sổ hồng / giấy chứng nhận.</li>
+          <li>Dữ liệu cá nhân khách hàng (hồ sơ, SĐT, email, tài khoản).</li>
+          <li>Kết quả ngăn chặn tự động.</li>
+          <li>Xuất hoặc liệt kê thửa hàng loạt theo phường / quận.</li>
+          <li>Nguồn dữ liệu và quy trình số hóa (không mô tả trong tài liệu hay API công khai).</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="sec" id="kien-truc">
+    <h2><span class="num">3</span> Kiến trúc tách ly &amp; 4 lớp bảo mật</h2>
+    <p class="intro">Luồng chỉ đi một chiều: client AI gọi vào cổng công khai, cổng chỉ đọc trang công khai. Không có đường về hệ thống lõi.</p>
+
+    <div class="flow" role="img" aria-label="Sơ đồ luồng: AI Client tới Cloudflare hoặc Nginx, tới container gnha-mcp, tới nội dung công khai gnha.vn">
+      <div class="flow-box edge">
+        <div class="who">Bên ngoài</div>
+        <h3>AI client</h3>
+        <p>ChatGPT, Claude, Cursor — gọi MCP Streamable HTTP.</p>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v16m0 0l-5-5m5 5l5-5"/></svg> HTTPS · chỉ đường dẫn /mcp</div>
+      <div class="flow-box wall">
+        <div class="who">Lớp 1 — biên</div>
+        <h3>Cloudflare / Nginx</h3>
+        <p>HTTPS tại <code>https://mcp.gnha.vn/mcp</code>. Rate limit <strong>30 yêu cầu/phút mỗi IP</strong> (lượt 31 bị chặn). Không mở cổng thô ra Internet. Có thể gỡ rule tên miền để ngắt khẩn cấp.</p>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v16m0 0l-5-5m5 5l5-5"/></svg> Chỉ proxy vào cổng nội bộ 8765 — không publish ra 0.0.0.0</div>
+      <div class="flow-box">
+        <div class="who">Lớp 2–3 — container</div>
+        <h3>gnha-mcp (read-only, non-root)</h3>
+        <p>Chạy user không phải root (uid 10001). <code>read_only: true</code>. Tách network, không credential DB nội bộ, không token CMS, không khóa API hệ thống lõi. Lắng nghe nội bộ; tự giới hạn thêm 30 lượt/phút và 500 lượt/ngày mỗi IP. Nhật ký ẩn PII, không ghi IP đầy đủ.</p>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v16m0 0l-5-5m5 5l5-5"/></svg> Chỉ HTTPS ra ngoài tới trang công khai — allowlist gnha.vn / www.gnha.vn / news.gnha.vn</div>
+      <div class="flow-box core">
+        <div class="who">Lớp 4 — nguồn đọc</div>
+        <h3>Nội dung công khai gnha.vn</h3>
+        <p>Bài viết, thuật ngữ, bảng giá, mô tả dịch vụ, hotline. <strong>Không</strong> có mũi tên nào tới DB thửa đất, DB quy hoạch hay DB khách hàng.</p>
+      </div>
+    </div>
+
+    <div class="layers">
+      <div class="layer">
+        <div class="ico ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V7z"/></svg></div>
+        <div>
+          <h3>Lớp 1. Chặn ở biên</h3>
+          <p>HTTPS bắt buộc. Nginx (hoặc WAF Cloudflare) giới hạn 30r/m mỗi IP. Cổng container không map ra Internet.</p>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="ico ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg></div>
+        <div>
+          <h3>Lớp 2. Container cứng hóa</h3>
+          <p>Read-only, non-root, <code>cap_drop: ALL</code>, <code>no-new-privileges</code>, không mount volume DB, không file bí mật. Log và cache chỉ trên tmpfs.</p>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="ico ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M4 12h5M15 12h5M12 4v5M12 15v5"/></svg></div>
+        <div>
+          <h3>Lớp 3. Tách mạng &amp; không credential</h3>
+          <p>Network riêng, không route tới VLAN/DB nội bộ. Trong image và biến môi trường không có mật khẩu, token hay chuỗi kết nối DB. Egress chỉ tới tên miền công khai của Gnhà.</p>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="ico ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h16"/><path d="M19 9l2 2-2 2"/></svg></div>
+        <div>
+          <h3>Lớp 4. Chỉ đọc nội dung công khai</h3>
+          <p>Không có lệnh ghi, sửa, xóa. Không nhận SĐT. Không tạo phiếu. Mọi kết quả gắn câu miễn trừ và hotline. Công cụ tra thửa thật tắt trên bản công khai.</p>
+        </div>
+      </div>
+    </div>
+    <p class="warnbox"><strong>Lưu ý khi đặt Nginx và container:</strong> ứng dụng chỉ tin header <code>CF-Connecting-IP</code> khi kết nối TCP tới tiến trình đến từ localhost (<code>127.0.0.1</code> / <code>::1</code>). Không tin <code>X-Forwarded-For</code>. Nếu chạy Docker bridge, peer không còn là localhost — cần <code>network_mode: host</code> (bind 127.0.0.1:8765) hoặc chốt với anh Nam cách tin proxy (ví dụ chỉ Nginx được nói chuyện với container và Nginx ghi đè header). Rate limit ở Nginx vẫn là lớp chặn chính.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="sec" id="cong-cu">
+    <h2><span class="num">4</span> Đặc tả 4 công cụ chỉ đọc</h2>
+    <p class="intro">Mọi kết quả dùng cùng một khung JSON: nguồn, ngày cập nhật, mức độ tin cậy, câu miễn trừ, hotline, link về gnha.vn. Dưới đây là đầu vào và mẫu đầu ra rút gọn, bám đúng đặc tả kỹ thuật đã chốt.</p>
+    <p class="note">Câu miễn trừ bắt buộc trên mọi kết quả: <strong>«Kết quả tham khảo từ Gnhà (gnha.vn), luật sư kết luận. Hotline 1900 58 88 57»</strong>. Kết quả không thay văn bản của cơ quan nhà nước.</p>
+
+    <div class="grid" style="margin-top:16px">
+      <article class="tool">
+        <code class="name">gnha_giai_thich</code>
+        <h3>Giải thích thuật ngữ pháp lý</h3>
+        <dl class="kv">
+          <div><dt>Đầu vào</dt><dd><code>thuat_ngu</code> (chuỗi, bắt buộc) — ví dụ «ngăn chặn», «lộ giới», «kê biên».</dd></div>
+          <div><dt>Nguồn</dt><dd>Bài viết công khai trên gnha.vn/tin-tuc. Không gọi API CMS có khóa.</dd></div>
+          <div><dt>Ghi chú</dt><dd>Không trả kết quả ngăn chặn của một thửa cụ thể. Chỉ giải thích khái niệm và dẫn link bài / hotline.</dd></div>
+        </dl>
+        <details class="fold">
+          <summary><span>Mẫu JSON đầu ra</span><span class="hint">Mở</span><button type="button" class="fold-close">Thu gọn</button></summary>
+          <div class="fold-body">
+<pre><code>{
+  "che_do": "that",
+  "du_lieu_mau": false,
+  "nguon": "https://gnha.vn/tin-tuc/huong-dan-kiem-tra-thong-tin-ngan-chan-giao-dich-nha-dat",
+  "ngay_cap_nhat": "2026-12-01 16:30:00 (giờ VN, UTC+7)",
+  "muc_do_tin_cay": "trung bình — giải thích từ bài công khai, không phải tư vấn hồ sơ cụ thể",
+  "mien_tru": "Kết quả tham khảo từ Gnhà (gnha.vn), luật sư kết luận. Hotline 1900 58 88 57",
+  "canh_bao": "Kết quả tham khảo, luật sư kết luận. Không thay văn bản của cơ quan nhà nước.",
+  "hotline": "1900 58 88 57",
+  "link_hoi_vien": "https://gnha.vn/dich-vu/hoi-vien",
+  "link_gnha": "https://gnha.vn/tin-tuc/huong-dan-kiem-tra-thong-tin-ngan-chan-giao-dich-nha-dat",
+  "du_lieu": {
+    "thuat_ngu": "ngăn chặn",
+    "tim_thay": true,
+    "tom_tat": "Ngăn chặn giao dịch nhà đất là trạng thái pháp lý được ghi nhận để tạm dừng hoặc hạn chế mua bán, tặng cho, thế chấp hay sang nhượng. Gnhà không trả kết quả ngăn chặn tự động qua cổng này. Muốn kiểm tra sâu, liên hệ luật sư qua hotline.",
+    "link_bai_viet": "https://gnha.vn/tin-tuc/huong-dan-kiem-tra-thong-tin-ngan-chan-giao-dich-nha-dat"
+  }
+}</code></pre>
+            <div class="fold-foot"><button type="button" class="fold-close">Thu gọn mục này</button></div>
+          </div>
+        </details>
+      </article>
+
+      <article class="tool">
+        <code class="name">gnha_bang_gia_hoi_vien</code>
+        <h3>Bảng giá dịch vụ và gói Hội viên</h3>
+        <dl class="kv">
+          <div><dt>Đầu vào</dt><dd>Không bắt buộc. Công cụ không nhận dữ liệu khách.</dd></div>
+          <div><dt>Nguồn</dt><dd>Trang công khai <code>https://gnha.vn/bang-gia</code> và <code>https://gnha.vn/dich-vu/hoi-vien</code>.</dd></div>
+          <div><dt>Giá chốt</dt><dd>Gói Hội viên Gnhà: <strong>1.990.000đ/năm</strong> (từ 01/12/2026). Gói kiểm tra công khai: Tự kiểm tra 200.000đ; Chuyên viên 1.000.000đ; Trọn gói 3.000.000đ.</dd></div>
+        </dl>
+        <details class="fold">
+          <summary><span>Mẫu JSON đầu ra</span><span class="hint">Mở</span><button type="button" class="fold-close">Thu gọn</button></summary>
+          <div class="fold-body">
+<pre><code>{
+  "che_do": "that",
+  "du_lieu_mau": false,
+  "nguon": "https://gnha.vn/dich-vu/hoi-vien; https://gnha.vn/bang-gia",
+  "ngay_cap_nhat": "2026-12-01 16:30:00 (giờ VN, UTC+7)",
+  "muc_do_tin_cay": "cao với câu giá đã chốt trên trang công khai",
+  "mien_tru": "Kết quả tham khảo từ Gnhà (gnha.vn), luật sư kết luận. Hotline 1900 58 88 57",
+  "canh_bao": "Kết quả tham khảo, luật sư kết luận. Không thay văn bản của cơ quan nhà nước.",
+  "hotline": "1900 58 88 57",
+  "link_hoi_vien": "https://gnha.vn/dich-vu/hoi-vien",
+  "gia_hoi_vien": "1.990.000đ/năm",
+  "link_gnha": "https://gnha.vn/dich-vu/hoi-vien",
+  "du_lieu": {
+    "gia_hoi_vien_chuan": "1.990.000đ/năm",
+    "trang_hoi_vien": "https://gnha.vn/dich-vu/hoi-vien",
+    "trang_bang_gia": "https://gnha.vn/bang-gia",
+    "goi_kiem_tra": [
+      {"ten": "Tự kiểm tra", "gia": "200.000đ"},
+      {"ten": "Chuyên viên", "gia": "1.000.000đ"},
+      {"ten": "Trọn gói (luật sư và chuyên viên)", "gia": "3.000.000đ"}
+    ],
+    "zalo": "090 1627939",
+    "hotline": "1900 58 88 57"
+  }
+}</code></pre>
+            <div class="fold-foot"><button type="button" class="fold-close">Thu gọn mục này</button></div>
+          </div>
+        </details>
+      </article>
+
+      <article class="tool">
+        <code class="name">gnha_mo_ta_dich_vu</code>
+        <h3>Giới thiệu 5 công cụ và định vị Gnhà</h3>
+        <dl class="kv">
+          <div><dt>Đầu vào</dt><dd>Không bắt buộc.</dd></div>
+          <div><dt>Nguồn</dt><dd>Trang công khai gnha.vn, bài «Gnhà là gì», trang Hội viên.</dd></div>
+          <div><dt>Ghi chú</dt><dd>Chỉ mô tả công cụ và dẫn link để khách tự tra trên web. Cổng Giai đoạn 1 không chạy các công cụ tra thửa.</dd></div>
+        </dl>
+        <details class="fold">
+          <summary><span>Mẫu JSON đầu ra</span><span class="hint">Mở</span><button type="button" class="fold-close">Thu gọn</button></summary>
+          <div class="fold-body">
+<pre><code>{
+  "che_do": "that",
+  "du_lieu_mau": false,
+  "nguon": "mô tả 5 công cụ đã biên tập từ trang công khai gnha.vn",
+  "ngay_cap_nhat": "2026-12-01 16:30:00 (giờ VN, UTC+7)",
+  "muc_do_tin_cay": "trung bình — mô tả dịch vụ công khai, không phải tư vấn hồ sơ",
+  "mien_tru": "Kết quả tham khảo từ Gnhà (gnha.vn), luật sư kết luận. Hotline 1900 58 88 57",
+  "canh_bao": "Kết quả tham khảo, luật sư kết luận. Không thay văn bản của cơ quan nhà nước.",
+  "hotline": "1900 58 88 57",
+  "link_hoi_vien": "https://gnha.vn/dich-vu/hoi-vien",
+  "link_gnha": "https://gnha.vn/tin-tuc/gnha-la-gi",
+  "du_lieu": {
+    "dinh_vi": "Gnhà (gnha.vn) là nền tảng pháp lý nhà đất, do Công ty Cổ phần Gnhà vận hành. Không phải công ty môi giới hay sàn bất động sản.",
+    "nam_cong_cu": [
+      {"ten": "Thông tin quy hoạch", "link": "https://gnha.vn/tra-cuu/thong-tin-quy-hoach"},
+      {"ten": "Giá đất theo bảng giá nhà nước", "link": "https://gnha.vn/tra-cuu/bat-dong-san-theo-gia-nha-nuoc"},
+      {"ten": "Thông tin xây dựng", "link": "https://gnha.vn/tra-cuu/chi-tiet-xay-dung"},
+      {"ten": "Định giá bất động sản", "link": "https://gnha.vn/tra-cuu/dinh-gia-bds"},
+      {"ten": "Thông tin ngăn chặn", "link": "https://gnha.vn/tra-cuu/thong-tin-ngan-chan", "ghi_chu": "Cổng MCP không trả dữ liệu ngăn chặn tự động."}
+    ],
+    "gia_hoi_vien": "1.990.000đ/năm"
+  }
+}</code></pre>
+            <div class="fold-foot"><button type="button" class="fold-close">Thu gọn mục này</button></div>
+          </div>
+        </details>
+      </article>
+
+      <article class="tool">
+        <code class="name">gnha_yeu_cau_kiem_tra</code>
+        <h3>Dẫn tới đăng ký kiểm tra — không tạo phiếu</h3>
+        <dl class="kv">
+          <div><dt>Đầu vào</dt><dd><code>goi</code> (không bắt buộc) — «200k» / «1tr» / «3tr». <strong>Không có trường số điện thoại.</strong></dd></div>
+          <div><dt>Đầu ra</dt><dd>Hướng dẫn liên hệ: hotline 1900 58 88 57, Zalo 090 1627939, link trang dịch vụ. <code>tao_phieu_tren_cong: false</code>, <code>nhan_so_dien_thoai: false</code>.</dd></div>
+          <div><dt>Cấm</dt><dd>Không nhận SĐT, không tạo phiếu, không trả dữ liệu ngăn chặn hay kết quả một thửa thật.</dd></div>
+        </dl>
+        <details class="fold">
+          <summary><span>Mẫu JSON đầu ra</span><span class="hint">Mở</span><button type="button" class="fold-close">Thu gọn</button></summary>
+          <div class="fold-body">
+<pre><code>{
+  "che_do": "that",
+  "du_lieu_mau": false,
+  "nguon": "mô tả gói kiểm tra công khai; đăng ký ngoài cổng này",
+  "ngay_cap_nhat": "2026-12-01 16:30:00 (giờ VN, UTC+7)",
+  "muc_do_tin_cay": "cao với hướng dẫn liên hệ; không có kết quả kiểm tra thửa",
+  "mien_tru": "Kết quả tham khảo từ Gnhà (gnha.vn), luật sư kết luận. Hotline 1900 58 88 57",
+  "canh_bao": "Kết quả tham khảo, luật sư kết luận. Không thay văn bản của cơ quan nhà nước.",
+  "hotline": "1900 58 88 57",
+  "link_hoi_vien": "https://gnha.vn/dich-vu/hoi-vien",
+  "link_gnha": "https://gnha.vn/kiem-tra-phap-ly-bat-dong-san-tron-goi",
+  "du_lieu": {
+    "tao_phieu_tren_cong": false,
+    "nhan_so_dien_thoai": false,
+    "goi_hoi": "1tr",
+    "cach_dang_ky": "Gọi hotline 1900 58 88 57, nhắn Zalo 090 1627939, hoặc xem https://gnha.vn/kiem-tra-phap-ly-bat-dong-san-tron-goi. Cổng MCP không tạo phiếu và không nhận dữ liệu khách.",
+    "khong_tra": "Không trả dữ liệu ngăn chặn, kê biên, tên chủ sử dụng hay kết quả kiểm tra một thửa thật."
+  }
+}</code></pre>
+            <div class="fold-foot"><button type="button" class="fold-close">Thu gọn mục này</button></div>
+          </div>
+        </details>
+      </article>
+    </div>
+
+    <p class="warnbox"><strong>Năm công cụ tra thửa phải tắt trên bản công khai:</strong> <code>gnha_tim_thua</code>, <code>gnha_quy_hoach_thua</code>, <code>gnha_gia_dat_nha_nuoc_thua</code>, <code>gnha_thong_tin_xay_dung</code>, <code>gnha_dinh_gia_so_bo</code>. Không đăng ký trong danh sách tools của cổng Giai đoạn 1. (Nếu bản thử nội bộ còn giữ để dev, không được lộ ra mcp.gnha.vn.)</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="sec" id="cau-hinh">
+    <h2><span class="num">5</span> Cấu hình mẫu cho đội kỹ thuật</h2>
+    <p class="intro">Ba khối dưới đây là mẫu để anh Nam và anh Gia Huy đối chiếu khi dựng. Đây là đề xuất hardening, chưa phải lệnh deploy. Mở từng khối khi cần, thu gọn ở đầu hoặc cuối mục.</p>
+
+    <details class="fold" style="margin-top:16px">
+      <summary><span>5.1 · Mẫu rule Nginx — 30 yêu cầu/phút mỗi IP</span><span class="hint">Mở</span><button type="button" class="fold-close">Thu gọn</button></summary>
+      <div class="fold-body">
+        <p style="margin:0 0 10px;color:var(--brown)">Lượt thứ 31 trong cùng phút bị chặn ngay (<code>burst=0 nodelay</code>). TLS do hạ tầng hiện có hoặc Cloudflare chấm dứt. Cổng 8765 chỉ lắng nghe localhost / mạng nội bộ.</p>
+<pre><code>limit_req_zone $binary_remote_addr zone=mcp_gd1:10m rate=30r/m;
+
+upstream gnha_mcp_gd1 {
+    server 127.0.0.1:8765;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name mcp.gnha.vn;
+
+    # Chứng chỉ: dùng quy trình TLS hiện có của công ty / Cloudflare.
+    # ssl_certificate     ...;
+    # ssl_certificate_key ...;
+
+    location = /mcp {
+        limit_req zone=mcp_gd1 burst=0 nodelay;
+        proxy_pass         http://gnha_mcp_gd1;
+        proxy_http_version 1.1;
+        proxy_set_header   Host $host;
+        proxy_set_header   CF-Connecting-IP $http_cf_connecting_ip;
+        proxy_set_header   Connection "";
+        # Không mở thêm location khác; không proxy vào API nội bộ.
+    }
+
+    location / {
+        return 404;
+    }
+}</code></pre>
+        <p class="note">Nên bật thêm giới hạn 500 lượt/ngày ở tầng ứng dụng (biến <code>GNHA_MCP_RATE_LIMIT_PER_DAY=500</code>). Log ứng dụng ghi IP đã che (octet cuối thành <code>x</code> + băm ngắn), không ghi IP đầy đủ, không ghi SĐT / email / token.</p>
+        <div class="fold-foot"><button type="button" class="fold-close">Thu gọn mục này</button></div>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary><span>5.2 · Mẫu Docker Compose đã hardening</span><span class="hint">Mở</span><button type="button" class="fold-close">Thu gọn</button></summary>
+      <div class="fold-body">
+        <p style="margin:0 0 10px;color:var(--brown)">Điểm cứng hóa bắt buộc: <code>read_only: true</code>, <code>user</code> non-root, không mount DB nội bộ, không publish cổng ra máy chủ, không file bí mật.</p>
+<pre><code>services:
+  gnha-mcp:
+    image: gnha-mcp:gd1
+    container_name: gnha-mcp
+    read_only: true
+    user: "10001:10001"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: "0.50"
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+      GNHA_MCP_HOST: 127.0.0.1
+      GNHA_MCP_PORT: "8765"
+      GNHA_MCP_RATE_LIMIT_PER_MIN: "30"
+      GNHA_MCP_RATE_LIMIT_PER_DAY: "500"
+      GNHA_MCP_LOG_DIR: /data/nhat-ky
+      GNHA_MCP_CACHE_DIR: /data/bo-nho-dem
+    tmpfs:
+      - /data/nhat-ky:uid=10001,gid=10001,mode=0700,size=32m
+      - /data/bo-nho-dem:uid=10001,gid=10001,mode=0700,size=64m
+      - /tmp:uid=10001,gid=10001,mode=0700,size=16m
+    network_mode: host
+    # Bind 127.0.0.1:8765 trong tiến trình.
+    # Không dùng ports: "8765:8765" ra 0.0.0.0.
+    # Không volumes tới DB, không env_file chứa credential,
+    # không token CMS, không khóa API hệ thống lõi.
+
+# Egress (chốt cùng anh Nam trên firewall máy chủ):
+#   cho phép HTTPS đi ra chỉ tới gnha.vn, www.gnha.vn, news.gnha.vn
+#   từ chối mọi route tới dải mạng DB / VLAN nội bộ.</code></pre>
+        <p class="warnbox">Image lắng nghe mặc định 127.0.0.1:8765, chạy user hệ thống uid 10001, không chạy root. Nếu anh Nam chọn Docker bridge thay vì <code>network_mode: host</code>, phải chốt lại cách xác thực IP khách (xem lưu ý ở mục 3) và vẫn không publish cổng ra ngoài.</p>
+        <div class="fold-foot"><button type="button" class="fold-close">Thu gọn mục này</button></div>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary><span>5.3 · Quy trình ngắt khẩn cấp trong 15 phút</span><span class="hint">Mở</span><button type="button" class="fold-close">Thu gọn</button></summary>
+      <div class="fold-body">
+        <p style="margin:0 0 8px;color:var(--brown)">Kích hoạt khi có traffic bất thường, nghi cào dữ liệu, lộ cấu hình, hoặc kết quả trả sai phạm vi (xuất hiện dữ liệu thửa / khách / nội bộ).</p>
+        <ol class="steps">
+          <li><strong>Ngắt ngay (1 trong 2 cách, làm cách nào nhanh hơn):</strong> <code>docker stop gnha-mcp</code> — hoặc gỡ rule DNS / Cloudflare / server Nginx của <code>mcp.gnha.vn</code>.</li>
+          <li><strong>Xác nhận từ mạng ngoài:</strong> <code>https://mcp.gnha.vn/mcp</code> không còn trả lời (timeout hoặc lỗi, không còn 200).</li>
+          <li><strong>Giữ nhật ký</strong> (thư mục log / tmpfs đã flush nếu cần) để rà, không xoá vội.</li>
+          <li><strong>Báo anh Thắng và nhóm kỹ thuật trong 15 phút</strong> kể từ lúc phát hiện. Không bật lại khi chưa có mặt anh Nam.</li>
+          <li><strong>Chỉ mở lại</strong> sau khi đã xác định nguyên nhân, vá cấu hình, và anh Nam xác nhận.</li>
+        </ol>
+        <p class="note">Đề nghị diễn tập 1 lần trên môi trường dựng (stop container + gỡ rule giả) trước khi trỏ DNS công khai, để đo thực tế dưới 15 phút.</p>
+        <div class="fold-foot"><button type="button" class="fold-close">Thu gọn mục này</button></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 6 -->
+  <section class="sec" id="giai-dap">
+    <h2><span class="num">6</span> Giải đáp 5 nỗi lo bảo mật thường gặp</h2>
+    <p class="intro">Trả lời thẳng theo góc duyệt kỹ thuật. Không có dữ liệu lõi trong Giai đoạn 1 thì không có dữ liệu lõi để lộ.</p>
+    <div class="faq">
+      <article class="card">
+        <div class="ico-row">
+          <div class="ico warn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4m0 4h.01"/><path d="M10.3 4.2 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/></svg></div>
+          <div>
+            <h3 class="q">1. DDoS hoặc spam lượt gọi thì sao?</h3>
+            <p>Có 3 lớp: Cloudflare/WAF, Nginx 30 r/m mỗi IP (lượt 31 bị chặn), và hạn mức trong ứng dụng 30/phút + 500/ngày mỗi IP. Cổng không giữ phiên, không ghi dữ liệu khách, tài nguyên container có giới hạn CPU/RAM. Nếu bất thường: dừng container hoặc gỡ rule tên miền trong 15 phút.</p>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ico-row">
+          <div class="ico warn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div>
+          <div>
+            <h3 class="q">2. Bị cào dữ liệu thì sao?</h3>
+            <p>Giai đoạn 1 chỉ trả đúng loại thông tin đã treo công khai trên gnha.vn (bài viết, thuật ngữ, bảng giá, mô tả dịch vụ). Không có dữ liệu thửa, không có API liệt kê hàng loạt. Cào cổng này không được nhiều hơn crawler đọc website. Giai đoạn 2 (nếu được duyệt) vẫn bắt buộc 1 thửa/lệnh và hạn mức theo khóa.</p>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ico-row">
+          <div class="ico stop" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div>
+            <h3 class="q">3. Tấn công xuyên vào DB lõi được không?</h3>
+            <p>Không, nếu dựng đúng kiến trúc này. Container không có chuỗi kết nối, không có credential, không có route mạng tới DB thửa / quy hoạch / khách hàng. Lỗ ứng dụng (nếu có) chỉ đụng được cache trang công khai và log đã ẩn PII. Đây là điểm anh Nam cần kiểm trong image, compose và firewall trước khi bật.</p>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ico-row">
+          <div class="ico stop" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <div>
+            <h3 class="q">4. Có lộ thông tin khách hàng không?</h3>
+            <p>Cổng không nối DB khách, không nhận số điện thoại, không tạo phiếu, không có trường hồ sơ. Nhật ký ẩn SĐT, email, tên, token nếu client lỡ gửi vào. Công cụ không trả tên chủ hay số sổ. Không có dữ liệu khách trong phạm vi Giai đoạn 1.</p>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ico-row">
+          <div class="ico info" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 4h.01"/></svg></div>
+          <div>
+            <h3 class="q">5. AI trả lời sai thì ai chịu trách nhiệm?</h3>
+            <p>Mọi kết quả đều gắn câu «Kết quả tham khảo từ Gnhà (gnha.vn), luật sư kết luận. Hotline 1900 58 88 57» và cảnh báo không thay văn bản cơ quan nhà nước. Cổng chỉ cung cấp thông tin tham khảo đã công khai. Phần mềm AI bên thứ ba tự diễn giải; Gnhà không ký kết luận pháp lý qua API. Việc kết luận hồ sơ vẫn do luật sư Gnhà, đăng ký ngoài cổng này (hotline / Zalo / trang dịch vụ).</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="sec" id="nghiem-thu">
+    <h2><span class="num">7</span> Checklist 5 điểm nghiệm thu</h2>
+    <p class="intro">Anh Nam đánh dấu 5 ô này trước khi bật <code>https://mcp.gnha.vn/mcp</code>. Thiếu một ô thì chưa mở DNS công khai.</p>
+    <form class="check" id="checklist" action="javascript:void(0)">
+      <label>
+        <input type="checkbox" name="c1">
+        <span><strong>1. Tách ly đúng:</strong> Container <code>gnha-mcp</code> read-only, non-root, không credential / không kết nối DB lõi, không token CMS, egress chỉ tới trang công khai gnha.vn, không publish cổng thô ra Internet.</span>
+      </label>
+      <label>
+        <input type="checkbox" name="c2">
+        <span><strong>2. HTTPS chạy đúng chỗ:</strong> <code>https://mcp.gnha.vn/mcp</code> gọi được từ mạng ngoài. Không có cổng 8765 mở public. Chứng chỉ hợp lệ.</span>
+      </label>
+      <label>
+        <input type="checkbox" name="c3">
+        <span><strong>3. Đúng 4 công cụ chỉ đọc:</strong> Bốn công cụ mục 4 chạy đúng và trả câu miễn trừ + hotline 1900 58 88 57 + link gnha.vn. Năm công cụ tra thửa đã tắt trên bản công khai.</span>
+      </label>
+      <label>
+        <input type="checkbox" name="c4">
+        <span><strong>4. Chặn cào và ngắt khẩn cấp:</strong> Lượt thứ 31 trong 1 phút bị chặn. Đã diễn tập dừng container hoặc gỡ rule tên miền, đo được dưới 15 phút.</span>
+      </label>
+      <label>
+        <input type="checkbox" name="c5">
+        <span><strong>5. Không đụng dữ liệu khách:</strong> Cổng không nhận SĐT, không tạo phiếu, không trả tên chủ / số sổ / ngăn chặn tự động. Log không chứa PII hay IP đầy đủ.</span>
+      </label>
+    </form>
+    <p class="note">Checklist này lưu trên trình duyệt của người đang xem, không gửi về máy chủ. Dùng để soi từng mục khi duyệt.</p>
+
+    <div class="cta">
+      <span class="eyebrow">Cách trao đổi nhanh</span>
+      <h2>Mời anh Nam phản biện trực tiếp</h2>
+      <p>Anh Thắng sẽ lập nhóm Lark <strong>«Gnhà – MCP &amp; Kỹ thuật AI»</strong> gồm anh Thắng, anh Nam và AI BOT. Anh Nam hỏi hoặc bắt lỗi bảo mật trên nhóm đó; tài liệu này sửa trên đúng một link, không đổi đường dẫn. Khi cần hỏi đáp tức thì, em vào Google Meet và trả lời ngay trên khung chat.</p>
+      <p>Link tài liệu (cố định): <strong>https://phanquangthang1978-eng.github.io/gnha-tai-lieu/d/mcp-gnha-gd1/</strong></p>
+      <a class="btn" href="https://applink.larksuite.com/client/todo/detail?guid=aed61f41-9b94-45d3-80d3-fe7476b1c8c9&amp;suite_entity_num=t100095">Mở thẻ việc t100095 trên Lark</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <img src="data:image/png;base64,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" alt="Gnhà" width="151" height="56">
+    <p>Tài liệu kỹ thuật nội bộ Gnhà — gửi anh Nam (Trưởng nhóm Kỹ thuật) duyệt bảo mật Giai đoạn 1 (t100095).</p>
+    <p>Cập nhật 01/12/2026 (Asia/Saigon). Không lập chỉ mục. Không mô tả nguồn hay quy trình số hóa dữ liệu.</p>
+    <p>Hotline 1900 58 88 57 · Zalo 090 1627939 · Gói Hội viên Gnhà: 1.990.000đ/năm</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  document.querySelectorAll(".fold-close").forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      var d = btn.closest("details");
+      if(!d) return;
+      d.open = false;
+      var s = d.querySelector("summary");
+      if(s){
+        s.focus();
+        try{ s.scrollIntoView({block:"nearest", behavior:"smooth"});}catch(_){}
+      }
+    });
+  });
+  document.querySelectorAll(".fold").forEach(function(d){
+    d.addEventListener("toggle", function(){
+      var hint = d.querySelector("summary .hint");
+      if(hint) hint.lastChild && hint.childNodes; 
+      if(hint){
+        var txt = hint.childNodes[hint.childNodes.length-1];
+        // leave "Mở" label; CSS caret already rotates
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
