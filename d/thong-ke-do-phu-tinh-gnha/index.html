@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <title>Thống kê độ phủ tỉnh trên gnha.vn — nội bộ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+  <style>
+
+    :root {
+      --orange:#FD5D32; --orange-ink:#B8330F; --cream:#FFEFE7; --page:#FFF8F4;
+      --brown:#5E4646; --dark:#4A3B39; --white:#fff; --line:#F1D9CC; --peach:#FFC2AC;
+      --ok:#1E7A4C; --okbg:#E6F4EC; --warn:#8A4B00; --warnbg:#FFF1D6;
+      --late:#9B1C1C; --latebg:#FDECEC;
+      --shadow:0 6px 24px rgba(74,59,57,.08); --shadow-s:0 2px 8px rgba(74,59,57,.07);
+      --r:22px; --r-s:14px;
+      --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 12px; max-width: 100% }
+    body {
+      margin: 0; background: var(--page); color: var(--dark);
+      font-family: var(--font); font-size: 17px; line-height: 1.7;
+      max-width: 100%;
+    }
+    a { color: var(--orange-ink) }
+    .wrap { max-width: 1280px; width: 100%; min-width: 0; margin: 0 auto; padding: 0 18px }
+    h1,h2,h3,p,ul,ol,dl { margin: 0 }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 8px }
+    .top { padding-top: 20px; padding-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap }
+    .brand { display: flex; align-items: center; gap: 14px }
+    .brand img { height: 40px; width: auto; display: block }
+    .brand .t { font-weight: 800; font-size: 16px; line-height: 1.3; border-left: 2px solid var(--line); padding-left: 14px }
+    .brand .t small { display: block; font-weight: 500; color: var(--brown); font-size: 14px }
+    .stamp { background: var(--cream); color: var(--orange-ink); border: 1.5px solid var(--peach); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 13px }
+    .hero {
+      margin: 8px 0 18px; border-radius: 28px; padding: 26px 22px; color: #fff;
+      background: radial-gradient(120% 90% at 100% 0%, #6a4f4b 0%, var(--dark) 55%, #3b2e2c 100%);
+      box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .hero:after { content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%; background:var(--orange); opacity:.22 }
+    .hero > * { position: relative; z-index: 1 }
+    .eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--peach) }
+    .hero h1 { font-size: 30px; line-height: 1.25; font-weight: 800; margin-top: 8px; overflow-wrap: anywhere; white-space: normal }
+    .brand .t { overflow-wrap: anywhere; white-space: normal; min-width: 0 }
+    .hero h1 em { font-style: normal; color: var(--peach) }
+    .hero .lead { margin-top: 12px; color: #f6e7df; font-size: 16px; max-width: 62ch }
+    .bignums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 20px }
+    a.bn {
+      background: #fff; color: var(--dark); border-radius: 18px; padding: 16px 14px;
+      text-decoration: none; display: block; min-height: 92px;
+      border: 1.5px solid transparent;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    a.bn:hover, a.bn:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--peach) }
+    .bn .n { font-size: 32px; font-weight: 800; line-height: 1; color: var(--orange-ink); letter-spacing: -.02em }
+    .bn.cho .n { color: var(--warn) }
+    .bn.ok .n { color: var(--ok) }
+    .bn.tien { background: #FDECEC; border-color: #E8A0A0 }
+    .bn.tien .n { color: #9B1C1C }
+    .bn.moi { background: #E6F4EC; border-color: #B7DCC7 }
+    .bn.moi .n { color: var(--ok) }
+    .bn .l { margin-top: 8px; font-weight: 600; font-size: 13px; line-height: 1.3 }
+    .bn .hint { margin-top: 4px; font-size: 11px; color: var(--brown); font-weight: 500 }
+    details.loc {
+      position: static;
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      margin: 0 0 16px; box-shadow: var(--shadow-s);
+    }
+    details.loc > summary {
+      list-style: none; cursor: pointer; font-weight: 700; font-size: 16px;
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    details.loc > summary::-webkit-details-marker { display: none }
+    details.loc .loc-body { padding: 0 12px 14px }
+    .loc-label { font-size: 13px; font-weight: 700; color: var(--brown); margin: 8px 4px 6px }
+    .chips { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; max-width: 100%; min-width: 0 }
+    .chip {
+      appearance: none; cursor: pointer; border-radius: 999px;
+      background: var(--white); border: 1.5px solid var(--line);
+      padding: 7px 14px; font-weight: 600; font-size: 14px; color: var(--dark);
+      font-family: inherit; flex: 0 0 auto; white-space: nowrap;
+    }
+    .chip small { color: var(--brown); font-weight: 700 }
+    .chip.on { background: var(--orange); border-color: var(--orange); color: #1f1210 }
+    .chip.on small { color: #1f1210 }
+    .board {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px; margin: 18px 0 32px; align-items: start;
+      width: 100%; max-width: 100%; min-width: 0;
+    }
+    .col, .pin-ra-tien, .pin-moi, .nhom-ra-tien {
+      background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 12px;
+      box-shadow: var(--shadow-s); min-height: 72px;
+      scroll-margin-top: 12px;
+      width: 100%; max-width: 100%; min-width: 0;
+    }
+    .pin-ra-tien {
+      border: 2px solid #9B1C1C; background: #FFF8F7; margin: 0 0 16px;
+    }
+    .pin-ra-tien > .col-h h2 { color: #9B1C1C }
+    .pin-ra-tien > .col-h .count, .count-tien {
+      background: #9B1C1C; color: #fff;
+    }
+    .pin-moi { margin: 0 0 8px; border-color: #B7DCC7; background: #f8fbf9 }
+    .pin-moi > .col-h .count, .count-moi { background: var(--okbg); color: var(--ok) }
+    .nhom-ra-tien { margin: 10px 0; border-radius: 16px; background: #fff }
+    .nhom-ra-tien > .col-h h3 { font-size: 16px; font-weight: 800; color: #9B1C1C }
+    .col-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 12px }
+    details.sec-block > summary.col-h {
+      list-style: none; cursor: pointer; padding: 8px 4px 8px 8px;
+    }
+    details.sec-block > summary.col-h::-webkit-details-marker { display: none }
+    details.sec-block > summary.col-h::after {
+      content: "▾"; font-size: 16px; color: var(--brown); margin-left: 8px; flex: 0 0 auto;
+    }
+    details.sec-block:not([open]) > summary.col-h::after { content: "▸" }
+    details.sec-block:not([open]) { padding-bottom: 4px }
+    .col-h h2 { font-size: 18px; font-weight: 800 }
+    .col-h .count {
+      min-width: 32px; height: 32px; border-radius: 999px; display: inline-grid; place-items: center;
+      background: var(--cream); color: var(--orange-ink); font-weight: 800;
+    }
+    .col-cho_anh .col-h .count { background: var(--warnbg); color: var(--warn) }
+    .col-xong .col-h .count { background: var(--okbg); color: var(--ok) }
+    .col-cho_anh { background: #fffdf8 }
+    .col-xong { background: #f8fbf9 }
+    .stack { display: flex; flex-direction: column; gap: 10px }
+    .sec-nav {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin: 4px 0 12px;
+    }
+    .sec-body > .sec-nav:last-of-type { margin: 16px 0 4px }
+    .len-dau {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 18px; min-height: 44px; border-radius: 999px;
+      border: 1.5px solid var(--line); background: #fff;
+      color: var(--dark); font-weight: 700; font-size: 15px; text-decoration: none;
+    }
+    .card {
+      border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 14px 12px;
+      background: #fff;
+    }
+    .card.card-ra-tien { border-color: #E8A0A0; box-shadow: inset 3px 0 0 #9B1C1C }
+    .card.dim { display: none }
+    .card header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
+    .ma {
+      font-weight: 800; font-size: 13px; letter-spacing: .02em;
+      background: var(--dark); color: #fff; border-radius: 999px; padding: 3px 10px;
+    }
+    .badge { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; border-radius: 999px; padding: 3px 8px }
+    .badge.late { background: var(--latebg); color: var(--late) }
+    .badge.ok { background: var(--okbg); color: var(--ok) }
+    .badge.ra-tien { background: #9B1C1C; color: #fff }
+    .card h3 { font-size: 17px; font-weight: 700; margin-top: 8px; line-height: 1.45; overflow-wrap: anywhere; white-space: normal }
+    .card dl { margin-top: 10px; display: grid; gap: 4px; font-size: 14px }
+    .card dt { color: var(--brown); font-weight: 600; display: inline; margin-right: 6px }
+    .card dd { display: inline; margin: 0; font-weight: 600; white-space: normal; overflow-wrap: anywhere }
+    .badge.muc-lam-ngay { background: #FDECEC; color: #9B1C1C }
+    .badge.muc-gap { background: #FFF3B0; color: #7A5C00 }
+    .badge.muc-binh-thuong { background: #E8F1FA; color: #1D4E89 }
+    .badge.muc-co-the-cho { background: #EEEEEE; color: #5E4646 }
+    #chips-muc .chip[data-muc="Làm ngay"] { background:#FDECEC; border-color:#E8A0A0; color:#9B1C1C }
+    #chips-muc .chip[data-muc="Gấp"] { background:#FFF3B0; border-color:#E6D15A; color:#7A5C00 }
+    #chips-muc .chip[data-muc="Bình thường"] { background:#E8F1FA; border-color:#A9C7E6; color:#1D4E89 }
+    #chips-muc .chip[data-muc="Có thể chờ"] { background:#EEEEEE; border-color:#CCCCCC; color:#5E4646 }
+    #chips-muc .chip[data-muc="Làm ngay"].on,
+    #chips-muc .chip[data-muc="Gấp"].on,
+    #chips-muc .chip[data-muc="Bình thường"].on,
+    #chips-muc .chip[data-muc="Có thể chờ"].on { box-shadow:0 0 0 2px #4A3B39 }
+
+    .badge.loai-moi { background: var(--okbg); color: var(--ok) }
+    .badge.loai-cu { background: #F0E8E8; color: #6B4A4A }
+    .card dd.late { color: var(--late) }
+    .need { margin-top: 10px; background: var(--warnbg); border-left: 4px solid var(--orange); border-radius: 10px; padding: 8px 10px; font-size: 14px }
+    .note { margin-top: 8px; font-size: 13px; color: var(--brown); overflow-wrap: anywhere; word-break: break-word; white-space: normal; max-width: 100% }
+    .links { margin-top: 8px; font-size: 13px; word-break: break-word }
+    .links a { font-weight: 600 }
+    .path { color: var(--brown); cursor: help }
+    .goc { margin-top: 8px; font-size: 12px; color: var(--brown) }
+    .empty { color: var(--brown); padding: 12px; font-size: 14px }
+    .footnote { margin: 8px 0 40px; color: var(--brown); font-size: 14px }
+    .footnote details { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px }
+    .footnote summary { cursor: pointer; font-weight: 700 }
+    .footnote ol, .footnote ul { margin: 8px 0 0 1.2em; padding: 0 }
+    footer { border-top: 1px solid var(--line); padding: 18px 0 28px; color: var(--brown); font-size: 13px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+    footer img { height: 28px; width: auto }
+    @media (max-width: 1100px) {
+      .bignums { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 980px) {
+      .board { grid-template-columns: 1fr; }
+      .bignums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bn.moi { grid-column: 1 / -1 }
+      .hero h1 { font-size: 24px }
+      .bn .n { font-size: 28px }
+    }
+    /* Gnhà — đọc dễ trên điện thoại + nút thu gọn cho mọi <details> */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:clip}
+body{font-size:17px;line-height:1.7}
+img,svg,video,iframe,table{max-width:100%;height:auto}
+h1,h2,h3,h4,h5,
+.brand .t,.hero h1,header.top h1,.card h3,summary,.col-h h2{
+  overflow:visible !important;
+  text-overflow:unset !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+.prose,.body,.sec-body,.tomtat,.kmeta,.lead,p.note,.need{
+  max-width:38em;
+}
+.prose p,.body p,.sec-body p,.tomtat p{margin:0.75em 0}
+.prose ul,.body ul,.sec-body ul,.tomtat ul,
+.footnote ul{
+  list-style:disc;
+  padding-left:1.35em;
+  margin:0.6em 0;
+}
+.prose ol,.body ol,.sec-body ol:not(.nl),.tomtat ol,
+.footnote ol{
+  list-style:decimal;
+  padding-left:1.35em;
+  margin:0.6em 0;
+}
+.prose li,.body li,.sec-body li,.tomtat li,.footnote li{
+  margin:0.45em 0;
+  line-height:1.7;
+}
+.body h2,.body h3,.prose h2,.prose h3{
+  background:var(--kem, var(--cream, #FFEFE7));
+  border:1px solid var(--vien, var(--line, #F1D9CC));
+  border-radius:14px;
+  padding:10px 14px;
+  margin:18px 0 10px;
+  font-size:1.05em;
+  line-height:1.4;
+}
+.body h3,.prose h3{background:#fff;border-color:#F1D9CC}
+.block-card,.tomtat{
+  background:#fff;
+  border:1px solid var(--vien, var(--line, #F1D9CC));
+  border-radius:18px;
+  padding:16px 18px;
+  margin:12px 0;
+  box-shadow:0 2px 8px rgba(74,59,57,.07);
+}
+.stat-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.stat-chip{
+  display:inline-flex;flex-direction:column;gap:2px;
+  background:#FFF8F4;border:1px solid #F1D9CC;border-radius:14px;
+  padding:10px 14px;min-width:6.5em;
+}
+.stat-chip .n{font-weight:800;font-size:22px;color:#B8330F;line-height:1.1}
+.stat-chip .l{font-size:13px;color:#5E4646;line-height:1.35}
+details>summary{cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details[open]:not(:has(details[open]))>summary{
+  position:sticky;
+  top:0;
+  z-index:15;
+  background:var(--trang, var(--white, #fff));
+  box-shadow:0 1px 0 var(--vien, var(--line, #F1D9CC));
+}
+.thu-gon{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  margin:16px 0 4px;
+  padding:10px 18px;
+  min-height:44px;
+  border-radius:999px;
+  border:1.5px solid var(--vien, var(--line, #F1D9CC));
+  background:var(--kem, var(--cream, #FFEFE7));
+  color:var(--dam, var(--dark, #4A3B39));
+  font:inherit;font-weight:700;font-size:15px;
+  cursor:pointer;
+}
+.thu-gon:focus-visible{outline:3px solid #FD5D32;outline-offset:3px}
+details.chi-tiet{margin-top:10px;border-top:1px dashed var(--vien, var(--line, #F1D9CC));padding-top:8px}
+details.chi-tiet>summary{
+  list-style:none;font-weight:700;color:#B8330F;padding:8px 0;cursor:pointer;
+}
+.tomtat .dung-khi{margin:0 0 10px}
+.tomtat .dung-khi b{color:#B8330F}
+.name-only{padding:10px 8px;border-top:1px solid var(--vien, var(--line, #F1D9CC));color:var(--nau, #5E4646)}
+@media (max-width:719px){
+  .search,.chips-nav,.filters{position:static !important}
+  .wrap{padding-left:18px;padding-right:18px}
+}
+
+    /* Chống tràn ngang trên điện thoại (Lark iPhone, GN-276) */
+    /* Không khóa cuộn dọc: không đặt overflow-x:hidden/clip trên cả html và body. Nội dung đã vừa nên không tràn ngang. */
+    html, body { overflow-x: visible !important; overflow-y: visible !important; max-width: 100% }
+    .card, .stack, section, details, dl, .board, .col, .sec-body, .sec-nav,
+    .pin-ra-tien, .pin-moi, .nhom-ra-tien, article, header, .wrap, .hero, .loc {
+      max-width: 100%; min-width: 0;
+    }
+    img, svg, video, iframe, table { max-width: 100%; height: auto }
+    .card header, .sec-nav, .col-h { flex-wrap: wrap }
+    h3, dd, p, .note, .need, .links, .path, .goc, .lead, .card, li {
+      overflow-wrap: anywhere; word-break: break-word; white-space: normal;
+    }
+  
+
+    .bignums.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .bignums.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 1100px) {
+      .bignums.six, .bignums.four { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .bignums.six, .bignums.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .bignums .bn.moi { grid-column: auto; }
+    body.view-63 .khung-34 { display: none !important; }
+    body.view-34 .khung-63 { display: none !important; }
+    .sec-body { max-width: none; }
+    .hero .lead { max-width: 62ch; }
+    .marks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .mk {
+      display: inline-flex; align-items: center; gap: 6px;
+      border-radius: 999px; padding: 4px 10px;
+      font-size: 13px; font-weight: 700; line-height: 1.3;
+    }
+    .mk b { font-weight: 800; }
+    .mk-ok { background: var(--okbg); color: var(--ok); }
+    .mk-part { background: var(--warnbg); color: var(--warn); }
+    .mk-no { background: var(--latebg); color: var(--late); }
+    .card header .ma { background: var(--dark); }
+    .box-chua-kiem, .nhat-ky {
+      background: #fff; border: 1px solid var(--line); border-radius: 22px;
+      padding: 16px 18px; margin: 0 0 16px; box-shadow: var(--shadow-s);
+      scroll-margin-top: 12px;
+    }
+    .box-chua-kiem { border-left: 6px solid var(--orange); background: #fffdf8; }
+    .box-chua-kiem h2, .nhat-ky h2 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
+    .box-chua-kiem ul { margin: 0; padding-left: 1.3em; }
+    .box-chua-kiem li { margin: 0.45em 0; }
+    .nhat-ky ol { margin: 0; padding-left: 1.3em; }
+    .nhat-ky li { margin: 0.5em 0; }
+    .nhat-ky .khi { font-weight: 800; color: var(--orange-ink); }
+    .sec-lead { font-size: 14px; color: var(--brown); margin: 0 0 10px; }
+    .card.an { display: none; }
+    details.sec-block.an-muc { display: none; }
+    .sec-g0 { border-color: #B7DCC7; background: #f8fbf9; }
+    .sec-g0 > .col-h .count { background: var(--okbg); color: var(--ok); }
+    .sec-g1 { border-color: #E6D15A; background: #fffdf8; }
+    .sec-g1 > .col-h .count { background: var(--warnbg); color: var(--warn); }
+    .sec-g5 { background: #faf8f7; }
+    
+  </style>
+</head>
+<body id="dau-trang" class="view-63">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <img src="data:image/png;base64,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" alt="Logo Gnhà" width="180" height="80">
+        <div class="t">Thống kê độ phủ tỉnh<small>Nội bộ — chưa đăng công khai</small></div>
+      </div>
+      <div class="stamp">Không chỉ mục tìm kiếm</div>
+    </div>
+    <section class="hero">
+      <div class="eyebrow">Chuẩn TP.HCM · gnha.vn</div>
+      <h1>Độ phủ tỉnh trên <em>gnha.vn</em></h1>
+      <p class="lead">Bấm ô thống kê để nhảy tới đúng nhóm tỉnh. «Đủ» nghĩa là có lớp quy hoạch phủ gần hết tỉnh, bảng giá theo đoạn đường, và dịch vụ đã bật trên web. Theo 34 tỉnh mới: 2 tỉnh đủ. Theo 63 tỉnh cũ: 4 tỉnh đủ. Cập nhật: Thứ Bảy 05/12/2026 14:44 (giờ VN, UTC+7).</p>
+      <div class="bignums six khung-63 khung-63"><a class="bn ok" data-khung="63" data-jump-nhom="g0" href="#muc-du"><div class="n">4</div><div class="l">Đủ như TP.HCM</div><div class="hint">Nhảy tới mục</div></a><a class="bn cho" data-khung="63" data-jump-nhom="g1" href="#muc-thieu-bat"><div class="n">4</div><div class="l">Chỉ thiếu bật dịch vụ</div><div class="hint">Nhảy tới mục</div></a><a class="bn cho" data-khung="63" data-jump-nhom="g2" href="#muc-thieu-gia"><div class="n">3</div><div class="l">Thiếu bảng giá</div><div class="hint">Nhảy tới mục</div></a><a class="bn" data-khung="63" data-jump-nhom="g3" href="#muc-qh-thua"><div class="n">4</div><div class="l">Quy hoạch còn thưa</div><div class="hint">Nhảy tới mục</div></a><a class="bn" data-khung="63" data-jump-nhom="g4" href="#muc-mot-phan"><div class="n">12</div><div class="l">Một phần</div><div class="hint">Nhảy tới mục</div></a><a class="bn" data-khung="63" data-jump-nhom="g5" href="#muc-chua-co"><div class="n">36</div><div class="l">Chưa có gì</div><div class="hint">Nhảy tới mục</div></a></div>
+      <div class="bignums four khung-34 khung-34"><a class="bn ok" data-khung="34" data-jump-nhom="g0" href="#muc34-du"><div class="n">2</div><div class="l">Đủ như TP.HCM</div><div class="hint">Nhảy tới mục</div></a><a class="bn cho" data-khung="34" data-jump-nhom="g1" href="#muc34-thieu-bat"><div class="n">1</div><div class="l">Chỉ thiếu bật dịch vụ</div><div class="hint">Nhảy tới mục</div></a><a class="bn" data-khung="34" data-jump-nhom="g4" href="#muc34-mot-phan"><div class="n">16</div><div class="l">Có một phần</div><div class="hint">Nhảy tới mục</div></a><a class="bn" data-khung="34" data-jump-nhom="g5" href="#muc34-chua-co"><div class="n">15</div><div class="l">Chưa có gì</div><div class="hint">Nhảy tới mục</div></a></div>
+    </section>
+    <details class="loc">
+      <summary><span id="loc-label">Lọc ▾</span></summary>
+      <div class="loc-body">
+        <p class="loc-label">Khung tỉnh</p>
+        <div class="chips" id="chips-khung">
+          <button type="button" class="chip on" data-khung="63">63 tỉnh cũ <small>63</small></button>
+          <button type="button" class="chip" data-khung="34">34 tỉnh mới <small>34</small></button>
+        </div>
+        <p class="loc-label">Tình trạng</p>
+        <div class="chips" id="chips-nhom">
+          <button type="button" class="chip on" data-nhom="*" data-for="all" data-ten="Tất cả">Tất cả</button><button type="button" class="chip" data-nhom="g0" data-for="63" data-ten="Đủ như TP.HCM">Đủ như TP.HCM <small>4</small></button><button type="button" class="chip" data-nhom="g1" data-for="63" data-ten="Chỉ thiếu bật dịch vụ">Chỉ thiếu bật dịch vụ <small>4</small></button><button type="button" class="chip" data-nhom="g2" data-for="63" data-ten="Thiếu bảng giá">Thiếu bảng giá <small>3</small></button><button type="button" class="chip" data-nhom="g3" data-for="63" data-ten="Quy hoạch còn thưa">Quy hoạch còn thưa <small>4</small></button><button type="button" class="chip" data-nhom="g4" data-for="63" data-ten="Một phần">Một phần <small>12</small></button><button type="button" class="chip" data-nhom="g5" data-for="63" data-ten="Chưa có gì">Chưa có gì <small>36</small></button><button type="button" class="chip" data-nhom="g0" data-for="34" data-ten="Đủ như TP.HCM">Đủ như TP.HCM <small>2</small></button><button type="button" class="chip" data-nhom="g1" data-for="34" data-ten="Chỉ thiếu bật dịch vụ">Chỉ thiếu bật dịch vụ <small>1</small></button><button type="button" class="chip" data-nhom="g4" data-for="34" data-ten="Có một phần">Có một phần <small>16</small></button><button type="button" class="chip" data-nhom="g5" data-for="34" data-ten="Chưa có gì">Chưa có gì <small>15</small></button>
+        </div>
+      </div>
+    </details>
+
+    <div class="khung-63">
+      
+<details class="sec-block sec-g0" id="muc-du" data-khung="63" open>
+  <summary class="col-h"><h2>Đủ như TP.HCM</h2><span class="count">4</span></summary>
+  <div class="sec-body">
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+    <p class="sec-lead">Lớp quy hoạch phủ gần hết tỉnh, bảng giá theo đoạn đường, dịch vụ đã bật.</p>
+    <div class="stack">
+
+<article class="card" data-khung="63" data-nhom="g0">
+  <header>
+    <span class="ma">Bà Rịa - Vũng Tàu</span>
+    <span class="badge">Tỉnh mới: Hồ Chí Minh</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-ok"><b>✓</b> Quy hoạch: có</span>
+    <span class="mk mk-ok"><b>✓</b> Bảng giá: có</span>
+    <span class="mk mk-ok"><b>✓</b> Dịch vụ: đã bật</span>
+  </div>
+  <p class="note">44/47 ô mẫu có lớp QH, phủ TB 87% · 145 đường/8 quận-huyện; 8/8 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g0">
+  <header>
+    <span class="ma">Bình Dương</span>
+    <span class="badge">Tỉnh mới: Hồ Chí Minh</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-ok"><b>✓</b> Quy hoạch: có</span>
+    <span class="mk mk-ok"><b>✓</b> Bảng giá: có</span>
+    <span class="mk mk-ok"><b>✓</b> Dịch vụ: đã bật</span>
+  </div>
+  <p class="note">49/49 ô mẫu có lớp QH, phủ TB 92% · 2921 đường/9 quận-huyện; 8/8 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g0">
+  <header>
+    <span class="ma">Hà Nội</span>
+    <span class="badge">Tỉnh mới: Hà Nội</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-ok"><b>✓</b> Quy hoạch: có</span>
+    <span class="mk mk-ok"><b>✓</b> Bảng giá: có</span>
+    <span class="mk mk-ok"><b>✓</b> Dịch vụ: đã bật</span>
+  </div>
+  <p class="note">49/49 ô mẫu có lớp QH, phủ TB 88% · 2457 đường/30 quận-huyện; 8/8 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g0">
+  <header>
+    <span class="ma">Hồ Chí Minh</span>
+    <span class="badge">Tỉnh mới: Hồ Chí Minh</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-ok"><b>✓</b> Quy hoạch: có</span>
+    <span class="mk mk-ok"><b>✓</b> Bảng giá: có</span>
+    <span class="mk mk-ok"><b>✓</b> Dịch vụ: đã bật</span>
+  </div>
+  <p class="note">45/46 ô mẫu có lớp QH, phủ TB 87% · 5919 đường/24 quận-huyện; 8/8 đường mẫu có đoạn giá</p>
+</article>
+    </div>
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+  </div>
+</details>
+<details class="sec-block sec-g1" id="muc-thieu-bat" data-khung="63" open>
+  <summary class="col-h"><h2>Chỉ thiếu bật dịch vụ</h2><span class="count">4</span></summary>
+  <div class="sec-body">
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+    <p class="sec-lead">Quy hoạch và bảng giá đã đủ — triển khai nhanh nhất.</p>
+    <div class="stack">
+
+<article class="card" data-khung="63" data-nhom="g1">
+  <header>
+    <span class="ma">Bình Thuận</span>
+    <span class="badge">Tỉnh mới: Lâm Đồng</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-ok"><b>✓</b> Quy hoạch: có</span>
+    <span class="mk mk-ok"><b>✓</b> Bảng giá: có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">chưa bật dịch vụ (isActive=false) · 47/47 ô mẫu có lớp QH, phủ TB 89% · 1152 đường/10 quận-huyện; 8/8 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g1">
+  <header>
+    <span class="ma">Long An</span>
+    <span class="badge">Tỉnh mới: Tây Ninh</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-ok"><b>✓</b> Quy hoạch: có</span>
+    <span class="mk mk-ok"><b>✓</b> Bảng giá: có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">chưa bật dịch vụ (isActive=false) · 48/48 ô mẫu có lớp QH, phủ TB 94% · 2751 đường/15 quận-huyện; 8/8 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g1">
+  <header>
+    <span class="ma">Tây Ninh</span>
+    <span class="badge">Tỉnh mới: Tây Ninh</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-ok"><b>✓</b> Quy hoạch: có</span>
+    <span class="mk mk-ok"><b>✓</b> Bảng giá: có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">chưa bật dịch vụ (isActive=false) · 48/49 ô mẫu có lớp QH, phủ TB 81% · 485 đường/9 quận-huyện; 8/8 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g1">
+  <header>
+    <span class="ma">Đồng Nai</span>
+    <span class="badge">Tỉnh mới: Đồng Nai</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-ok"><b>✓</b> Quy hoạch: có</span>
+    <span class="mk mk-ok"><b>✓</b> Bảng giá: có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">chưa bật dịch vụ (isActive=false) · 49/49 ô mẫu có lớp QH, phủ TB 95% · 1156 đường/11 quận-huyện; 8/8 đường mẫu có đoạn giá</p>
+</article>
+    </div>
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+  </div>
+</details>
+<details class="sec-block sec-g2" id="muc-thieu-gia" data-khung="63" open>
+  <summary class="col-h"><h2>Thiếu bảng giá</h2><span class="count">3</span></summary>
+  <div class="sec-body">
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+    <p class="sec-lead">Đã có quy hoạch, chưa có bảng giá theo đoạn đường.</p>
+    <div class="stack">
+
+<article class="card" data-khung="63" data-nhom="g2">
+  <header>
+    <span class="ma">Bắc Kạn</span>
+    <span class="badge">Tỉnh mới: Thái Nguyên</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-ok"><b>✓</b> Quy hoạch: có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 41/45 ô mẫu có lớp QH, phủ TB 79% · 0 đường/8 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g2">
+  <header>
+    <span class="ma">Cần Thơ</span>
+    <span class="badge">Tỉnh mới: Cần Thơ</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-ok"><b>✓</b> Quy hoạch: có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 44/44 ô mẫu có lớp QH, phủ TB 96% · 0 đường/9 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g2">
+  <header>
+    <span class="ma">Đồng Tháp</span>
+    <span class="badge">Tỉnh mới: Đồng Tháp</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-ok"><b>✓</b> Quy hoạch: có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 42/46 ô mẫu có lớp QH, phủ TB 85% · 0 đường/12 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+    </div>
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+  </div>
+</details>
+<details class="sec-block sec-g3" id="muc-qh-thua" data-khung="63" open>
+  <summary class="col-h"><h2>Quy hoạch còn thưa</h2><span class="count">4</span></summary>
+  <div class="sec-body">
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+    <p class="sec-lead">Đã bật dịch vụ nhưng lớp quy hoạch chưa phủ hết.</p>
+    <div class="stack">
+
+<article class="card" data-khung="63" data-nhom="g3">
+  <header>
+    <span class="ma">Bình Phước</span>
+    <span class="badge">Tỉnh mới: Đồng Nai</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-ok"><b>✓</b> Bảng giá: có</span>
+    <span class="mk mk-ok"><b>✓</b> Dịch vụ: đã bật</span>
+  </div>
+  <p class="note">lớp quy hoạch chưa phủ hết · 44/49 ô mẫu có lớp QH, phủ TB 57% · 2030 đường/11 quận-huyện; 8/8 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g3">
+  <header>
+    <span class="ma">Bắc Giang</span>
+    <span class="badge">Tỉnh mới: Bắc Ninh</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-ok"><b>✓</b> Bảng giá: có</span>
+    <span class="mk mk-ok"><b>✓</b> Dịch vụ: đã bật</span>
+  </div>
+  <p class="note">lớp quy hoạch chưa phủ hết · 36/49 ô mẫu có lớp QH, phủ TB 53% · 665 đường/10 quận-huyện; 8/8 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g3">
+  <header>
+    <span class="ma">Bắc Ninh</span>
+    <span class="badge">Tỉnh mới: Bắc Ninh</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-ok"><b>✓</b> Bảng giá: có</span>
+    <span class="mk mk-ok"><b>✓</b> Dịch vụ: đã bật</span>
+  </div>
+  <p class="note">lớp quy hoạch chưa phủ hết · 28/44 ô mẫu có lớp QH, phủ TB 38% · 1049 đường/8 quận-huyện; 8/8 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g3">
+  <header>
+    <span class="ma">Đà Nẵng</span>
+    <span class="badge">Tỉnh mới: Đà Nẵng</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-part"><b>◐</b> Bảng giá: một phần</span>
+    <span class="mk mk-ok"><b>✓</b> Dịch vụ: đã bật</span>
+  </div>
+  <p class="note">lớp quy hoạch chưa phủ hết; bảng giá đường/đoạn chưa đủ · 28/46 ô mẫu có lớp QH, phủ TB 48% · 6012 đường/8 quận-huyện; 4/8 đường mẫu có đoạn giá</p>
+</article>
+    </div>
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+  </div>
+</details>
+<details class="sec-block sec-g4" id="muc-mot-phan" data-khung="63">
+  <summary class="col-h"><h2>Một phần</h2><span class="count">12</span></summary>
+  <div class="sec-body">
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+    <p class="sec-lead">Quy hoạch mới có một phần, thiếu bảng giá, chưa bật dịch vụ.</p>
+    <div class="stack">
+
+<article class="card" data-khung="63" data-nhom="g4">
+  <header>
+    <span class="ma">An Giang</span>
+    <span class="badge">Tỉnh mới: An Giang</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch chưa phủ hết; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 35/48 ô mẫu có lớp QH, phủ TB 45% · 0 đường/11 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g4">
+  <header>
+    <span class="ma">Bình Định</span>
+    <span class="badge">Tỉnh mới: Gia Lai</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch chưa phủ hết; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 17/49 ô mẫu có lớp QH, phủ TB 16% · 0 đường/11 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g4">
+  <header>
+    <span class="ma">Cà Mau</span>
+    <span class="badge">Tỉnh mới: Cà Mau</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch chưa phủ hết; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 35/49 ô mẫu có lớp QH, phủ TB 64% · 0 đường/9 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g4">
+  <header>
+    <span class="ma">Hải Phòng</span>
+    <span class="badge">Tỉnh mới: Hải Phòng</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch chưa phủ hết; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 3/45 ô mẫu có lớp QH, phủ TB 4% · 0 đường/15 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g4">
+  <header>
+    <span class="ma">Khánh Hòa</span>
+    <span class="badge">Tỉnh mới: Khánh Hòa</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch chưa phủ hết; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 38/50 ô mẫu có lớp QH, phủ TB 73% · 0 đường/9 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g4">
+  <header>
+    <span class="ma">Lâm Đồng</span>
+    <span class="badge">Tỉnh mới: Lâm Đồng</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch chưa phủ hết; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 13/50 ô mẫu có lớp QH, phủ TB 12% · 0 đường/12 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g4">
+  <header>
+    <span class="ma">Phú Yên</span>
+    <span class="badge">Tỉnh mới: Đắk Lắk</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch chưa phủ hết; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 29/48 ô mẫu có lớp QH, phủ TB 29% · 0 đường/9 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g4">
+  <header>
+    <span class="ma">Quảng Ngãi</span>
+    <span class="badge">Tỉnh mới: Quảng Ngãi</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch chưa phủ hết; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 22/50 ô mẫu có lớp QH, phủ TB 26% · 0 đường/13 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g4">
+  <header>
+    <span class="ma">Thái Bình</span>
+    <span class="badge">Tỉnh mới: Hưng Yên</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch chưa phủ hết; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 30/46 ô mẫu có lớp QH, phủ TB 33% · 0 đường/8 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g4">
+  <header>
+    <span class="ma">Thừa Thiên Huế</span>
+    <span class="badge">Tỉnh mới: Huế</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch chưa phủ hết; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 35/49 ô mẫu có lớp QH, phủ TB 63% · 0 đường/9 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g4">
+  <header>
+    <span class="ma">Tiền Giang</span>
+    <span class="badge">Tỉnh mới: Đồng Tháp</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch chưa phủ hết; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 36/46 ô mẫu có lớp QH, phủ TB 56% · 0 đường/11 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g4">
+  <header>
+    <span class="ma">Đắk Lắk</span>
+    <span class="badge">Tỉnh mới: Đắk Lắk</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch chưa phủ hết; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 9/49 ô mẫu có lớp QH, phủ TB 15% · 0 đường/15 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+    </div>
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+  </div>
+</details>
+<details class="sec-block sec-g5" id="muc-chua-co" data-khung="63">
+  <summary class="col-h"><h2>Chưa có gì</h2><span class="count">36</span></summary>
+  <div class="sec-body">
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+    <p class="sec-lead">Chưa có lớp quy hoạch, chưa có bảng giá, chưa bật dịch vụ.</p>
+    <div class="stack">
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Bạc Liêu</span>
+    <span class="badge">Tỉnh mới: Cà Mau</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/46 ô mẫu có lớp QH, phủ TB 0% · 0 đường/7 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Bến Tre</span>
+    <span class="badge">Tỉnh mới: Vĩnh Long</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/47 ô mẫu có lớp QH, phủ TB 0% · 0 đường/9 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Cao Bằng</span>
+    <span class="badge">Tỉnh mới: Cao Bằng</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/50 ô mẫu có lớp QH, phủ TB 0% · 0 đường/10 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Gia Lai</span>
+    <span class="badge">Tỉnh mới: Gia Lai</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/50 ô mẫu có lớp QH, phủ TB 0% · 0 đường/17 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Hoà Bình</span>
+    <span class="badge">Tỉnh mới: Phú Thọ</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/50 ô mẫu có lớp QH, phủ TB 0% · 0 đường/10 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Hà Giang</span>
+    <span class="badge">Tỉnh mới: Tuyên Quang</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/50 ô mẫu có lớp QH, phủ TB 0% · 0 đường/11 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Hà Nam</span>
+    <span class="badge">Tỉnh mới: Ninh Bình</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/43 ô mẫu có lớp QH, phủ TB 0% · 0 đường/6 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Hà Tĩnh</span>
+    <span class="badge">Tỉnh mới: Hà Tĩnh</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/50 ô mẫu có lớp QH, phủ TB 0% · 0 đường/13 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Hưng Yên</span>
+    <span class="badge">Tỉnh mới: Hưng Yên</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/46 ô mẫu có lớp QH, phủ TB 0% · 0 đường/10 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Hải Dương</span>
+    <span class="badge">Tỉnh mới: Hải Phòng</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/49 ô mẫu có lớp QH, phủ TB 0% · 0 đường/12 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Hậu Giang</span>
+    <span class="badge">Tỉnh mới: Cần Thơ</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/46 ô mẫu có lớp QH, phủ TB 0% · 0 đường/8 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Kiên Giang</span>
+    <span class="badge">Tỉnh mới: An Giang</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/48 ô mẫu có lớp QH, phủ TB 0% · 0 đường/15 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Kon Tum</span>
+    <span class="badge">Tỉnh mới: Quảng Ngãi</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/49 ô mẫu có lớp QH, phủ TB 0% · 0 đường/10 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Lai Châu</span>
+    <span class="badge">Tỉnh mới: Lai Châu</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/50 ô mẫu có lớp QH, phủ TB 0% · 0 đường/8 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Lào Cai</span>
+    <span class="badge">Tỉnh mới: Lào Cai</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/50 ô mẫu có lớp QH, phủ TB 0% · 0 đường/9 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Lạng Sơn</span>
+    <span class="badge">Tỉnh mới: Lạng Sơn</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/49 ô mẫu có lớp QH, phủ TB 0% · 0 đường/11 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Nam Định</span>
+    <span class="badge">Tỉnh mới: Ninh Bình</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/45 ô mẫu có lớp QH, phủ TB 0% · 0 đường/10 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Nghệ An</span>
+    <span class="badge">Tỉnh mới: Nghệ An</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/49 ô mẫu có lớp QH, phủ TB 0% · 0 đường/21 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Ninh Bình</span>
+    <span class="badge">Tỉnh mới: Ninh Bình</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/47 ô mẫu có lớp QH, phủ TB 0% · 0 đường/8 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Ninh Thuận</span>
+    <span class="badge">Tỉnh mới: Khánh Hòa</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/49 ô mẫu có lớp QH, phủ TB 0% · 0 đường/7 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Phú Thọ</span>
+    <span class="badge">Tỉnh mới: Phú Thọ</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/47 ô mẫu có lớp QH, phủ TB 0% · 0 đường/13 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Quảng Bình</span>
+    <span class="badge">Tỉnh mới: Quảng Trị</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/49 ô mẫu có lớp QH, phủ TB 0% · 0 đường/8 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Quảng Nam</span>
+    <span class="badge">Tỉnh mới: Đà Nẵng</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/50 ô mẫu có lớp QH, phủ TB 0% · 0 đường/18 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Quảng Ninh</span>
+    <span class="badge">Tỉnh mới: Quảng Ninh</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/49 ô mẫu có lớp QH, phủ TB 0% · 0 đường/13 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Quảng Trị</span>
+    <span class="badge">Tỉnh mới: Quảng Trị</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/48 ô mẫu có lớp QH, phủ TB 0% · 0 đường/10 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Sóc Trăng</span>
+    <span class="badge">Tỉnh mới: Cần Thơ</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/47 ô mẫu có lớp QH, phủ TB 0% · 0 đường/11 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Sơn La</span>
+    <span class="badge">Tỉnh mới: Sơn La</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/50 ô mẫu có lớp QH, phủ TB 0% · 0 đường/12 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Thanh Hóa</span>
+    <span class="badge">Tỉnh mới: Thanh Hóa</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/50 ô mẫu có lớp QH, phủ TB 0% · 0 đường/27 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Thái Nguyên</span>
+    <span class="badge">Tỉnh mới: Thái Nguyên</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/50 ô mẫu có lớp QH, phủ TB 0% · 0 đường/9 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Trà Vinh</span>
+    <span class="badge">Tỉnh mới: Vĩnh Long</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/49 ô mẫu có lớp QH, phủ TB 0% · 0 đường/9 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Tuyên Quang</span>
+    <span class="badge">Tỉnh mới: Tuyên Quang</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/49 ô mẫu có lớp QH, phủ TB 0% · 0 đường/7 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Vĩnh Long</span>
+    <span class="badge">Tỉnh mới: Vĩnh Long</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/46 ô mẫu có lớp QH, phủ TB 0% · 0 đường/8 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Vĩnh Phúc</span>
+    <span class="badge">Tỉnh mới: Phú Thọ</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/48 ô mẫu có lớp QH, phủ TB 0% · 0 đường/9 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Yên Bái</span>
+    <span class="badge">Tỉnh mới: Lào Cai</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/49 ô mẫu có lớp QH, phủ TB 0% · 0 đường/9 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Điện Biên</span>
+    <span class="badge">Tỉnh mới: Điện Biên</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/50 ô mẫu có lớp QH, phủ TB 0% · 0 đường/10 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+
+<article class="card" data-khung="63" data-nhom="g5">
+  <header>
+    <span class="ma">Đắk Nông</span>
+    <span class="badge">Tỉnh mới: Lâm Đồng</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">lớp quy hoạch; bảng giá đường/đoạn (nền định giá); chưa bật dịch vụ (isActive=false) · 0/48 ô mẫu có lớp QH, phủ TB 0% · 0 đường/8 quận-huyện; 0/0 đường mẫu có đoạn giá</p>
+</article>
+    </div>
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+  </div>
+</details>
+    </div>
+    <div class="khung-34">
+      
+<details class="sec-block sec-g0" id="muc34-du" data-khung="34" open>
+  <summary class="col-h"><h2>Đủ như TP.HCM</h2><span class="count">2</span></summary>
+  <div class="sec-body">
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+    <p class="sec-lead">Đủ ba tiêu chí ở toàn bộ phần tỉnh cũ cấu thành.</p>
+    <div class="stack">
+
+<article class="card" data-khung="34" data-nhom="g0">
+  <header>
+    <span class="ma">Hà Nội</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-ok"><b>✓</b> Quy hoạch: có</span>
+    <span class="mk mk-ok"><b>✓</b> Bảng giá: có</span>
+    <span class="mk mk-ok"><b>✓</b> Dịch vụ: đã bật</span>
+  </div>
+  <p class="note">Gồm: Hà Nội [QH Có | giá Có | bật]</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g0">
+  <header>
+    <span class="ma">Hồ Chí Minh</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-ok"><b>✓</b> Quy hoạch: có</span>
+    <span class="mk mk-ok"><b>✓</b> Bảng giá: có</span>
+    <span class="mk mk-ok"><b>✓</b> Dịch vụ: đã bật</span>
+  </div>
+  <p class="note">Gồm: Bà Rịa - Vũng Tàu [QH Có | giá Có | bật]; Bình Dương [QH Có | giá Có | bật]; Hồ Chí Minh [QH Có | giá Có | bật]</p>
+</article>
+    </div>
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+  </div>
+</details>
+<details class="sec-block sec-g1" id="muc34-thieu-bat" data-khung="34" open>
+  <summary class="col-h"><h2>Chỉ thiếu bật dịch vụ</h2><span class="count">1</span></summary>
+  <div class="sec-body">
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+    <p class="sec-lead">Quy hoạch và bảng giá đã đủ, chưa bật dịch vụ trên web.</p>
+    <div class="stack">
+
+<article class="card" data-khung="34" data-nhom="g1">
+  <header>
+    <span class="ma">Tây Ninh</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-ok"><b>✓</b> Quy hoạch: có</span>
+    <span class="mk mk-ok"><b>✓</b> Bảng giá: có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Long An [QH Có | giá Có | chưa bật]; Tây Ninh [QH Có | giá Có | chưa bật] · chưa bật dịch vụ</p>
+</article>
+    </div>
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+  </div>
+</details>
+<details class="sec-block sec-g4" id="muc34-mot-phan" data-khung="34">
+  <summary class="col-h"><h2>Có một phần</h2><span class="count">16</span></summary>
+  <div class="sec-body">
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+    <p class="sec-lead">Đã có dữ liệu ở một phần tỉnh, còn thiếu so với chuẩn TP.HCM.</p>
+    <div class="stack">
+
+<article class="card" data-khung="34" data-nhom="g4">
+  <header>
+    <span class="ma">Hải Phòng</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Hải Phòng [QH Một phần | giá Không | chưa bật]; Hải Dương [QH Không | giá Không | chưa bật] · quy hoạch chưa phủ hết; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g4">
+  <header>
+    <span class="ma">Cần Thơ</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Cần Thơ [QH Có | giá Không | chưa bật]; Hậu Giang [QH Không | giá Không | chưa bật]; Sóc Trăng [QH Không | giá Không | chưa bật] · quy hoạch chưa phủ hết; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g4">
+  <header>
+    <span class="ma">An Giang</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: An Giang [QH Một phần | giá Không | chưa bật]; Kiên Giang [QH Không | giá Không | chưa bật] · quy hoạch chưa phủ hết; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g4">
+  <header>
+    <span class="ma">Bắc Ninh</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-ok"><b>✓</b> Bảng giá: có</span>
+    <span class="mk mk-ok"><b>✓</b> Dịch vụ: đã bật</span>
+  </div>
+  <p class="note">Gồm: Bắc Giang [QH Một phần | giá Có | bật]; Bắc Ninh [QH Một phần | giá Có | bật] · quy hoạch chưa phủ hết</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g4">
+  <header>
+    <span class="ma">Cà Mau</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Cà Mau [QH Một phần | giá Không | chưa bật]; Bạc Liêu [QH Không | giá Không | chưa bật] · quy hoạch chưa phủ hết; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g4">
+  <header>
+    <span class="ma">Gia Lai</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Bình Định [QH Một phần | giá Không | chưa bật]; Gia Lai [QH Không | giá Không | chưa bật] · quy hoạch chưa phủ hết; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g4">
+  <header>
+    <span class="ma">Huế</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Thừa Thiên Huế [QH Một phần | giá Không | chưa bật] · quy hoạch chưa phủ hết; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g4">
+  <header>
+    <span class="ma">Hưng Yên</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Thái Bình [QH Một phần | giá Không | chưa bật]; Hưng Yên [QH Không | giá Không | chưa bật] · quy hoạch chưa phủ hết; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g4">
+  <header>
+    <span class="ma">Khánh Hòa</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Khánh Hòa [QH Một phần | giá Không | chưa bật]; Ninh Thuận [QH Không | giá Không | chưa bật] · quy hoạch chưa phủ hết; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g4">
+  <header>
+    <span class="ma">Lâm Đồng</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-part"><b>◐</b> Bảng giá: một phần</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Bình Thuận [QH Có | giá Có | chưa bật]; Lâm Đồng [QH Một phần | giá Không | chưa bật]; Đắk Nông [QH Không | giá Không | chưa bật] · quy hoạch chưa phủ hết; bảng giá đường/đoạn chưa đủ; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g4">
+  <header>
+    <span class="ma">Quảng Ngãi</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Quảng Ngãi [QH Một phần | giá Không | chưa bật]; Kon Tum [QH Không | giá Không | chưa bật] · quy hoạch chưa phủ hết; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g4">
+  <header>
+    <span class="ma">Thái Nguyên</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Bắc Kạn [QH Có | giá Không | chưa bật]; Thái Nguyên [QH Không | giá Không | chưa bật] · quy hoạch chưa phủ hết; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g4">
+  <header>
+    <span class="ma">Đà Nẵng</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-part"><b>◐</b> Bảng giá: một phần</span>
+    <span class="mk mk-part"><b>◐</b> Dịch vụ: bật một phần</span>
+  </div>
+  <p class="note">Gồm: Đà Nẵng [QH Một phần | giá Một phần | bật]; Quảng Nam [QH Không | giá Không | chưa bật] · quy hoạch chưa phủ hết; bảng giá đường/đoạn chưa đủ; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g4">
+  <header>
+    <span class="ma">Đắk Lắk</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Phú Yên [QH Một phần | giá Không | chưa bật]; Đắk Lắk [QH Một phần | giá Không | chưa bật] · quy hoạch chưa phủ hết; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g4">
+  <header>
+    <span class="ma">Đồng Nai</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-ok"><b>✓</b> Bảng giá: có</span>
+    <span class="mk mk-part"><b>◐</b> Dịch vụ: bật một phần</span>
+  </div>
+  <p class="note">Gồm: Đồng Nai [QH Có | giá Có | chưa bật]; Bình Phước [QH Một phần | giá Có | bật] · quy hoạch chưa phủ hết; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g4">
+  <header>
+    <span class="ma">Đồng Tháp</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-part"><b>◐</b> Quy hoạch: một phần</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Đồng Tháp [QH Có | giá Không | chưa bật]; Tiền Giang [QH Một phần | giá Không | chưa bật] · quy hoạch chưa phủ hết; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+    </div>
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+  </div>
+</details>
+<details class="sec-block sec-g5" id="muc34-chua-co" data-khung="34">
+  <summary class="col-h"><h2>Chưa có gì</h2><span class="count">15</span></summary>
+  <div class="sec-body">
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+    <p class="sec-lead">Chưa có lớp quy hoạch, chưa có bảng giá, chưa bật dịch vụ.</p>
+    <div class="stack">
+
+<article class="card" data-khung="34" data-nhom="g5">
+  <header>
+    <span class="ma">Cao Bằng</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Cao Bằng [QH Không | giá Không | chưa bật] · quy hoạch chưa có; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g5">
+  <header>
+    <span class="ma">Hà Tĩnh</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Hà Tĩnh [QH Không | giá Không | chưa bật] · quy hoạch chưa có; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g5">
+  <header>
+    <span class="ma">Lai Châu</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Lai Châu [QH Không | giá Không | chưa bật] · quy hoạch chưa có; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g5">
+  <header>
+    <span class="ma">Lạng Sơn</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Lạng Sơn [QH Không | giá Không | chưa bật] · quy hoạch chưa có; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g5">
+  <header>
+    <span class="ma">Lào Cai</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Lào Cai [QH Không | giá Không | chưa bật]; Yên Bái [QH Không | giá Không | chưa bật] · quy hoạch chưa có; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g5">
+  <header>
+    <span class="ma">Nghệ An</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Nghệ An [QH Không | giá Không | chưa bật] · quy hoạch chưa có; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g5">
+  <header>
+    <span class="ma">Ninh Bình</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Hà Nam [QH Không | giá Không | chưa bật]; Nam Định [QH Không | giá Không | chưa bật]; Ninh Bình [QH Không | giá Không | chưa bật] · quy hoạch chưa có; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g5">
+  <header>
+    <span class="ma">Phú Thọ</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Hoà Bình [QH Không | giá Không | chưa bật]; Phú Thọ [QH Không | giá Không | chưa bật]; Vĩnh Phúc [QH Không | giá Không | chưa bật] · quy hoạch chưa có; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g5">
+  <header>
+    <span class="ma">Quảng Ninh</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Quảng Ninh [QH Không | giá Không | chưa bật] · quy hoạch chưa có; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g5">
+  <header>
+    <span class="ma">Quảng Trị</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Quảng Bình [QH Không | giá Không | chưa bật]; Quảng Trị [QH Không | giá Không | chưa bật] · quy hoạch chưa có; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g5">
+  <header>
+    <span class="ma">Sơn La</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Sơn La [QH Không | giá Không | chưa bật] · quy hoạch chưa có; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g5">
+  <header>
+    <span class="ma">Thanh Hóa</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Thanh Hóa [QH Không | giá Không | chưa bật] · quy hoạch chưa có; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g5">
+  <header>
+    <span class="ma">Tuyên Quang</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Hà Giang [QH Không | giá Không | chưa bật]; Tuyên Quang [QH Không | giá Không | chưa bật] · quy hoạch chưa có; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g5">
+  <header>
+    <span class="ma">Vĩnh Long</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Bến Tre [QH Không | giá Không | chưa bật]; Trà Vinh [QH Không | giá Không | chưa bật]; Vĩnh Long [QH Không | giá Không | chưa bật] · quy hoạch chưa có; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+
+<article class="card" data-khung="34" data-nhom="g5">
+  <header>
+    <span class="ma">Điện Biên</span>
+  </header>
+  <div class="marks">
+    <span class="mk mk-no"><b>×</b> Quy hoạch: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Bảng giá: chưa có</span>
+    <span class="mk mk-no"><b>×</b> Dịch vụ: chưa bật</span>
+  </div>
+  <p class="note">Gồm: Điện Biên [QH Không | giá Không | chưa bật] · quy hoạch chưa có; bảng giá đường/đoạn chưa có; chưa bật dịch vụ</p>
+</article>
+    </div>
+    <div class="sec-nav"><button type="button" class="thu-gon">▲ Thu gọn</button><a class="len-dau" href="#dau-trang">Lên đầu</a></div>
+  </div>
+</details>
+    </div>
+
+    <section class="box-chua-kiem" id="chua-kiem">
+      <h2>Chưa kiểm</h2>
+      <ul>
+        <li>Định giá tự động: phải đăng nhập mới chạy được; lần này suy ra từ việc tỉnh đã có bảng giá và đã bật dịch vụ.</li>
+        <li>Tra thửa theo số tờ, số thửa ở từng tỉnh.</li>
+        <li>Độ mới của lớp quy hoạch: lần này chỉ kiểm có lớp hay chưa.</li>
+      </ul>
+      <p class="note">Cần đăng nhập thử tay ở Long An, Đồng Nai, Cần Thơ để chắc chắn.</p>
+    </section>
+
+    <section class="nhat-ky" id="nhat-ky">
+      <h2>Nhật ký thay đổi</h2>
+      <ol>
+        <li><span class="khi">05/12/2026</span> — Công bố lần đầu bảng độ phủ trên gnha.vn, chuẩn TP.HCM (lớp quy hoạch phủ gần hết tỉnh + bảng giá theo đoạn đường + dịch vụ đã bật). Theo 34 tỉnh mới: 2 tỉnh đủ (Hà Nội, TP.HCM mới). Theo 63 tỉnh cũ: 4 tỉnh đủ (Hà Nội, Hồ Chí Minh, Bình Dương, Bà Rịa - Vũng Tàu). Chỉ thiếu bật dịch vụ: 4; thiếu bảng giá: 3; quy hoạch còn thưa: 4; một phần: 12; chưa có gì: 36.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <img src="data:image/png;base64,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" alt="Logo Gnhà" width="120" height="53">
+      <div>Gnhà · Nội bộ — chưa đăng công khai · Cập nhật Thứ Bảy 05/12/2026 14:44 (giờ VN, UTC+7)</div>
+    </footer>
+  </div>
+  <script>
+
+    (function(){
+      var khung = '63';
+      var nhom = '*';
+      var khungChips = document.querySelectorAll('#chips-khung .chip');
+      var nhomChips = document.querySelectorAll('#chips-nhom .chip');
+      var label = document.getElementById('loc-label');
+      function apply(){
+        document.body.classList.toggle('view-63', khung === '63');
+        document.body.classList.toggle('view-34', khung === '34');
+        khungChips.forEach(function(c){
+          c.classList.toggle('on', c.getAttribute('data-khung') === khung);
+        });
+        nhomChips.forEach(function(c){
+          var forKhung = c.getAttribute('data-for');
+          var show = !forKhung || forKhung === khung || forKhung === 'all';
+          c.style.display = show ? '' : 'none';
+          c.classList.toggle('on', show && c.getAttribute('data-nhom') === nhom);
+        });
+        document.querySelectorAll('.card[data-khung]').forEach(function(card){
+          var okK = card.getAttribute('data-khung') === khung;
+          var okN = nhom === '*' || card.getAttribute('data-nhom') === nhom;
+          card.classList.toggle('an', !(okK && okN));
+        });
+        document.querySelectorAll('details.sec-block[data-khung]').forEach(function(sec){
+          if (sec.getAttribute('data-khung') !== khung) return;
+          var cards = sec.querySelectorAll('.card[data-khung]');
+          var visible = 0;
+          cards.forEach(function(c){ if (!c.classList.contains('an')) visible++; });
+          sec.classList.toggle('an-muc', nhom !== '*' && visible === 0);
+        });
+        var parts = ['Lọc'];
+        var kName = khung === '34' ? '34 tỉnh mới' : '63 tỉnh cũ';
+        parts.push(kName);
+        if (nhom !== '*') {
+          var on = document.querySelector('#chips-nhom .chip.on');
+          if (on) parts.push(on.getAttribute('data-ten') || nhom);
+        }
+        if (label) label.textContent = parts.join(' · ') + ' ▾';
+      }
+      khungChips.forEach(function(chip){
+        chip.addEventListener('click', function(){
+          khung = chip.getAttribute('data-khung');
+          nhom = '*';
+          apply();
+        });
+      });
+      nhomChips.forEach(function(chip){
+        chip.addEventListener('click', function(){
+          var fk = chip.getAttribute('data-for');
+          if (fk && fk !== 'all' && fk !== khung) {
+            khung = fk;
+          }
+          nhom = chip.getAttribute('data-nhom');
+          apply();
+        });
+      });
+      document.querySelectorAll('a.bn[data-jump-nhom]').forEach(function(a){
+        a.addEventListener('click', function(){
+          var k = a.getAttribute('data-khung');
+          if (k) khung = k;
+          nhom = '*';
+          apply();
+        });
+      });
+      apply();
+    })();
+    (function(){
+      document.addEventListener('click', function(e){
+        var b = e.target.closest('.thu-gon');
+        if (!b) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var d = b.closest('details');
+        if (!d) return;
+        d.open = false;
+        var s = d.querySelector('summary');
+        if (s && s.scrollIntoView) s.scrollIntoView({block:'nearest', behavior:'smooth'});
+      });
+    })();
+
+  </script>
+</body>
+</html>
