@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Quy trình viết bài Gnhà — dành cho nhân viên</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#FD5D32; --ink:#B8330F; --cream:#FFEFE7; --page:#FFF8F4;
+  --brown:#5E4646; --dark:#4A3B39; --line:#F1D9CC; --peach:#FFC2AC;
+  --ok:#1E7A4C; --okbg:#E6F4EC; --warn:#8A4B00; --warnbg:#FFF1D6;
+  --no:#9B1C1C; --nobg:#FDECEC; --white:#fff;
+  --shadow:0 6px 24px rgba(74,59,57,.08);
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--dark);font-family:var(--font);font-size:17px;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 48px}
+img,svg,table{max-width:100%;height:auto}
+h1,h2,h3,p,ol,ul{margin:0}
+a{color:var(--ink)}
+code{background:var(--cream);color:var(--ink);padding:1px 6px;border-radius:6px;font-size:.92em;word-break:break-word}
+
+.top{padding:18px 0 8px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:36px;width:auto}
+.brand .t{font-weight:800;border-left:2px solid var(--line);padding-left:12px;line-height:1.3}
+.brand small{display:block;font-weight:500;color:var(--brown);font-size:14px}
+
+.chips{position:sticky;top:0;z-index:20;background:rgba(255,248,244,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -18px;padding:0 18px}
+.chips .scroll{display:flex;gap:8px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.chips .scroll::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--line);text-decoration:none;font-weight:600;color:var(--dark);white-space:nowrap;font-size:15px}
+.chip:hover,.chip:focus-visible{border-color:var(--orange);color:var(--ink)}
+
+.hero{margin:16px 0;border-radius:24px;padding:24px 22px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#6a4f4b 0%,var(--dark) 55%,#3b2e2c 100%);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--orange);opacity:.22}
+.hero>*{position:relative;z-index:1}
+.eyebrow{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--peach)}
+.hero h1{font-size:26px;line-height:1.25;margin-top:6px}
+.hero h1 em{font-style:normal;color:var(--peach)}
+.hero .lead{margin-top:12px;color:#f6e7df;max-width:38em}
+.hero .meta{margin-top:14px;font-size:14px;color:#f6e7df}
+
+.sec{margin:28px 0;scroll-margin-top:64px}
+.sec h2{font-size:1.15em;line-height:1.4;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px;color:var(--dark)}
+.sec h3{font-size:1.02em;line-height:1.4;margin:18px 0 8px;color:var(--ink)}
+.sec p{margin:0 0 10px;max-width:38em}
+.sec ul,.sec ol{margin:6px 0 12px;padding-left:1.35em;max-width:38em}
+.sec li{margin:0.4em 0}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:var(--shadow)}
+.card h3{margin-top:0;color:var(--ink);font-size:1.05em}
+.note{background:#fff;border:1px solid var(--line);border-left:6px solid var(--orange);border-radius:14px;padding:12px 16px;margin:12px 0;max-width:none}
+.warn{background:var(--warnbg);border:1px solid #f3d79c;border-left:6px solid var(--warn);border-radius:14px;padding:12px 16px;margin:12px 0}
+.ban{background:var(--nobg);border:1px solid #f3c0c0;border-left:6px solid var(--no);border-radius:14px;padding:12px 16px;margin:12px 0}
+.okbox{background:var(--okbg);border:1px solid #bfe0cc;border-left:6px solid var(--ok);border-radius:14px;padding:12px 16px;margin:12px 0}
+
+.who{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.who th,.who td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.who th{background:var(--cream);color:var(--ink);font-weight:700}
+.who tr:last-child td{border-bottom:0}
+.who td:first-child{white-space:nowrap;font-weight:600}
+@media (max-width:640px){
+  .who{display:block;overflow-x:auto}
+  .who td:first-child{white-space:normal}
+}
+
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.step .num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:800;font-size:14px;margin-right:8px}
+.step h3{display:flex;align-items:flex-start;gap:0;margin:0 0 10px;color:var(--dark);font-size:1.08em;line-height:1.4}
+.step .role{display:inline-block;margin:0 0 10px;background:var(--cream);color:var(--ink);font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+
+.prompt{background:#2b221f;color:#f6e7df;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-x:auto;margin:10px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--cream);color:var(--dark);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.btn:active{opacity:.85}
+
+.check{list-style:none;padding-left:0;max-width:none !important}
+.check li{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:8px 0;border-bottom:1px dashed var(--line)}
+.check li:last-child{border-bottom:0}
+.check input{margin-top:6px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--orange)}
+
+.footer{text-align:center;font-size:13px;color:var(--brown);margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
+@media print{
+  .chips,.btn{display:none !important}
+  .hero{box-shadow:none;background:var(--dark)}
+  .step,.card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <img src="data:image/png;base64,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" alt="Logo Gnhà">
+      <div class="t">Gnhà<small>Công ty Cổ phần Gnhà</small></div>
+    </div>
+  </div>
+
+  <nav class="chips" aria-label="Mục lục">
+    <div class="scroll">
+      <a class="chip" href="#muc-dich">Mục đích</a>
+      <a class="chip" href="#ai-lam">Ai làm bước nào</a>
+      <a class="chip" href="#cac-buoc">Các bước</a>
+      <a class="chip" href="#dieu-cam">Điều cấm</a>
+      <a class="chip" href="#checklist">Checklist trước khi đăng</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="eyebrow">Tài liệu cho nhân viên</span>
+    <h1>Quy trình viết bài <em>Gnhà</em></h1>
+    <p class="lead">Dành cho nhân viên người của Công ty Cổ phần Gnhà. Mọi bài blog trên gnha.vn đi hết các bước dưới đây. Không bỏ bước. Câu ngắn, làm đúng từng cổng rồi mới đăng.</p>
+    <p class="meta">Bản ngày 05/12/2026 · giờ Việt Nam (UTC+7)</p>
+  </header>
+
+  <section class="sec" id="muc-dich">
+    <h2>Mục đích và khi nào dùng</h2>
+    <p>Một bài đi hết đường: chọn đề tài → tra Google → viết bằng ChatGPT rồi biên tập giọng người → làm ảnh → tự kiểm → chấm điểm → kiểm pháp lý → đăng web → chia sẻ Facebook/Zalo → đo lại → chỉnh bài.</p>
+    <p>Dùng khi viết bài blog mới, làm mới bài cũ, hoặc soạn bản tóm tắt Facebook, tin Zalo và kịch bản clip từ bài đã đạt.</p>
+    <div class="note">
+      <strong>Lưu ý nhanh.</strong> Được đăng nhiều bài web trong một ngày, miễn mỗi bài đã qua cổng chấm và kiểm pháp lý. Không chờ lãnh đạo duyệt từng bài. Bài Facebook và Zalo vẫn theo lịch đã duyệt.
+    </div>
+  </section>
+
+  <section class="sec" id="ai-lam">
+    <h2>Ai làm bước nào</h2>
+    <div style="overflow-x:auto">
+    <table class="who">
+      <thead>
+        <tr><th>Bước</th><th>Người làm</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Chọn đề tài</td><td>Người viết</td></tr>
+        <tr><td>2. Tra Google và bài đối thủ</td><td>Người viết</td></tr>
+        <tr><td>3. Viết bằng ChatGPT, biên tập giọng người</td><td>Người viết</td></tr>
+        <tr><td>4. Ảnh bìa và ảnh trong bài</td><td>Người làm ảnh</td></tr>
+        <tr><td>5. Tự kiểm trước khi nộp</td><td>Người viết (ảnh do Người làm ảnh kiểm thêm)</td></tr>
+        <tr><td>6. Chấm SEO và giọng người</td><td>Người chấm</td></tr>
+        <tr><td>7. Kiểm pháp lý</td><td>Người kiểm pháp lý</td></tr>
+        <tr><td>8. Đăng web, mở bài kiểm, trỏ link bài cũ</td><td>Người đăng web</td></tr>
+        <tr><td>9. Chia sẻ Facebook và Zalo</td><td>Người đăng Facebook/Zalo</td></tr>
+        <tr><td>10–12. Đo kết quả, theo dõi chỉnh bài, hỏi AI có nhắc Gnhà</td><td>Người đo kết quả (bài cần sửa thì trả Người viết)</td></tr>
+        <tr><td>13. Bài đạt thành kịch bản clip</td><td>Người viết kịch bản / dựng clip</td></tr>
+        <tr><td>Giao việc và kiểm cổng cuối</td><td>Người giao việc</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Người giao việc chỉ giao việc và kiểm cổng cuối. Không viết bài, làm ảnh hay đăng thay người phụ trách.</p>
+  </section>
+
+  <section class="sec" id="cac-buoc">
+    <h2>Các bước làm bài</h2>
+
+    <article class="step" id="b1">
+      <h3><span class="num">1</span> Chọn đề tài</h3>
+      <span class="role">Người viết</span>
+      <p>Đầu ngày, lấy đề tài từ các nguồn này:</p>
+      <ul>
+        <li>Tin nóng thị trường (báo, nhóm bất động sản).</li>
+        <li>Từ khóa trên Google Search Console đang đứng vị trí 5–20.</li>
+        <li>Đề tài trong kế hoạch nội dung.</li>
+        <li>Đề tài gói Hội viên.</li>
+      </ul>
+      <p>Sắp bài theo cụm <strong>bài cha – bài con</strong>. Mỗi cái khó của khách là một bài con của bài dịch vụ cha. Ví dụ cụm:</p>
+      <ul>
+        <li>Quy hoạch → tách thửa → xây dựng → mua bán.</li>
+        <li>Sổ đỏ → cấp sổ → cấp đổi → sang tên → thừa kế.</li>
+        <li>Kiểm tra pháp lý → tranh chấp → thế chấp → kê biên → đặt cọc.</li>
+        <li>Kiến thức pháp lý → công cụ Gnhà → Hội viên Gnhà.</li>
+      </ul>
+      <p>Cùng một tình huống thì gộp nhiều từ khóa vào một bài con. Ghi rõ các từ khóa đã phủ. Từ khóa nào là cái khó riêng thì tách bài con riêng. Không bắt buộc mỗi từ khóa một bài.</p>
+      <p>Từ khóa chính phải mạnh, gỡ đúng cái lo của khách. Không chọn từ khóa cho có. Dàn bài phải dày: H2 đánh số đủ ý, FAQ, link bài cha và bài con cùng cụm.</p>
+      <p>Tin nóng cũng phải tìm từ khóa rồi viết lại theo cái lo khách đang vướng. Không viết tin cho có. Không chỉ thuật lại văn bản. Tham khảo trình tự bài mẫu: <a href="https://gnha.vn/tin-tuc/mien-giay-phep-xay-dung-tp-hcm-tu-30-11-2026">Miễn giấy phép xây dựng TP.HCM từ 30/11/2026</a>.</p>
+      <p>Kho từ khóa dịch vụ xem tại trang <a href="https://phanquangthang1978-eng.github.io/gnha-tai-lieu/d/kho-tu-khoa/">kho từ khóa Gnhà</a>. Trước khi viết, đọc trang dịch vụ trên gnha.vn. Từ chuyên môn chưa hiểu thì tra luật và Google, hiểu rồi mới viết.</p>
+    </article>
+
+    <article class="step" id="b2">
+      <h3><span class="num">2</span> Tra Google và bài đối thủ</h3>
+      <span class="role">Người viết</span>
+      <p>Trước khi viết một chữ, phải biết người ta gõ gì, Google đang xếp bài nào lên đầu, họ thiếu gì, và Gnhà đã có bài chưa.</p>
+      <ol>
+        <li>Chọn 1 từ khóa chính và các từ khóa phụ. Ghi vào phiếu bài.</li>
+        <li>Gõ đúng câu người ta tìm lên Google (xem kết quả ở Việt Nam). Ghi gợi ý tìm kiếm, mục «Mọi người cũng hỏi» và «Tìm kiếm liên quan» — dùng làm H2 và FAQ.</li>
+        <li>Đọc kỹ 3–5 bài đang đứng đầu. Ghi họ viết gì, bố cục ra sao, thiếu gì, Gnhà hơn ở đâu (công cụ Gnhà, bước làm, luật đã cập nhật).</li>
+        <li>Kiểm trên web: Gnhà đã có bài cùng ý chưa? Có rồi thì làm mới bài cũ, giữ nguyên đường dẫn (slug). Chưa có thì viết mới.</li>
+        <li>Chọn 3–5 link nội bộ thật cùng cụm. Kiểm từng link còn mở được. Không bịa địa chỉ.</li>
+      </ol>
+      <p>Không chép câu đối thủ. Chỉ lấy ý và cách trình bày. Nếu giống họ quá nhiều thì đổi góc (tình huống, bước làm, ví dụ minh họa) trước khi viết.</p>
+      <div class="note">
+        <strong>Khi đối thủ mạnh.</strong> Bài top thường chỉ có 1 từ khóa, 1 tình huống. Hãy viết đúng tựa bài đang đứng top, rồi thêm vào cùng bài các từ khóa và tình huống khó cùng vấn đề, để bài gỡ được nhiều cái khó hơn họ.
+        <br><br>
+        Ví dụ tựa «Khai thừa kế khi có người thừa kế ở nước ngoài thực hiện như thế nào?». Thêm các tình huống: người ở nước ngoài không còn quốc tịch Việt Nam; không có CCCD và hộ chiếu Việt Nam; không xác định được nguồn gốc Việt Nam; không có giấy khai sinh.
+        <br><br>
+        Không nêu tên đối thủ trong bài. Trong bài chỉ được so sánh trực tiếp với Guland. Thân bài vẫn mở bằng tình huống, không mở bằng câu hỏi.
+      </div>
+      <p>Không viết khi chưa có bản ghi bài đối thủ và từ khóa chính.</p>
+    </article>
+
+    <article class="step" id="b3">
+      <h3><span class="num">3</span> Viết bằng ChatGPT, rồi biên tập giọng người</h3>
+      <span class="role">Người viết</span>
+      <p>Chỉ viết sau khi đã có bản ghi đối thủ và từ khóa chính.</p>
+      <ol>
+        <li>Dán từ khóa, câu «Mọi người cũng hỏi», dàn ý và điểm thiếu của 3–5 bài top vào phần «tham khảo». Nhờ ChatGPT lập dàn ý trước. Duyệt dàn ý rồi mới cho viết.</li>
+        <li>Yêu cầu viết hay và đủ hơn bài top. Không chép câu.</li>
+        <li>Bài dài thì viết từng phần: mở bài và H2 đầu → thân → FAQ → kết.</li>
+        <li>Biên tập lại bắt buộc. Không nộp nguyên văn bản nháp của ChatGPT.</li>
+      </ol>
+      <h3>Cách viết</h3>
+      <ul>
+        <li>H1 có từ khóa chính, tối đa 60 ký tự. Meta title 50–60 ký tự. Meta description 140–160 ký tự. Đường dẫn ngắn, có từ khóa.</li>
+        <li>Bài 800–1500 chữ. Mở bài 100–150 chữ, có từ khóa chính, tóm được ý cả bài.</li>
+        <li><strong>Mở bằng một tình huống cụ thể</strong> (người đang đặt cọc, đang kẹt sổ…). Không mở bằng câu hỏi. Không nhân vật xưng «tôi». Không kể «chị khách / anh khách». Ví dụ thì ghi rõ «ví dụ minh họa».</li>
+        <li>H2 đánh số. Đoạn 3–4 dòng. Câu ngắn, dễ đọc. Mật độ từ khóa chính khoảng 1–2%, viết tự nhiên.</li>
+        <li>Xưng «Gnhà» (có dấu, liền chữ). Gọi người đọc «anh/chị».</li>
+        <li>Bỏ văn máy. Không dùng: «Tóm lại», «trong bối cảnh», «đóng vai trò quan trọng», «hãy cùng tìm hiểu», «không chỉ… mà còn», «hành trình», «bức tranh toàn cảnh».</li>
+        <li>Thêm chi tiết nghề: điều luật, giấy tờ, bước làm, thời hạn — phải khớp văn bản chính thức (số hiệu, điều, ngày hiệu lực).</li>
+        <li>Gắn công cụ Gnhà: kiểm tra ngăn chặn giao dịch (tranh chấp, thế chấp, kê biên), quy hoạch, hạn mức xây dựng, giá khai thuế, định giá, tin đăng chính chủ.</li>
+        <li>3–5 link nội bộ cùng cụm, đã kiểm còn mở. Kết ngắn. Lời kêu gọi trỏ tới trang kiểm tra pháp lý trọn gói: <code>/kiem-tra-phap-ly-bat-dong-san-tron-goi</code>.</li>
+        <li>FAQ 5 câu đánh số (4 câu về chủ đề, 1 câu về Gnhà). Viết như người gõ Google. Trả lời ngắn, rõ.</li>
+      </ul>
+      <p>Luật và số liệu do người viết tự kiểm. ChatGPT chỉ gợi ý câu chữ. Việc chưa rõ thì chuyển Người kiểm pháp lý, không tự kết luận.</p>
+      <p>Viết «Gnhà». Khi cần nói về đơn vị, dùng câu: «Gnhà là thương hiệu của Công ty TNHH Pháp Lý Giải Pháp Tài Chính (hoạt động từ 2015), do Công ty Cổ phần Gnhà vận hành». Viết «hoạt động từ 2015», không tính số năm. Không gọi Gnhà là công ty bất động sản. Tác giả bài: «Thạc sĩ, Luật sư Phan Quang Thắng – Chủ tịch HĐQT Gnhà».</p>
+      <p>
+        <button class="btn" type="button" onclick="copyPrompt()">Sao chép prompt mẫu</button>
+      </p>
+      <pre class="prompt" id="prompt-mau">Tôi cần viết bài blog đăng lên website gnha.vn nhằm cung cấp thông tin giá trị, giáo dục pháp lý và tăng độ nhận diện thương hiệu Gnhà trong lĩnh vực pháp lý bất động sản.
+- Chủ đề: &lt;tên chủ đề&gt;
+- Từ khoá chính: &lt;...&gt;   Từ khoá phụ: &lt;...&gt;
+- Mục tiêu: &lt;...&gt;   Định dạng: blog   Kênh đăng: gnha.vn/tin-tuc
+- Tóm tắt: &lt;...&gt;
+- Tham khảo (chỉ lấy ý, không chép câu): &lt;dàn ý và điểm thiếu của 3–5 bài top&gt;
+Yêu cầu:
+- H1 chứa từ khoá chính, tối đa 60 ký tự. Meta Title 50–60 ký tự, Meta Description 140–160 ký tự, URL ngắn có từ khoá.
+- 800–1500 từ. Mở bài 100–150 từ có từ khoá chính, bắt đầu bằng MỘT TÌNH HUỐNG CỤ THỂ, tóm được ý cả bài; không mở bằng câu hỏi, không nhân vật xưng "tôi".
+- H2 đánh số, H3 logic, có từ khoá phụ; bullet và bảng khi cần; đoạn 3–4 dòng, câu dưới 20 từ.
+- Mật độ từ khoá chính 1–2%, phân bổ tự nhiên.
+- Giọng người thật: xưng "Gnhà", gọi người đọc "anh/chị"; tránh các cụm "Tóm lại", "Trong bối cảnh", "đóng vai trò quan trọng", "hãy cùng tìm hiểu".
+- Chỉ trích luật / văn bản chính thức (số hiệu, điều, ngày hiệu lực). Không bịa số liệu. Không ghi giá. Không dùng từ tuyệt đối. Không "hoa hồng" (dùng "thưởng giới thiệu").
+- Kết ngắn có lời kêu gọi. FAQ 5 câu đánh số (4 câu về chủ đề, 1 câu về Gnhà).
+- 1 đoạn 2–3 dòng dẫn tự nhiên tới bài liên quan (chỉ link nội bộ gnha.vn), và liên kết với bộ công cụ kiểm tra pháp lý bất động sản của Gnhà.
+- Gợi ý tên file ảnh và alt chứa từ khoá chính.</pre>
+    </article>
+
+    <article class="step" id="b4">
+      <h3><span class="num">4</span> Làm ảnh</h3>
+      <span class="role">Người làm ảnh</span>
+      <ul>
+        <li>Làm ảnh bìa và ảnh trong bài bằng ChatGPT hoặc Canva.</li>
+        <li>Ảnh định dạng WebP, dung lượng dưới 100 KB.</li>
+        <li>Tên file và mô tả ảnh (alt) có từ khóa chính.</li>
+        <li>Ảnh bìa ưu tiên khổ 16:9 (1920×1080 hoặc 1280×720). Chữ, logo và lời kêu gọi cách mép ít nhất khoảng 6% mỗi bên.</li>
+        <li>Không ghi giá, hotline hay Zalo trên ảnh bìa.</li>
+        <li>Chỉ logo Gnhà. Không logo hay thương hiệu khác.</li>
+        <li>Dòng thương hiệu trên ảnh: «LS Thắng – CEO Gnhà».</li>
+        <li>Trước khi nộp: cắt thử đúng khung 16:9 như trang web, đọc lại từng chữ. Mất một chữ hoặc một nét logo thì không được dùng. Không chỉ nhìn file gốc.</li>
+      </ul>
+    </article>
+
+    <article class="step" id="b5">
+      <h3><span class="num">5</span> Tự kiểm</h3>
+      <span class="role">Người viết · Người làm ảnh kiểm thêm ảnh bìa</span>
+      <p>Soát chính tả. Đếm số chữ và mật độ từ khóa. Kiểm H1, meta, đường dẫn, FAQ, link nội bộ. Kiểm ảnh bìa bằng bản cắt 16:9. Xong mới nộp cho Người chấm. Chưa lưu nháp trên hệ thống đăng bài ở bước này.</p>
+    </article>
+
+    <article class="step" id="b6">
+      <h3><span class="num">6</span> Chấm điểm</h3>
+      <span class="role">Người chấm</span>
+      <p><strong>Cổng loại ngay.</strong> Sai một điều dưới đây thì trả lại, không chấm tiếp:</p>
+      <ul>
+        <li>Kể chuyện, có nhân vật, hoặc xưng «tôi».</li>
+        <li>H1 dài hơn 60 ký tự.</li>
+        <li>Sai thương hiệu, sai hotline hoặc Zalo.</li>
+        <li>Có link ra ngoài website Gnhà.</li>
+        <li>Dùng chữ «hoa hồng».</li>
+        <li>Số liệu không có nguồn.</li>
+        <li>Hứa chắc kết quả.</li>
+        <li>Ghi giá trong blog.</li>
+      </ul>
+      <p>Bài qua cổng loại rồi mới chấm:</p>
+      <ul>
+        <li><strong>Điểm SEO:</strong> thang 100, đạt từ 80 trở lên (từ khóa, đúng ý tìm kiếm, cấu trúc H2/H3, meta và đường dẫn, link nội bộ, độ dài, FAQ, ảnh có tên và alt).</li>
+        <li><strong>Điểm AI (giống người viết):</strong> thang 100, đạt từ 75 trở lên (không văn máy, có chi tiết nghề, đúng giọng Gnhà, nhịp câu, kết bài là việc cần làm).</li>
+        <li><strong>Hai công cụ AI khác nhau</strong> chấm cùng một bản, mỗi lần một cuộc trò chuyện mới. Điểm cuối là điểm thấp hơn từng phần. Hai bên lệch quá 15 điểm thì ghi lý do và lấy điểm thấp.</li>
+        <li><strong>Bốn tiêu chí</strong> (thang 10): giống người · thông tin đúng · thuyết phục · dễ tìm trên Google và AI. Mọi tiêu chí phải từ 8 trở lên. Chưa đạt thì sửa và chấm lại.</li>
+      </ul>
+      <p>Không tự chấm bài của chính mình để cho qua. Không nâng điểm để kịp giờ đăng. Chấm đúng bản sẽ đăng.</p>
+    </article>
+
+    <article class="step" id="b7">
+      <h3><span class="num">7</span> Kiểm pháp lý</h3>
+      <span class="role">Người kiểm pháp lý</span>
+      <p>Người kiểm pháp lý đọc luật trong bài. Kết luận phải là <strong>ĐẠT</strong>.</p>
+      <div class="okbox">
+        Chỉ được đăng khi đã đạt cả hai cổng: cổng chấm (SEO từ 80, AI từ 75, mọi tiêu chí từ 8) <strong>và</strong> kiểm pháp lý <strong>ĐẠT</strong>. Đạt thì đăng theo lịch đã duyệt. Không chờ lãnh đạo duyệt từng bài. Không lưu nháp trên hệ thống đăng bài khi chưa qua hai cổng này.
+      </div>
+    </article>
+
+    <article class="step" id="b8">
+      <h3><span class="num">8</span> Đăng web, mở bài kiểm, trỏ link bài cũ</h3>
+      <span class="role">Người đăng web</span>
+      <ol>
+        <li>Đăng trên hệ thống bài viết (Strapi tại news.gnha.vn). Mở đúng bài đã có khi làm mới. Không tạo bài trùng. Không đổi đường dẫn bài cũ.</li>
+        <li>Mỗi bài chỉ gắn <strong>một danh mục</strong> đã có, đúng dịch vụ của bài.</li>
+        <li>Tải ảnh bìa đã kiểm khung 16:9. Gán cùng một ảnh cho ảnh đại diện và ảnh mạng xã hội.</li>
+        <li>Điền đủ tiêu đề, đường dẫn ngắn có từ khóa, nội dung giữ H2/H3, khối SEO (title 50–60 ký tự, mô tả 140–160 ký tự).</li>
+        <li><strong>Ngay sau khi đăng</strong>, mở bài trên gnha.vn bằng máy tính và điện thoại. Đọc từng chữ trên ảnh bìa (tiêu đề, lời kêu gọi, dòng «LS Thắng – CEO Gnhà», logo). Soát H1, mục lục, FAQ, link nội bộ, đúng danh mục, khối bài liên quan, link trang dịch vụ và lời kêu gọi kiểm tra trọn gói.</li>
+        <li>Ảnh bị cắt chữ hoặc logo thì thay ảnh ngay trong cùng bài, không đổi đường dẫn, rồi kiểm lại. Chưa mở trang sống và chưa nhìn ảnh thì việc đăng chưa xong.</li>
+        <li>Quay lại sửa 1–2 bài cũ cùng cụm, trỏ link sang bài mới.</li>
+        <li>Ghi link bài và từ khóa chính vào sổ điểm.</li>
+      </ol>
+    </article>
+
+    <article class="step" id="b9">
+      <h3><span class="num">9</span> Chia sẻ Facebook và Zalo</h3>
+      <span class="role">Người đăng Facebook/Zalo</span>
+      <ul>
+        <li><strong>Facebook:</strong> viết bài tóm tắt, đặt link bài web ở bình luận đầu. Chỉ đăng trên máy tính mạng xã hội của công ty. Nhịp khoảng 1–2 bài mỗi ngày, theo lịch đã duyệt.</li>
+        <li><strong>Zalo:</strong> chỉ chia sẻ vào nhóm cộng đồng. Tối đa 1 bài/ngày/nhóm. Không đăng vào nhóm khách đang làm dịch vụ. Tin gồm ảnh, tên bài, chữ «Chi tiết bài viết tại đây» kèm link, và chân trang (website, TikTok, hotline 1900.58.88.57).</li>
+        <li>Không cần duyệt riêng khi bài đã qua cổng chấm và kiểm pháp lý.</li>
+      </ul>
+    </article>
+
+    <article class="step" id="b10">
+      <h3><span class="num">10</span> Đo kết quả sau 7 ngày và 30 ngày</h3>
+      <span class="role">Người đo kết quả</span>
+      <p>Sau 7 ngày và sau 30 ngày, kéo số trên Google Search Console và GA4: vị trí từ khóa chính, lượt hiển thị, click, CTR, khách để lại số điện thoại hoặc liên hệ. Ghi vào sổ điểm.</p>
+      <p>Mỗi thứ Hai, quét các bài đã đăng. So với tuần trước và với bài đối thủ đang đứng nhất.</p>
+    </article>
+
+    <article class="step" id="b11">
+      <h3><span class="num">11</span> Chỉnh bài khi số chưa đạt</h3>
+      <span class="role">Người viết · rồi chấm lại</span>
+      <ul>
+        <li>Bài tụt hạng, ra ngoài top 10, hoặc CTR thấp: tra lại từ khóa, xem đối thủ mới viết gì, viết bổ sung, chấm lại, cập nhật ngày sửa.</li>
+        <li>Có người xem nhưng không có khách liên hệ: sửa lời kêu gọi, gắn công cụ Gnhà, form Zalo.</li>
+      </ul>
+    </article>
+
+    <article class="step" id="b12">
+      <h3><span class="num">12</span> Hằng tháng: hỏi AI có nhắc Gnhà không</h3>
+      <span class="role">Người đo kết quả</span>
+      <p>Hằng tháng, hỏi các công cụ AI theo đúng từ khóa của bài: có nhắc Gnhà không, có dẫn link không. Hỏi khách quan. Không tự giới thiệu là Gnhà. Không gợi ý đáp án.</p>
+      <p>Ghi lại câu trả lời và thời điểm (giờ Việt Nam). Chưa được nhắc thì bổ sung đoạn trả lời ngắn đầu bài, FAQ và nguồn luật rõ, rồi hỏi lại.</p>
+    </article>
+
+    <article class="step" id="b13">
+      <h3><span class="num">13</span> Bài đạt thành kịch bản clip</h3>
+      <span class="role">Người viết kịch bản / dựng clip</span>
+      <p>Bài đã đạt hoặc tin nóng được chuyển thành kịch bản clip. Clip cần hình động và lời thoại. Không đăng ảnh đứng lên TikTok.</p>
+    </article>
+  </section>
+
+  <section class="sec" id="dieu-cam">
+    <h2>Điều cấm</h2>
+    <div class="ban">
+      <ul>
+        <li>Không đăng khi chưa qua cổng chấm và kiểm pháp lý ĐẠT. Không lưu nháp trên hệ thống đăng bài khi chưa qua hai cổng này.</li>
+        <li>Không chép câu đối thủ. Trong bài chỉ được so sánh trực tiếp với Guland. Không nêu tên đối thủ khác. Không nêu tên hay ghi công người ngoài.</li>
+        <li>Không ghi giá trong blog. Không đồng hồ đếm ngược. Không ghi số suất.</li>
+        <li>Dùng «thưởng giới thiệu», không dùng «hoa hồng».</li>
+        <li>Không viết «15 năm» hay tính số năm. Viết «hoạt động từ 2015».</li>
+        <li>Không dùng từ tuyệt đối: «đầu tiên», «duy nhất», «nhất», «chắc chắn được cấp sổ», «loại bỏ hoàn toàn rủi ro», «hoàn tiền 100%»…</li>
+        <li>Không gắn link ra ngoài website Gnhà. Chỉ dùng link nội bộ đã kiểm còn mở.</li>
+        <li>Không bịa số liệu, ca khách, nguồn. Ví dụ thì ghi rõ là ví dụ minh họa.</li>
+        <li>Không logo hay thương hiệu khác. Viết «Gnhà», không «G nhà», «GNHÀ», «Gờ Nhà».</li>
+        <li>Không gọi Gnhà là công ty bất động sản.</li>
+        <li>Không đăng Facebook hay TikTok ngoài máy tính mạng xã hội của công ty.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="tieu-chi">
+    <h2>Thế nào là bài đạt</h2>
+    <div class="okbox">
+      <ul>
+        <li>Mỗi bài có: bản ghi đối thủ, từ khóa chính, phiếu điểm đủ, link bài đã đăng, dòng trên sổ điểm.</li>
+        <li>Đo được số sau 7 ngày và 30 ngày.</li>
+        <li>Bài đạt cổng chấm và kiểm pháp lý ở lần đầu hoặc lần sửa lại.</li>
+        <li>Bài chưa vào top 10 sau 30 ngày phải có kế hoạch làm mới.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="checklist">
+    <h2>Danh sách kiểm trước khi đăng</h2>
+    <p>In hoặc mở trang này. Đánh dấu từng dòng. Thiếu một dòng thì chưa đăng.</p>
+    <div class="card">
+      <ul class="check">
+        <li><input type="checkbox"> Đã chọn từ khóa chính đúng cái lo của khách; đã ghi các từ khóa phụ đã phủ trong bài.</li>
+        <li><input type="checkbox"> Đã tra Google, đọc 3–5 bài top, có bản ghi đối thủ. Không chép câu. Nếu đối thủ chỉ 1 tình huống thì đã giữ tựa top và thêm tình huống khó.</li>
+        <li><input type="checkbox"> Đã kiểm Gnhà chưa có bài cùng ý (có rồi thì làm mới, giữ đường dẫn).</li>
+        <li><input type="checkbox"> Đã đọc trang dịch vụ trên gnha.vn. Từ chuyên môn đã hiểu trước khi viết.</li>
+        <li><input type="checkbox"> Bài đã biên tập giọng người, không nộp nguyên văn ChatGPT.</li>
+        <li><input type="checkbox"> Mở bài bằng tình huống cụ thể, không mở bằng câu hỏi, không xưng «tôi», không kể ca khách.</li>
+        <li><input type="checkbox"> H1 tối đa 60 ký tự, có từ khóa. Meta title 50–60. Meta description 140–160. Đường dẫn ngắn có từ khóa.</li>
+        <li><input type="checkbox"> H2 đánh số. FAQ 5 câu đánh số. Bài khoảng 800–1500 chữ.</li>
+        <li><input type="checkbox"> 3–5 link nội bộ cùng cụm, đã kiểm còn mở. Có đoạn gắn công cụ Gnhà. Lời kêu gọi trỏ trang kiểm tra pháp lý trọn gói.</li>
+        <li><input type="checkbox"> Luật và số liệu đã đối chiếu văn bản chính thức. Việc chưa rõ đã chuyển Người kiểm pháp lý.</li>
+        <li><input type="checkbox"> Ảnh WebP dưới 100 KB. Tên file và alt có từ khóa. Ảnh bìa khổ 16:9, đã cắt thử, chữ và logo không bị mất.</li>
+        <li><input type="checkbox"> Ảnh bìa không ghi giá, hotline hay Zalo. Chỉ logo Gnhà. Có dòng «LS Thắng – CEO Gnhà».</li>
+        <li><input type="checkbox"> Không ghi giá trong bài. Không «hoa hồng» (đã dùng «thưởng giới thiệu»). Không «15 năm». Không từ tuyệt đối. Không link ngoài. Không bịa số, ca khách, nguồn.</li>
+        <li><input type="checkbox"> Trong bài chỉ so sánh với Guland. Không nêu tên đối thủ khác.</li>
+        <li><input type="checkbox"> Viết «Gnhà» có dấu. Không gọi Gnhà là công ty bất động sản.</li>
+        <li><input type="checkbox"> Đã tự kiểm chính tả, số chữ, mật độ từ khóa, ảnh bìa.</li>
+        <li><input type="checkbox"> Người chấm: qua cổng loại; SEO từ 80; AI từ 75; hai AI khác nhau; mọi tiêu chí từ 8.</li>
+        <li><input type="checkbox"> Người kiểm pháp lý kết luận ĐẠT.</li>
+        <li><input type="checkbox"> Người giao việc đã xác nhận hai cổng đều đạt.</li>
+        <li><input type="checkbox"> (Sau khi bấm đăng) Đã mở bài trên gnha.vn bằng máy tính và điện thoại, nhìn ảnh bìa, danh mục, link nội bộ. Đã sửa 1–2 bài cũ cùng cụm để trỏ sang bài mới. Đã ghi link và từ khóa vào sổ điểm.</li>
+      </ul>
+    </div>
+    <div class="warn">
+      <strong>Chưa đánh đủ các dòng trên thì chưa đăng.</strong> Chia sẻ Facebook và Zalo chỉ làm sau khi bài đã lên web và đã kiểm trang sống. Zalo: tối đa 1 bài/ngày/nhóm cộng đồng.
+    </div>
+  </section>
+
+  <p class="footer">Công ty Cổ phần Gnhà · Tài liệu nội bộ cho nhân viên · Quy trình viết bài · Bản 05/12/2026 (giờ Việt Nam)</p>
+</div>
+<script>
+function copyPrompt(){
+  const el = document.getElementById('prompt-mau');
+  const btn = document.querySelector('.btn');
+  const text = el.innerText;
+  navigator.clipboard.writeText(text).then(function(){
+    btn.textContent = 'Đã sao chép prompt';
+    setTimeout(function(){ btn.textContent = 'Sao chép prompt mẫu'; }, 2000);
+  }).catch(function(){
+    btn.textContent = 'Hãy bôi đen và sao chép trong khung';
+  });
+}
+</script>
+</body>
+</html>
