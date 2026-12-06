@@ -27,6 +27,7 @@
   function start() {
     getApi().then(function (api) {
       api = String(api || '').replace(/\/$/, '');
+      if (api === 'tawk' || api === 'off') throw 0; /* công tắc: config.json {"api":"tawk"} -> dùng lại Tawk */
       return timeoutFetch(api + '/health', { cache: 'no-store' }, 5000).then(function (r) { if (!r.ok) throw 0; return r.json(); })
         .then(function (h) { if (!h.ok) throw 0; mount(api); });
     }).catch(loadTawk);
