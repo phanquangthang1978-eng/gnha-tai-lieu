@@ -44,23 +44,23 @@
     var root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
     root.innerHTML = '<style>' +
       ':host{all:initial}*{box-sizing:border-box;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}' +
-      '.btn{width:60px;height:60px;border-radius:50%;background:#0b4ea2;color:#fff;border:0;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;position:relative}' +
+      '.btn{width:60px;height:60px;border-radius:50%;background:#e8541e;color:#fff;border:0;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;position:relative}' +
       '.btn svg{width:30px;height:30px}.dot{position:absolute;top:2px;right:2px;width:14px;height:14px;background:#22c55e;border:2px solid #fff;border-radius:50%}' +
       '.tip{position:absolute;left:70px;bottom:12px;background:#fff;color:#1b2b44;padding:8px 12px;border-radius:10px;font-size:13px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}' +
       '.p{position:absolute;left:0;bottom:72px;width:370px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 110px);background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden;color:#1b2b44}' +
-      '.p.o{display:flex}.hd{background:#0b4ea2;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}.hd b{font-size:15px;display:block}.hd small{opacity:.85;font-size:12px}' +
+      '.p.o{display:flex}.hd{background:#e8541e;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}.hd b{font-size:15px;display:block}.hd small{opacity:.85;font-size:12px}' +
       '.x{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}' +
       '.ls{flex:1;overflow-y:auto;padding:12px;background:#f4f7fb;font-size:14px;line-height:1.45}' +
       '.m{max-width:86%;padding:9px 12px;border-radius:14px;margin:6px 0;white-space:pre-wrap;word-wrap:break-word}' +
-      '.m.b{background:#fff;border:1px solid #e1e7f0;border-bottom-left-radius:4px}.m.u{background:#0b4ea2;color:#fff;margin-left:auto;border-bottom-right-radius:4px}' +
-      '.m a{color:#0b4ea2}.m.u a{color:#fff}.q{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}' +
-      '.q button{background:#fff;border:1px solid #0b4ea2;color:#0b4ea2;border-radius:16px;padding:6px 10px;font-size:13px;cursor:pointer}' +
+      '.m.b{background:#fff;border:1px solid #e1e7f0;border-bottom-left-radius:4px}.m.u{background:#e8541e;color:#fff;margin-left:auto;border-bottom-right-radius:4px}' +
+      '.m a{color:#e8541e}.m.u a{color:#fff}.q{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}' +
+      '.q button{background:#fff;border:1px solid #e8541e;color:#e8541e;border-radius:16px;padding:6px 10px;font-size:13px;cursor:pointer}' +
       '.ty{color:#6b7a90;font-size:13px;padding:4px 2px}.f{display:flex;gap:6px;padding:10px;border-top:1px solid #e6ebf2;background:#fff}' +
       '.f textarea{flex:1;resize:none;border:1px solid #cfd8e5;border-radius:10px;padding:8px 10px;font-size:14px;height:42px;max-height:100px;outline:none;color:#1b2b44;background:#fff}' +
-      '.f button{background:#0b4ea2;color:#fff;border:0;border-radius:10px;padding:0 14px;font-size:14px;cursor:pointer}' +
+      '.f button{background:#e8541e;color:#fff;border:0;border-radius:10px;padding:0 14px;font-size:14px;cursor:pointer}' +
       '.ld{background:#fff;border:1px solid #f0c36d;border-radius:12px;padding:10px;margin:6px 0}.ld input{width:100%;margin:4px 0;padding:8px;border:1px solid #cfd8e5;border-radius:8px;font-size:14px}' +
       '.ld button{width:100%;margin-top:4px;background:#e8a100;color:#fff;border:0;border-radius:8px;padding:8px;font-size:14px;cursor:pointer}' +
-      '.ft{font-size:11px;color:#7a879a;text-align:center;padding:4px 8px 8px;background:#fff}.ft a{color:#0b4ea2;text-decoration:none}' +
+      '.ft{font-size:11px;color:#7a879a;text-align:center;padding:4px 8px 8px;background:#fff}.ft a{color:#e8541e;text-decoration:none}' +
       '@media(max-width:480px){.p{position:fixed;left:8px;right:8px;bottom:84px;width:auto;height:calc(100vh - 100px)}}' +
       '</style>' +
       '<div class="p" part="panel"><div class="hd"><div><b>Gnhà – Trợ lý tự động</b><small>Trả lời ngay · Chuyên viên 08:00–21:00, kể cả CN</small></div><button class="x" aria-label="Đóng">×</button></div>' +
@@ -113,7 +113,7 @@
     root.querySelector('.x').onclick = function () { open(false); };
     S.onclick = function () { send(); };
     T.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
-    if (st.open) open(true);
+    if (st.open) open(true); setTimeout(function () { tip.style.display = 'none'; }, 12000);
     window.GnhaChat = { open: function () { open(true); }, close: function () { open(false); } };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
