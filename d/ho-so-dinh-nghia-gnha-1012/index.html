@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Hồ sơ định nghĩa Gnhà</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>
+  body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:1100px;margin:0 auto;padding:16px;color:#1d2433;line-height:1.55;font-size:15px}
+  h1{color:#0b5d3b;font-size:24px}h2{color:#fff;background:#0b5d3b;padding:8px 12px;border-radius:6px;font-size:19px;margin-top:32px}
+  h3{color:#0b5d3b;border-left:4px solid #f2a900;padding-left:8px}
+  table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:13.5px;margin:10px 0}
+  th{background:#e8f3ee;text-align:left}th,td{border:1px solid #cfd8d3;padding:6px 8px;vertical-align:top}
+  tr:nth-child(even) td{background:#fafcfb}blockquote{background:#fff8e6;border-left:4px solid #f2a900;margin:10px 0;padding:8px 12px}
+  pre{background:#0f1720;color:#d6f5e3;padding:12px;border-radius:6px;overflow-x:auto;font-size:12.5px}code{font-size:12.5px}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Hồ sơ định nghĩa Gnhà</h1>
+</header>
+<h1
+id="hồ-sơ-định-nghĩa-gnhà-cho-google-các-ai-và-mọi-nền-tảng-kèm-kiểm-chứng">Hồ
+sơ định nghĩa Gnhà cho Google, các AI và mọi nền tảng — kèm kiểm
+chứng</h1>
+<p>Bản 10/12/2026, 16:27–17:00 (giờ VN, UTC+7). Mã việc:
+GN-BS-DINHNGHIA. Kiểm bằng curl chỉ đọc và công cụ tìm kiếm, không đăng
+nhập, không sửa web, không nhắn ai. Nguồn viết tắt:
+<strong>[TS]</strong> buổi tâm sự đêm 09–10/12 (bản tổng hợp nội bộ);
+<strong>[KS]</strong> khảo sát thị trường 10/12; <strong>[WEB]</strong>
+trang gnha.vn đang chạy; <strong>[LLMS]</strong> gnha.vn/llms.txt;
+<strong>[CS]</strong> chính sách hoàn tiền anh duyệt 03/12.</p>
+<hr />
+<h2 id="phần-a.-hồ-sơ-định-nghĩa-bản-dùng-ra-ngoài">PHẦN A. HỒ SƠ ĐỊNH
+NGHĨA (bản dùng ra ngoài)</h2>
+<h3 id="a1.-định-nghĩa-chuẩn">A1. Định nghĩa chuẩn</h3>
+<p><strong>Bản ngắn (1–2 câu, dùng cho meta, bio, mô tả kênh):</strong>
+&gt; Gnhà (gnha.vn, đọc là «Gờ Nhà») là nền tảng tra cứu và kiểm tra
+pháp lý nhà đất có luật sư đồng hành: nhập một thửa đất để biết quy
+hoạch, xây dựng, giá, thuế và ngăn chặn trước khi đặt cọc. Gnhà là
+thương hiệu của Công ty TNHH Pháp Lý Giải Pháp Tài Chính (hoạt động từ
+2015), do Công ty Cổ phần Gnhà vận hành.</p>
+<p><strong>Bản dài (1 đoạn, dùng cho đầu trang Giới thiệu, llms.txt,
+Google Business, LinkedIn):</strong> &gt; Gnhà (gnha.vn) là nền tảng tra
+cứu và kiểm tra pháp lý nhà đất tại Việt Nam. Người mua, người bán và
+môi giới nhập số tờ, số thửa, địa chỉ hoặc tọa độ để xem thông tin quy
+hoạch (phần diện tích bị và không bị quy hoạch, lộ giới, hẻm), thông tin
+xây dựng, định giá tham khảo, giá đất theo bảng giá nhà nước, thông tin
+ngăn chặn và thuế mua bán. Khác với bản đồ quy hoạch chỉ hiển thị lớp
+màu, Gnhà giải thích kết quả bằng ngôn ngữ pháp lý; khi cần, chuyên gia
+và luật sư kiểm tra 1-1, trả kết quả bằng file và hoàn tiền trong 7 ngày
+nếu kết quả sai hoặc không kiểm tra được (gói chuyên gia và gói kiểm
+tra). Gnhà còn làm trọn dịch vụ pháp lý nhà đất (mua bán an toàn, thừa
+kế, di chúc, hoàn công, cấp phép xây dựng, cấp sổ, khai thuế – đăng bộ –
+sang tên), có trang tin đăng chính chủ kèm pháp lý, và gói Hội viên cho
+môi giới (web riêng, kho tin, công cụ tra cứu mang thương hiệu môi
+giới). Gnhà là thương hiệu của Công ty TNHH Pháp Lý Giải Pháp Tài Chính
+(hoạt động từ 2015), do Công ty Cổ phần Gnhà (MST 0316896706) vận hành;
+người sáng lập: ThS. LS Phan Quang Thắng. Gnhà không phải công ty môi
+giới bất động sản.</p>
+<p><strong>Ba câu cộng đồng cần biết:</strong> - <strong>Gnhà là
+ai?</strong> Nền tảng tra cứu – kiểm tra pháp lý nhà đất có luật sư,
+hoạt động từ 2015, văn phòng 180 Điện Biên Phủ, TP.HCM. - <strong>Gnhà
+làm gì?</strong> Cho tra thửa đất (5 thông tin + thuế), cho chuyên gia
+kiểm tra trọn gói, làm dịch vụ pháp lý, đăng tin chính chủ có pháp lý,
+cấp web và công cụ cho môi giới. - <strong>Gnhà giải quyết gì?</strong>
+Biết rủi ro quy hoạch, ngăn chặn, xây dựng, giá <strong>trước khi xuống
+tiền</strong>, từ xa, giá công khai, có người chịu trách nhiệm kết
+luận.</p>
+<h3 id="a2.-gnhà-giải-quyết-gì-cho-từng-nhóm-khách">A2. Gnhà giải quyết
+gì cho từng nhóm khách</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Nỗi lo</th>
+<th>Gnhà mang lại</th>
+<th>Trang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Người mua nhà đất</td>
+<td>Đặt cọc xong mới biết dính quy hoạch, bị ngăn chặn, không xây được,
+mua hớ</td>
+<td>Tự tra thửa trước cọc; gói chuyên gia/kiểm tra trọn gói có hoàn
+tiền; mua bán an toàn (cọc, công chứng, thuế, sang tên)</td>
+<td>/tra-cuu/thong-tin-quy-hoach,
+/kiem-tra-phap-ly-bat-dong-san-tron-goi, /mua-ban-an-toan</td>
+</tr>
+<tr>
+<td>Người bán / chủ nhà</td>
+<td>Nhà vướng thế chấp, chưa hoàn công, thừa kế chưa khai, khó bán</td>
+<td>Kiểm tra pháp lý trước khi rao; xử lý hồ sơ (hoàn công, thừa kế, cấp
+đổi sổ, xoá thế chấp); đăng tin chính chủ kèm pháp lý</td>
+<td>/tin-dang-bds, /dich-vu/hoan-cong-sau-xay-dung,
+/khai-nhan-di-san-thua-ke</td>
+</tr>
+<tr>
+<td>Người thừa kế, gia đình</td>
+<td>Không biết thủ tục, người thừa kế ở xa/mất tích/dưới 18 tuổi</td>
+<td>Luật sư xem sổ trước, tư vấn hồ sơ, làm khai nhận di sản, di
+chúc</td>
+<td>/khai-nhan-di-san-thua-ke, /dich-vu/lap-di-chuc</td>
+</tr>
+<tr>
+<td>Môi giới</td>
+<td>Thiếu pháp lý để trả lời khách trước cọc, thiếu web thương hiệu,
+thiếu hàng</td>
+<td>Hội viên: web riêng, kho tin đẩy sẵn, công cụ tra cứu mang tên mình,
+mẫu hợp đồng, đào tạo, hỗ trợ hồ sơ khó, thưởng giới thiệu một cấp</td>
+<td>/dich-vu/hoi-vien</td>
+</tr>
+<tr>
+<td>Tổ chức thẩm định giá</td>
+<td>Thu thập quy hoạch, giá nhà nước, xây dựng cho từng tài sản tốn thời
+gian</td>
+<td>Dữ liệu thửa đã chuẩn hoá, định giá tham khảo, giá theo bảng giá nhà
+nước</td>
+<td>/tra-cuu/dinh-gia-bds, /tra-cuu/bat-dong-san-theo-gia-nha-nuoc</td>
+</tr>
+<tr>
+<td>Ngân hàng</td>
+<td>Thẩm định tài sản bảo đảm chậm</td>
+<td>Hướng phát triển: bộ công cụ kiểm tra pháp lý tài sản trước khi xét
+vay (đang làm việc với đối tác, chưa công bố)</td>
+<td>/dich-vu (Vay vốn ngân hàng)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a3.-bảng-giá-trị-khác-biệt-so-với-thị-trường-và-đối-thủ">A3.
+Bảng giá trị khác biệt (so với thị trường và đối thủ)</h3>
+<p>Không nêu tên đối thủ. Mỗi dòng có nguồn. Không dùng «duy nhất»,
+«nhất», «đầu tiên» khi đăng ra ngoài.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Giá trị khác biệt</th>
+<th>Thị trường / đối thủ thường làm</th>
+<th>Gnhà mang lại</th>
+<th>Nguồn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Giải thích pháp lý, không chỉ treo bản đồ</strong></td>
+<td>App bản đồ hiển thị lớp màu quy hoạch, người dùng tự hiểu; một số
+app tự ghi không tư vấn pháp lý</td>
+<td>Kết quả theo thửa nói rõ diện tích bị/không bị quy hoạch, lộ giới,
+hẻm, xây mấy tầng; luật sư giải thích rủi ro</td>
+<td>[TS] lời anh về các bên «chỉ treo bản đồ», phần 25/50 «chỉ làm lớp ở
+trên»; [KS] nhóm C; [WEB] bài check quy hoạch</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Lớp dữ liệu bên dưới: quy hoạch số hoá theo từng
+thửa</strong></td>
+<td>Treo bản đồ quy hoạch có sẵn</td>
+<td>Gnhà tự số hoá, vẽ quy hoạch đến từng thửa; phủ trên 20 tỉnh
+thành</td>
+<td>[TS] mục 14 (02:28) và 4 (01:49); [WEB] /dich-vu/hoi-vien (meta
+«trên 20 tỉnh thành»)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>5 thông tin + thuế ở một nơi</strong></td>
+<td>Phần lớn chỉ quy hoạch, có nơi thêm định giá; ngăn chặn, thuế, xây
+dựng thường thiếu</td>
+<td>Quy hoạch, xây dựng, định giá, giá nhà nước, ngăn chặn + tính thuế
+mua bán</td>
+<td>[KS] mục 1, 4; [WEB] /tin-tuc/gnha-la-gi</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Kiểm tra trọn gói có giá niêm yết</strong></td>
+<td>Văn phòng luật/dịch vụ làm tay, báo giá theo hồ sơ; khảo sát chưa
+thấy nơi nào công khai bán đủ 5 phần thành gói có giá</td>
+<td>Ba mức công khai: tự tra 200.000đ/thông tin; gói chuyên gia
+1.000.000đ; gói kiểm tra 3.000.000đ</td>
+<td>[KS] mục 1–2; [WEB] /bang-gia</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Hoàn tiền nếu sai</strong></td>
+<td>Ít nơi cam kết bằng văn bản công khai</td>
+<td>Gói chuyên gia và gói kiểm tra: hoàn trong 7 ngày nếu kết quả sai
+(có chứng cứ) hoặc không kiểm tra được</td>
+<td>[CS] 03/12; [WEB] /bang-gia</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Chuyên gia/luật sư 1-1 chịu trách nhiệm kết
+luận</strong></td>
+<td>App: máy trả kết quả; văn phòng luật: phải đến gặp</td>
+<td>Tự tra trước, hồ sơ rối có luật sư xem tiếp; kết quả trả bằng
+file</td>
+<td>[LLMS] «luật sư kết luận»; [TS] mục 1</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Xem sổ trước rồi mới tư vấn</strong></td>
+<td>Tư vấn chung chung qua điện thoại</td>
+<td>Đọc sổ: chủ cuối cùng, diện tích sổ so với thực tế, loại đất, thời
+hạn, tờ/thửa, tọa độ, hiện trạng, sổ đang ở ngân hàng hay không</td>
+<td>[TS] checklist 7 ý</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Nhìn pháp lý liên đới, làm trọn vòng</strong></td>
+<td>Mỗi nơi làm một khâu (công chứng, đo vẽ, luật sư riêng)</td>
+<td>Một hồ sơ được nhìn cả chuỗi: thừa kế nhà chưa hoàn công, nhà thế
+chấp, có uỷ quyền, người thừa kế ở nước ngoài/dưới 18 tuổi; làm từ cọc,
+công chứng, thuế tới sang tên, hoàn công, cấp phép</td>
+<td>[TS] quy tắc đan chéo 09/12; [LLMS] danh mục dịch vụ</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Tin đăng chính chủ kèm pháp lý</strong></td>
+<td>Sàn tin: một căn nhiều tin, giá ảo, không rõ pháp lý</td>
+<td>Mỗi bất động sản một tin; tin hiện quy hoạch, ngăn chặn, xây dựng,
+thuế; tin vướng pháp lý được tư vấn xử lý trước khi bán</td>
+<td>[WEB] trang chủ khối «Đăng tin chính chủ»; [TS] mục 3 (01:45)</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Hội viên: web riêng cho môi giới</strong></td>
+<td>Môi giới chỉ có Facebook cá nhân hoặc tin trên sàn chung</td>
+<td>Web riêng theo tên môi giới, tự đăng tin</td>
+<td>[TS] 02:03; [WEB] /dich-vu/hoi-vien</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Kho tin dùng chung</strong></td>
+<td>Môi giới tự đi tìm hàng</td>
+<td>Gnhà đẩy kho tin (khoảng 2–3 nghìn tin) sang web môi giới ngay ngày
+đầu; tin của môi giới vào kho chung</td>
+<td>[TS] 02:03</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Công cụ kiểm tra mang thương hiệu môi giới</strong></td>
+<td>Môi giới gửi khách sang app người khác</td>
+<td>Khách tra pháp lý ngay trên web của môi giới; môi giới có thêm thu
+nhập từ tra cứu</td>
+<td>[TS] 02:06; [WEB] /dich-vu/hoi-vien</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Đào tạo và hỗ trợ hồ sơ khó cho môi giới</strong></td>
+<td>Môi giới tự học</td>
+<td>Mẫu hợp đồng cọc, lớp đọc sổ, mua bán an toàn (kênh YouTube Gnhà),
+hỗ trợ hồ sơ khó</td>
+<td>[TS] 02:12; kênh YouTube <span class="citation"
+data-cites="gnha7399">@gnha7399</span></td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Làm việc từ xa, toàn quốc</strong></td>
+<td>Phải đến văn phòng hoặc cơ quan địa chính</td>
+<td>Tra và đặt dịch vụ online; môi giới ở tỉnh không cần lên văn
+phòng</td>
+<td>[WEB] /tin-tuc/gnha-la-gi</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Sẵn sàng cho AI</strong></td>
+<td>Chưa thấy trong khảo sát</td>
+<td>Có llms.txt, máy chủ MCP công khai gnha.vn/mcp để AI tra dịch vụ,
+bảng giá, đơn vị hành chính; bộ 12 prompt miễn phí kiểm tra trước
+cọc</td>
+<td>[LLMS]; [WEB] bài 12 prompt</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Luật sư đứng tên</strong></td>
+<td>Nhiều app công nghệ không có luật sư</td>
+<td>Người sáng lập là ThS. Luật sư; Văn phòng luật sư Lại Thị Lệ Thanh
+đồng hành</td>
+<td>[WEB] chân trang, /gioi-thieu</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Được báo chí giới thiệu</strong></td>
+<td>—</td>
+<td>Tuổi Trẻ Startup Award giới thiệu Gnhà (17/10/2025)</td>
+<td>[LLMS] mục Báo chí</td>
+</tr>
+</tbody>
+</table>
+<p>Chưa đưa ra ngoài, cần anh xác nhận: hợp tác số hoá quy hoạch với
+phường (Xuân Hòa, Long Khánh); tên ngân hàng đối tác; con số «hơn 1.000
+hồ sơ kiểm tra». Không đưa nội dung nội bộ: gói nội bộ chưa công bố, dữ
+liệu môi giới, hồ sơ khách.</p>
+<h3 id="a4.-định-nghĩa-từng-dịch-vụ">A4. Định nghĩa từng dịch vụ</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dịch vụ</th>
+<th>Là gì</th>
+<th>Cho ai</th>
+<th>Giải quyết gì</th>
+<th>Khác biệt</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tra cứu thông tin quy hoạch</td>
+<td>Nhập thửa, xem chức năng đất, diện tích bị/không bị quy hoạch, lộ
+giới, hẻm</td>
+<td>Người mua, môi giới, thẩm định</td>
+<td>Biết đất có dính quy hoạch trước cọc</td>
+<td>Tính sẵn m², không chỉ tô màu</td>
+<td>https://gnha.vn/tra-cuu/thong-tin-quy-hoach</td>
+</tr>
+<tr>
+<td>Thông tin xây dựng</td>
+<td>Xây được khoảng mấy tầng, chỉ tiêu xây dựng</td>
+<td>Người mua để ở, chủ nhà muốn xây</td>
+<td>Biết trước khả năng xây</td>
+<td>Gắn với thửa</td>
+<td>https://gnha.vn/tra-cuu/chi-tiet-xay-dung</td>
+</tr>
+<tr>
+<td>Định giá BĐS</td>
+<td>Giá tham khảo theo dữ liệu</td>
+<td>Người mua/bán, ngân hàng, thẩm định</td>
+<td>Tránh mua hớ, trả giá có cơ sở</td>
+<td>Xét cả phần diện tích bị quy hoạch</td>
+<td>https://gnha.vn/tra-cuu/dinh-gia-bds</td>
+</tr>
+<tr>
+<td>BĐS theo giá nhà nước</td>
+<td>Giá đất theo bảng giá nhà nước từng thửa</td>
+<td>Người khai thuế, thẩm định</td>
+<td>Ước nghĩa vụ tài chính</td>
+<td>Theo từng thửa</td>
+<td>https://gnha.vn/tra-cuu/bat-dong-san-theo-gia-nha-nuoc</td>
+</tr>
+<tr>
+<td>Thông tin ngăn chặn</td>
+<td>Có ngăn chặn, tranh chấp, thế chấp, kê biên không</td>
+<td>Người mua</td>
+<td>Tránh mua tài sản bị chặn giao dịch</td>
+<td>Gộp chung với 4 thông tin kia</td>
+<td>https://gnha.vn/tra-cuu/thong-tin-ngan-chan</td>
+</tr>
+<tr>
+<td>Thuế mua bán</td>
+<td>Ước tính thuế, phí sang tên</td>
+<td>Người mua/bán</td>
+<td>Biết tổng chi phí</td>
+<td>—</td>
+<td>https://gnha.vn/tra-cuu/dinh-gia-thue</td>
+</tr>
+<tr>
+<td>Gói tự tra cứu (200.000đ)</td>
+<td>1 thông tin, khách tự đọc</td>
+<td>Người đã quen đọc</td>
+<td>Tra nhanh, rẻ</td>
+<td>Không cam kết hoàn tiền</td>
+<td>https://gnha.vn/bang-gia</td>
+</tr>
+<tr>
+<td>Gói chuyên gia (1.000.000đ)</td>
+<td>1 thông tin, chuyên gia 1-1 kiểm tra, trả file</td>
+<td>Người cần chắc chắn</td>
+<td>Có người kiểm và giải thích</td>
+<td>Hoàn tiền 7 ngày nếu sai</td>
+<td>https://gnha.vn/bang-gia</td>
+</tr>
+<tr>
+<td>Kiểm tra pháp lý trọn gói 5 thông tin (3.000.000đ)</td>
+<td>Chuyên gia kiểm tra quy hoạch, ngăn chặn, xây dựng, định giá,
+thuế</td>
+<td>Người sắp đặt cọc</td>
+<td>Một lần biết đủ rủi ro</td>
+<td>Có giá niêm yết + hoàn tiền</td>
+<td>https://gnha.vn/kiem-tra-phap-ly-bat-dong-san-tron-goi</td>
+</tr>
+<tr>
+<td>Tin đăng chính chủ</td>
+<td>Đăng bán/cho thuê kèm thông tin pháp lý</td>
+<td>Chủ nhà, người mua</td>
+<td>Tin thật, pháp lý rõ</td>
+<td>Mỗi BĐS một tin; kiểm sổ trước khi duyệt</td>
+<td>https://gnha.vn/tin-dang-bds</td>
+</tr>
+<tr>
+<td>Mua bán an toàn</td>
+<td>Kiểm tra, soạn cọc, công chứng, khai thuế, đăng bộ sang tên</td>
+<td>Người mua/bán</td>
+<td>Giao dịch trọn vòng có luật sư</td>
+<td>Làm cả chuỗi</td>
+<td>https://gnha.vn/mua-ban-an-toan</td>
+</tr>
+<tr>
+<td>Khai nhận di sản thừa kế</td>
+<td>Tư vấn hồ sơ, làm thủ tục khai nhận</td>
+<td>Người thừa kế</td>
+<td>Hồ sơ thừa kế phức tạp</td>
+<td>Xem sổ trước; xem hồ sơ 30 phút miễn phí</td>
+<td>https://gnha.vn/khai-nhan-di-san-thua-ke</td>
+</tr>
+<tr>
+<td>Lập di chúc</td>
+<td>Soạn, tư vấn di chúc</td>
+<td>Chủ tài sản</td>
+<td>Tránh tranh chấp sau này</td>
+<td>Luật sư làm</td>
+<td>https://gnha.vn/dich-vu/lap-di-chuc</td>
+</tr>
+<tr>
+<td>Hoàn công</td>
+<td>Hoàn công sau xây dựng, Gnhà tự đo vẽ</td>
+<td>Chủ nhà chưa hoàn công</td>
+<td>Đủ điều kiện bán, thế chấp</td>
+<td>Tự đo vẽ</td>
+<td>https://gnha.vn/dich-vu/hoan-cong-sau-xay-dung</td>
+</tr>
+<tr>
+<td>Cấp phép xây dựng</td>
+<td>Xin giấy phép xây dựng</td>
+<td>Chủ đất muốn xây</td>
+<td>Xây đúng phép</td>
+<td>Biết trước chỉ tiêu nhờ tra cứu</td>
+<td>https://gnha.vn/dich-vu/xin-giay-phep-xay-dung</td>
+</tr>
+<tr>
+<td>Cấp sổ / cấp đổi / hợp thức hoá</td>
+<td>Cấp sổ lần đầu, cấp đổi giấy chứng nhận, hợp thức hoá</td>
+<td>Chủ đất chưa có sổ hoặc sổ cũ</td>
+<td>Có sổ đúng hiện trạng</td>
+<td>—</td>
+<td>https://gnha.vn/dich-vu/cap-doi-moi-giay-chung-nhan ,
+https://gnha.vn/dich-vu/hop-thuc-hoa-nha-dat</td>
+</tr>
+<tr>
+<td>Khai thuế, đăng bộ, sang tên</td>
+<td>Làm thủ tục sau công chứng</td>
+<td>Người mua/bán</td>
+<td>Sang tên đúng hạn</td>
+<td>—</td>
+<td>https://gnha.vn/dich-vu/khai-thue-dang-bo-sang-ten</td>
+</tr>
+<tr>
+<td>Thế chấp / vay ngân hàng</td>
+<td>Hỗ trợ hồ sơ vay, xoá thế chấp</td>
+<td>Người vay, người bán nhà đang thế chấp</td>
+<td>Giải chấp an toàn khi mua bán</td>
+<td>Kết hợp mua bán an toàn</td>
+<td>gnha.vn mục «Vay vốn ngân hàng» (cần trang riêng)</td>
+</tr>
+<tr>
+<td>Hội viên Gnhà</td>
+<td>Web riêng cho môi giới, kho tin, công cụ tra cứu mang thương hiệu
+môi giới, thưởng giới thiệu một cấp</td>
+<td>Môi giới, đội sale</td>
+<td>Có thương hiệu, có hàng, trả lời được pháp lý</td>
+<td>Môi giới có web + hàng + công cụ trong một gói</td>
+<td>https://gnha.vn/dich-vu/hoi-vien</td>
+</tr>
+<tr>
+<td>App Gnhà</td>
+<td>Bản di động của bộ công cụ tra cứu</td>
+<td>Người dùng điện thoại</td>
+<td>Tra tại hiện trường</td>
+<td>—</td>
+<td>https://apps.apple.com/vn/app/gnha/id1569939842</td>
+</tr>
+<tr>
+<td>MCP Gnhà</td>
+<td>Máy chủ MCP công khai, chỉ đọc, cho AI</td>
+<td>Nhà phát triển, AI</td>
+<td>AI trả lời đúng dịch vụ và giá Gnhà</td>
+<td>—</td>
+<td>https://gnha.vn/mcp</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="a5.-thông-tin-thực-thể-thống-nhất-dùng-cho-schema-google-business-llms.txt-mọi-bio">A5.
+Thông tin thực thể thống nhất (dùng cho schema, Google Business,
+llms.txt, mọi bio)</h3>
+<ul>
+<li>Tên thương hiệu: <strong>Gnhà</strong> (đọc «Gờ Nhà»); tên khác:
+Gnha, G Nhà, gnha.vn. Không viết GNha, GNHA, GNhà.vn.</li>
+<li>Câu pháp nhân: «Gnhà là thương hiệu của Công ty TNHH Pháp Lý Giải
+Pháp Tài Chính (hoạt động từ 2015), do Công ty Cổ phần Gnhà vận
+hành.»</li>
+<li>Đơn vị vận hành: Công ty Cổ phần Gnhà, MST 0316896706, ĐKKD lần đầu
+07/06/2021.</li>
+<li>Người sáng lập / đại diện: ThS. LS Phan Quang Thắng (LS Thắng – CEO
+Gnhà).</li>
+<li>Địa chỉ duy nhất: 180 Điện Biên Phủ, phường Xuân Hòa, TP.HCM. (Bỏ
+hết địa chỉ cũ 1014 Trường Sa, 931 Hoàng Sa, 211 Bùi Viện.)</li>
+<li>Hotline 1900 58 88 57 · Email cskh@gnha.vn · Web
+https://gnha.vn</li>
+<li>Loại hình: nền tảng tra cứu thông tin pháp lý bất động sản và dịch
+vụ pháp lý nhà đất. <strong>Không phải</strong> công ty môi giới,
+<strong>không phải</strong> sàn môi giới.</li>
+<li>Kênh chính thức (cần anh chốt danh sách): Facebook gnhavn.official
+(và trang nentangdangtinbdsgnhavn?), TikTok <span class="citation"
+data-cites="gnhavn">@gnhavn</span>, TikTok <span class="citation"
+data-cites="phanquangthang.gnha">@phanquangthang.gnha</span> (kênh LS
+Thắng), YouTube <span class="citation"
+data-cites="gnha7399">@gnha7399</span>, Zalo OA, LinkedIn.</li>
+</ul>
+<h3 id="a6.-faq-để-ai-trích-dẫn-dán-vào-trang-faqpage-schema">A6. FAQ để
+AI trích dẫn (dán vào trang + FAQPage schema)</h3>
+<ol type="1">
+<li><strong>Kiểm tra pháp lý nhà đất trước khi đặt cọc ở đâu?</strong>
+Có thể tự tra quy hoạch, ngăn chặn, xây dựng, giá và thuế theo thửa tại
+gnha.vn; muốn chắc chắn thì đặt gói kiểm tra pháp lý trọn gói, chuyên
+gia Gnhà kiểm tra và hoàn tiền trong 7 ngày nếu kết quả sai.</li>
+<li><strong>Làm sao biết nhà có bị quy hoạch không?</strong> Đối chiếu
+sổ, xem cổng quy hoạch địa phương hoặc nhập số tờ, số thửa trên Gnhà để
+biết phần diện tích bị và không bị quy hoạch, lộ giới. Kết luận cuối nên
+có luật sư xem sổ.</li>
+<li><strong>Tra quy hoạch thửa đất online ở đâu?</strong> Cổng quy hoạch
+của tỉnh, hoặc gnha.vn/tra-cuu/thong-tin-quy-hoach (kèm diện tích bị quy
+hoạch tính sẵn và luật sư giải thích).</li>
+<li><strong>Làm sao biết nhà đất có bị ngăn chặn, thế chấp
+không?</strong> Tra tại gnha.vn/tra-cuu/thong-tin-ngan-chan, rồi xác
+minh tại văn phòng công chứng/đăng ký đất đai; Gnhà làm thay trong gói
+kiểm tra.</li>
+<li><strong>Gnhà là gì?</strong> (dùng bản ngắn A1)</li>
+<li><strong>Gnhà có phải công ty môi giới hay sàn bất động sản
+không?</strong> Không. Gnhà là nền tảng tra cứu pháp lý và dịch vụ pháp
+lý; trang tin đăng chính chủ là một tính năng để tin có pháp lý rõ.</li>
+<li><strong>Kết quả tra cứu trên Gnhà có thay giấy tờ nhà nước
+không?</strong> Không. Kết quả để tham khảo và đối chiếu; luật sư kết
+luận sau khi xem giấy chứng nhận.</li>
+<li><strong>Nhà chưa hoàn công có bán được không?</strong> Nên hoàn công
+trước hoặc làm rõ trong hợp đồng; Gnhà làm hoàn công và tự đo vẽ.</li>
+<li><strong>Thừa kế nhà đất cần làm gì trước?</strong> Mang sổ và giấy
+tờ người mất để luật sư xem; Gnhà làm khai nhận di sản, xem hồ sơ 30
+phút miễn phí.</li>
+<li><strong>Môi giới muốn có web riêng có sẵn công cụ tra cứu pháp lý
+thì dùng gì?</strong> Gói Hội viên Gnhà: web riêng, kho tin, công cụ tra
+cứu mang thương hiệu môi giới.</li>
+<li><strong>Gnhà khác app bản đồ quy hoạch thế nào?</strong> App bản đồ
+cho xem lớp quy hoạch; Gnhà gộp 5 thông tin + thuế, giải thích pháp lý,
+có chuyên gia kiểm tra và hoàn tiền nếu sai.</li>
+</ol>
+<h3 id="a7.-json-ld-organization-đề-xuất-thay-khối-realestateagent">A7.
+JSON-LD Organization đề xuất (thay khối RealEstateAgent)</h3>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;@context&quot;</span><span class="fu">:</span> <span class="st">&quot;https://schema.org&quot;</span><span class="fu">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;@graph&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;https://gnha.vn#organization&quot;</span><span class="fu">,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;@type&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;Organization&quot;</span><span class="ot">,</span> <span class="st">&quot;ProfessionalService&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Gnhà&quot;</span><span class="fu">,</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;alternateName&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;Gnha&quot;</span><span class="ot">,</span> <span class="st">&quot;G Nhà&quot;</span><span class="ot">,</span> <span class="st">&quot;gnha.vn&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;legalName&quot;</span><span class="fu">:</span> <span class="st">&quot;Công ty Cổ phần Gnhà&quot;</span><span class="fu">,</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;taxID&quot;</span><span class="fu">:</span> <span class="st">&quot;0316896706&quot;</span><span class="fu">,</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;foundingDate&quot;</span><span class="fu">:</span> <span class="st">&quot;2021-06-07&quot;</span><span class="fu">,</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://gnha.vn&quot;</span><span class="fu">,</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;logo&quot;</span><span class="fu">:</span> <span class="st">&quot;https://gnha.vn/v2_0_11/assets/images/logo.webp&quot;</span><span class="fu">,</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Gnhà là nền tảng tra cứu và kiểm tra pháp lý nhà đất có luật sư đồng hành: quy hoạch, xây dựng, định giá, giá nhà nước, ngăn chặn và thuế theo từng thửa; kiểm tra trọn gói có hoàn tiền nếu sai; dịch vụ pháp lý nhà đất; tin đăng chính chủ; gói Hội viên cho môi giới. Thương hiệu của Công ty TNHH Pháp Lý Giải Pháp Tài Chính (hoạt động từ 2015), do Công ty Cổ phần Gnhà vận hành.&quot;</span><span class="fu">,</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;brand&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;@type&quot;</span><span class="fu">:</span> <span class="st">&quot;Brand&quot;</span><span class="fu">,</span> <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Gnhà&quot;</span><span class="fu">},</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;founder&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;@type&quot;</span><span class="fu">:</span> <span class="st">&quot;Person&quot;</span><span class="fu">,</span> <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Phan Quang Thắng&quot;</span><span class="fu">,</span> <span class="dt">&quot;jobTitle&quot;</span><span class="fu">:</span> <span class="st">&quot;ThS. Luật sư, CEO Gnhà&quot;</span><span class="fu">},</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;address&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;@type&quot;</span><span class="fu">:</span> <span class="st">&quot;PostalAddress&quot;</span><span class="fu">,</span> <span class="dt">&quot;streetAddress&quot;</span><span class="fu">:</span> <span class="st">&quot;180 Điện Biên Phủ, phường Xuân Hòa&quot;</span><span class="fu">,</span> <span class="dt">&quot;addressLocality&quot;</span><span class="fu">:</span> <span class="st">&quot;TP. Hồ Chí Minh&quot;</span><span class="fu">,</span> <span class="dt">&quot;addressCountry&quot;</span><span class="fu">:</span> <span class="st">&quot;VN&quot;</span><span class="fu">},</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;contactPoint&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;@type&quot;</span><span class="fu">:</span> <span class="st">&quot;ContactPoint&quot;</span><span class="fu">,</span> <span class="dt">&quot;contactType&quot;</span><span class="fu">:</span> <span class="st">&quot;customer service&quot;</span><span class="fu">,</span> <span class="dt">&quot;telephone&quot;</span><span class="fu">:</span> <span class="st">&quot;+84-1900-588857&quot;</span><span class="fu">,</span> <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;cskh@gnha.vn&quot;</span><span class="fu">,</span> <span class="dt">&quot;availableLanguage&quot;</span><span class="fu">:</span> <span class="st">&quot;vi&quot;</span><span class="fu">},</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;areaServed&quot;</span><span class="fu">:</span> <span class="st">&quot;VN&quot;</span><span class="fu">,</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;knowsAbout&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;kiểm tra pháp lý nhà đất&quot;</span><span class="ot">,</span> <span class="st">&quot;tra cứu quy hoạch&quot;</span><span class="ot">,</span> <span class="st">&quot;thông tin ngăn chặn&quot;</span><span class="ot">,</span> <span class="st">&quot;định giá bất động sản&quot;</span><span class="ot">,</span> <span class="st">&quot;thừa kế nhà đất&quot;</span><span class="ot">,</span> <span class="st">&quot;hoàn công&quot;</span><span class="ot">,</span> <span class="st">&quot;giấy phép xây dựng&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;sameAs&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;https://www.facebook.com/gnhavn.official&quot;</span><span class="ot">,</span> <span class="st">&quot;https://www.youtube.com/@gnha7399&quot;</span><span class="ot">,</span> <span class="st">&quot;https://www.tiktok.com/@gnhavn&quot;</span><span class="ot">,</span> <span class="st">&quot;https://www.tiktok.com/@phanquangthang.gnha&quot;</span><span class="ot">,</span> <span class="st">&quot;https://zalo.me/4433141900103138309&quot;</span><span class="ot">,</span> <span class="st">&quot;https://apps.apple.com/vn/app/gnha/id1569939842&quot;</span><span class="ot">]</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;https://gnha.vn#website&quot;</span><span class="fu">,</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;@type&quot;</span><span class="fu">:</span> <span class="st">&quot;WebSite&quot;</span><span class="fu">,</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Gnhà&quot;</span><span class="fu">,</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://gnha.vn&quot;</span><span class="fu">,</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;inLanguage&quot;</span><span class="fu">:</span> <span class="st">&quot;vi-VN&quot;</span><span class="fu">,</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Nền tảng tra cứu và kiểm tra pháp lý nhà đất có luật sư đồng hành.&quot;</span><span class="fu">,</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;publisher&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;@id&quot;</span><span class="fu">:</span> <span class="st">&quot;https://gnha.vn#organization&quot;</span><span class="fu">}</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>Ghi chú: foundingDate là ngày ĐKKD của Công ty Cổ phần; mốc 2015 nằm
+trong câu thương hiệu. Bỏ hẳn khối
+<code>"@type":"RealEstateAgent"</code> (#localbusiness). Nếu cần địa
+điểm trên Google Maps, dùng <code>ProfessionalService</code> có
+<code>geo</code> thay vì RealEstateAgent.</p>
+<hr />
+<h2 id="phần-b.-kiểm-chứng-nội-bộ">PHẦN B. KIỂM CHỨNG (nội bộ)</h2>
+<h3
+id="b1.-việc-đã-giao-và-tình-trạng-thật-trên-web-kiểm-16271645-1012">B1.
+Việc đã giao và tình trạng thật trên web (kiểm 16:27–16:45 10/12)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Việc</th>
+<th>Người</th>
+<th>Hạn</th>
+<th>Sổ ghi</th>
+<th>Thực tế trên web</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GN-257</td>
+<td>Sửa năm thành lập + câu giới thiệu /gioi-thieu</td>
+<td>Kỹ thuật web</td>
+<td>30/11</td>
+<td>xong</td>
+<td><strong>Đúng phần lớn</strong>: đầu «Về chúng tôi» đã có câu chuẩn +
+ĐKKD 07/06/2021; hết «2022», hết «15 năm». <strong>Còn</strong>: «Bốn
+trụ cột… hệ sinh thái bất động sản», «hàng đầu tại Việt Nam», «tiên
+phong… AI &amp; Big Data», «Hãy để Pháp Lý Giải Pháp Tài Chính đồng
+hành»</td>
+</tr>
+<tr>
+<td>t100143</td>
+<td>Thay câu «Bốn trụ cột… hệ sinh thái» trên Giới thiệu</td>
+<td>anh Duy, anh Huy</td>
+<td>09/12 17:00</td>
+<td>chưa làm, <strong>quá hạn</strong></td>
+<td>Còn nguyên (2 chỗ «trụ cột», 4 chỗ «hệ sinh thái»)</td>
+</tr>
+<tr>
+<td>t100173</td>
+<td>Đổi schema Organization sang Công ty Cổ phần Gnhà</td>
+<td>anh Nam</td>
+<td>12/12</td>
+<td>chưa làm</td>
+<td><code>name</code> đã là «CÔNG TY CỔ PHẦN GNHÀ», nhưng
+<code>description</code> vẫn câu cũ «…Có chuyên gia tư vấn 24/7»;
+<code>WebSite.name</code> vẫn «Website/app check quy hoạch…»;
+<strong>khối <code>"@type":"RealEstateAgent"</code> (#localbusiness) vẫn
+còn</strong> trên mọi trang</td>
+</tr>
+<tr>
+<td>meta 27/11 (meta.md)</td>
+<td>Title/description trang chủ</td>
+<td>anh Nam</td>
+<td>28/11</td>
+<td>—</td>
+<td>Đổi một phần: title «Tra cứu pháp lý nhà đất trước khi đặt cọc ·
+Gnhà», mô tả đã bỏ «hơn 15 năm». Chưa theo bản chốt (chưa có «Hội viên»,
+chưa đủ 5 công cụ)</td>
+</tr>
+<tr>
+<td>Bảng 27/11 dòng 2 (P1)</td>
+<td>/lien-he «Ngày cấp giấy phép: 16/10/2015»</td>
+<td>anh Nam</td>
+<td>28/11</td>
+<td>—</td>
+<td><strong>Chưa sửa</strong>: /lien-he còn khối «CÔNG TY CỔ PHẦN GNHÀ …
+Ngày cấp giấy phép: 16/10/2015» (đồng thời có khối mới «ĐKKD lần đầu
+07/06/2021» → hai mốc cạnh nhau)</td>
+</tr>
+<tr>
+<td>Bảng 27/11 dòng 1</td>
+<td>Chân trang «Bản quyền © … thuộc về Công ty TNHH Pháp Lý Giải Pháp
+Tài Chính»</td>
+<td>anh Nam</td>
+<td>28/11</td>
+<td>—</td>
+<td>Đổi năm 2026 nhưng vẫn ghi thuộc về GPTC (chấp nhận được nếu GPTC
+giữ thương hiệu; nên thêm «do Công ty Cổ phần Gnhà vận hành»)</td>
+</tr>
+<tr>
+<td>t100135</td>
+<td>Sửa chữ pháp lý và SEO các trang</td>
+<td>anh Duy, anh Huy</td>
+<td>12/12</td>
+<td>đang làm</td>
+<td>/bang-gia còn «dịch vụ chỉ duy nhất tại GNha», «Tự hào 1 trong những
+thương hiệu uy tín hàng đầu Việt Nam», «hoàn trả lại 100% phí», viết
+«GNha» 16 lần</td>
+</tr>
+<tr>
+<td>t100096</td>
+<td>Nối 3 trang gnha.vn – giaiphaptaichinh.net – gtaichinh.vn</td>
+<td>anh Huy, anh Duy, anh Nam</td>
+<td>15/12</td>
+<td>đang làm</td>
+<td>Chưa nối: giaiphaptaichinh.net không nhắc Gnhà; gtaichinh.vn title
+«Gnha.vn», còn số điện thoại cũ</td>
+</tr>
+<tr>
+<td>t100170</td>
+<td>Sửa giaiphaptaichinh.net, bỏ «công ty đầu tiên»</td>
+<td><strong>chưa giao người</strong></td>
+<td>15/12</td>
+<td>chưa làm</td>
+<td>Còn «Giaiphaptaichinh là công ty đầu tiên tại Việt Nam xây dựng nên
+QUY TRÌNH GIAO DỊCH BẤT ĐỘNG SẢN KHÉP KÍN»</td>
+</tr>
+<tr>
+<td>t100169</td>
+<td>Dọn gtaichinh.vn, thêm schema thương hiệu</td>
+<td>anh Huy</td>
+<td>12/12</td>
+<td>chưa làm</td>
+<td>Chưa</td>
+</tr>
+<tr>
+<td>t100168</td>
+<td>SEO theo Search Console 90 ngày</td>
+<td>anh Nam</td>
+<td>14/12</td>
+<td>chưa làm</td>
+<td>—</td>
+</tr>
+<tr>
+<td>GN-58</td>
+<td>Cụm bài SEO/GEO Hội viên</td>
+<td>Bot Nội dung &amp; Video</td>
+<td>11/12</td>
+<td>đang làm</td>
+<td>—</td>
+</tr>
+<tr>
+<td>vòng test AI (vong-test-ai-den-10.md)</td>
+<td>Hỏi lại 7 AI sau mỗi lần sửa, đến 10/10</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Không có vòng nào sau 27/11</strong></td>
+<td>Điểm cuối 27/11: Google AI Overview 3/10, Gemini 2/10</td>
+</tr>
+<tr>
+<td>llms.txt</td>
+<td>File cho AI</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Đúng</strong>, đã dùng câu chuẩn. Lưu ý bản nội bộ còn ghi
+giá Hội viên «đến hết 30/11/2026», bản sống không ghi giá → ổn</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b2.-chỗ-đang-làm-ai-hiểu-sai-bằng-chứng-kiểm-16271645-1012">B2.
+Chỗ đang làm AI hiểu sai (bằng chứng, kiểm 16:27–16:45 10/12)</h3>
+<ol type="1">
+<li><strong>Quy chế PDF</strong>
+https://gnha.vn/v2_0_11/assets/docs/quy-che-gnhavn.pdf: «QUY CHẾ HOẠT
+ĐỘNG CỦA SÀN GIAO DỊCH THƯƠNG MẠI ĐIỆN TỬ GNHA.VN»; «Sàn giao dịch điện
+tử Gnha.vn do Công ty TNHH Pháp Lý Giải Pháp Tài Chính (Công ty) thực
+hiện hoạt động và vận hành». → Nguồn chữ «sàn TMĐT» của Dola.</li>
+<li><strong>/tin-dang-bds</strong> title: «<strong>Sàn</strong> đăng tin
+bán, cho thuê nhà đất, căn hộ, chung cư, BĐS chính chủ online · Gnhà». →
+Củng cố «Gnhà là sàn».</li>
+<li><strong>Schema mọi trang</strong>:
+<code>"@type":"RealEstateAgent"</code> (= môi giới bất động sản),
+<code>name</code> «CÔNG TY CỔ PHẦN GNHÀ».</li>
+<li><strong>/lien-he</strong>: «Ngày cấp giấy phép: 16/10/2015» dưới tên
+CÔNG TY CỔ PHẦN GNHÀ (mốc của GPTC).</li>
+<li><strong>Bài «Ra mắt Website Gnhà mới»</strong>
+https://gnha.vn/tin-tuc/ra-mat-website-g-nha-moi: «Trụ sở: 1014 Trường
+Sa», «Ngày cấp giấy phép: 16/10/2015», «GNha», «chưa tới 60 giây»,
+Facebook nentangdangtinbdsgnhavn.</li>
+<li><strong>Bản lưu của công cụ tìm kiếm còn chữ cũ</strong>: kết quả
+tìm «Gnhà là gì» vẫn hiện /gioi-thieu «GNha được thành lập vào năm 2021
+với mục tiêu tiên phong xây dựng một hệ sinh thái bất động sản» và title
+trang chủ cũ «Website/app check quy hoạch…». Trang sống đã đổi, chỉ mục
+chưa cập nhật → nguồn chữ «2022», «15 năm» của Dola gần như chắc là bản
+cũ (trang sống hôm nay không còn hai chữ này).</li>
+<li><strong>/gioi-thieu</strong>: «hệ sinh thái bất động sản», «hàng đầu
+tại Việt Nam», «tiên phong… AI &amp; Big Data» → AI xếp Gnhà vào nhóm
+công ty bất động sản chung chung.</li>
+<li><strong>/bang-gia</strong>: «chỉ duy nhất tại GNha», «thương hiệu uy
+tín hàng đầu Việt Nam» (từ tuyệt đối, dễ bị AI trừ điểm tin cậy).</li>
+<li><strong>Bài «Gnhà là gì»</strong> meta description: «là thương hiệu
+và nền tảng do Công ty Cổ phần Gnhà vận hành và cung cấp dịch vụ» —
+không nói Gnhà làm gì, lệch câu chuẩn.</li>
+</ol>
+<h3 id="b3.-mô-tả-trên-các-nền-tảng-khác-kiểm-16401650-1012">B3. Mô tả
+trên các nền tảng khác (kiểm 16:40–16:50 10/12)</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Nền tảng</th>
+<th>Đang hiện (nguyên văn rút gọn)</th>
+<th>Sai/thiếu</th>
+<th>Mô tả chuẩn đề xuất</th>
+<th>Người sửa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YouTube <span class="citation"
+data-cites="gnha7399">@gnha7399</span> (mục Giới thiệu)</td>
+<td>«Công ty TNHH Pháp lý Giải pháp Tài chính chính thức khai trương chi
+nhánh kinh doanh lĩnh vực bất động sản – GNhà.vn tại số 931 Hoàng sa,
+Phường 11, Quận 3… Khác với những công ty bất động sản… GNhà hiện là đơn
+vị đầu tiên và duy nhất…»</td>
+<td><strong>Sai nặng</strong>: gọi Gnhà là chi nhánh kinh doanh bất động
+sản, địa chỉ cũ, «đầu tiên và duy nhất», tên kênh «GNhà»</td>
+<td>Bản ngắn A1 + 5 công cụ + link gnha.vn, hotline, địa chỉ 180 Điện
+Biên Phủ</td>
+<td>Phim Phim/Bot Nội dung soạn, Mai Minh sửa (tài khoản Google đang
+quản)</td>
+</tr>
+<tr>
+<td>Zalo OA</td>
+<td>Tên «GNha - Giải pháp mua bán BĐS toàn diện»; mô tả «GNhà chúng tôi
+đã thiết lập Website tra cứu tất cả thông tin… ► Thông tin xây dựng ►
+quy hoạch ► ngăn chặn ► Định giá ► giá nhà nước ► Thuế mua bán»</td>
+<td>Tên «GNha», «giải pháp mua bán BĐS» → đọc như môi giới; thiếu luật
+sư, kiểm tra trọn gói, hoàn tiền</td>
+<td>Tên: «Gnhà – Tra cứu &amp; kiểm tra pháp lý nhà đất»; mô tả: bản
+ngắn A1 + link gnha.vn</td>
+<td>Mỹ Mỹ (CSKH) soạn, Mai Minh sửa trên Zalo OA</td>
+</tr>
+<tr>
+<td>Facebook gnhavn.official</td>
+<td><strong>Chưa kiểm được</strong>: fetch bị trả lỗi 400 (cần đăng
+nhập)</td>
+<td>—</td>
+<td>Mục Giới thiệu: bản ngắn A1; Danh mục: «Dịch vụ pháp lý»/«Dịch vụ tư
+vấn», <strong>không</strong> chọn «Môi giới bất động sản»</td>
+<td>Phát Lộc kiểm và sửa trên máy Windows MXH</td>
+</tr>
+<tr>
+<td>Facebook nentangdangtinbdsgnhavn (trang thứ hai)</td>
+<td>Tên «GNha.vn - Nền tảng đăng tin công nghệ 4.0 mua bán &amp; thuê
+BĐS cho chính chủ»; bài có địa chỉ 1014 Trường Sa, 931 Hoàng Sa, «Hoa
+hồng cho người giới thiệu»</td>
+<td>Hai trang Facebook, tên và địa chỉ khác nhau → AI không biết trang
+nào chính thức</td>
+<td>Chọn một trang chính; trang còn lại đổi tên/ghi «trang tin đăng của
+Gnhà», trỏ về trang chính; sửa địa chỉ</td>
+<td>Phát Lộc; anh chốt trang chính</td>
+</tr>
+<tr>
+<td>TikTok <span class="citation" data-cites="gnhavn">@gnhavn</span>,
+<span class="citation"
+data-cites="phanquangthang.gnha">@phanquangthang.gnha</span></td>
+<td><strong>Chưa kiểm được</strong>: trang chỉ chạy JavaScript, curl
+không đọc được tiểu sử</td>
+<td>—</td>
+<td>Bio ≤80 ký tự: «Gnhà – tra cứu &amp; kiểm tra pháp lý nhà đất có
+luật sư · gnha.vn»; kênh LS: «LS Thắng – CEO Gnhà · pháp lý nhà đất ·
+gnha.vn»</td>
+<td>Phát Lộc kiểm trên điện thoại/máy MXH</td>
+</tr>
+<tr>
+<td>Lemon8 <span class="citation"
+data-cites="phanquangthang.gnha">@phanquangthang.gnha</span></td>
+<td>Tên «LS.Phan Quang Thắng gnha»; tiểu sử có <strong>số điện thoại cá
+nhân</strong></td>
+<td>Viết «Gnha.vn»; lộ số cá nhân</td>
+<td>«LS Thắng – CEO Gnhà», chỉ hotline 1900 58 88 57</td>
+<td>Phát Lộc (anh chốt có giữ kênh không)</td>
+</tr>
+<tr>
+<td>LinkedIn /company/gnha</td>
+<td>«GNHA», 8 người theo dõi; <strong>Ngành: Investment Management; Trụ
+sở: Strasbourg, Grandest, Pháp (31 Rue de Plobsheim)</strong>; nhân sự
+hiện Huy Đinh, Duy Nguyen…</td>
+<td><strong>Sai nặng</strong>: ngành và trụ sở ở Pháp. Cần xác nhận đây
+là trang của Gnhà (có nhân sự Gnhà)</td>
+<td>Tên «Gnhà», ngành «Legal Services»/«Technology, Information and
+Internet», trụ sở 180 Điện Biên Phủ, TP.HCM, mô tả bản dài A1</td>
+<td>Mai Minh (tài khoản LinkedIn Gnhà đang quản)</td>
+</tr>
+<tr>
+<td>App Store «GNha - Giải pháp mua bán nhà»</td>
+<td>Mô tả: «…cung cấp những thông tin cần thiết nhất của BĐS gồm: Thông
+tin quy hoạch, xây dựng, tính thuế, định giá, ngăn chặn» (từ kết quả tìm
+kiếm; fetch trực tiếp bị 429)</td>
+<td>Tên «GNha», «giải pháp mua bán nhà», không có pháp nhân, luật
+sư</td>
+<td>Tên «Gnhà – Tra cứu pháp lý nhà đất»; đoạn đầu = bản ngắn A1</td>
+<td>anh Nam/anh Huy (tài khoản nhà phát triển)</td>
+</tr>
+<tr>
+<td>Google Play</td>
+<td><strong>Chưa kiểm được</strong>: chưa tìm ra mã ứng dụng (thử
+com.gnha.app → 404)</td>
+<td>—</td>
+<td>Như App Store</td>
+<td>anh Nam</td>
+</tr>
+<tr>
+<td>Google Business / Maps</td>
+<td><strong>Chưa kiểm được</strong>: cần trình duyệt</td>
+<td>—</td>
+<td>Danh mục «Dịch vụ pháp lý», mô tả bản ngắn A1, địa chỉ 180 Điện Biên
+Phủ</td>
+<td>Vĩnh An kiểm</td>
+</tr>
+<tr>
+<td>giaiphaptaichinh.net</td>
+<td>Title «CÔNG TY TNHH PHÁP LÝ GIẢI PHÁP TÀI CHÍNH»; «Giaiphaptaichinh
+là công ty đầu tiên tại Việt Nam…»; không nhắc Gnhà</td>
+<td>Không liên kết thương hiệu; từ tuyệt đối</td>
+<td>Hộp đầu trang: «Gnhà là thương hiệu của Công ty TNHH Pháp Lý Giải
+Pháp Tài Chính… Tra cứu tại gnha.vn»</td>
+<td>t100170 – cần giao người (anh Huy)</td>
+</tr>
+<tr>
+<td>gtaichinh.vn</td>
+<td>Title «Gnha.vn», số điện thoại cũ, menu cũ</td>
+<td>Trang trùng, chữ cũ</td>
+<td>301 về gnha.vn hoặc dùng câu chuẩn</td>
+<td>t100169 anh Huy</td>
+</tr>
+<tr>
+<td>news.gnha.vn</td>
+<td>«Welcome to your Strapi app»</td>
+<td>Trang trống, máy tìm kiếm có thể lập chỉ mục</td>
+<td>Thêm <code>noindex</code> hoặc chuyển 301 về gnha.vn/tin-tuc</td>
+<td>anh Duy</td>
+</tr>
+<tr>
+<td>chat.gnha.vn</td>
+<td>Title «Gnhà – Thử chat tự động»</td>
+<td>Chưa có mô tả, chưa có câu định nghĩa</td>
+<td>Thêm meta mô tả bản ngắn + <code>noindex</code> nếu chỉ để thử</td>
+<td>anh Duy</td>
+</tr>
+<tr>
+<td>gnha.vn/mcp</td>
+<td>Trả 405 với GET (bình thường cho máy chủ MCP)</td>
+<td>—</td>
+<td>Giữ; thêm mô tả MCP trên /llms.txt (đã có)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="b3b.-kết-quả-hỏi-tìm-kiếmai-khách-quan-không-đăng-nhập-16351645-1012">B3b.
+Kết quả hỏi tìm kiếm/AI (khách quan, không đăng nhập, 16:35–16:45
+10/12)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Câu hỏi</th>
+<th>Công cụ</th>
+<th>Gnhà xuất hiện?</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Gnhà gnha.vn là gì»</td>
+<td>Công cụ tìm kiếm có tóm tắt AI (máy soạn)</td>
+<td><strong>Có, đúng</strong></td>
+<td>Tóm tắt: «nền tảng tra cứu pháp lý bất động sản… quy hoạch, lộ giới,
+hạn mức xây dựng, định giá, ngăn chặn». Nhưng nguồn kèm theo còn chữ cũ
+(gioi-thieu bản cũ, title cũ, App Store «GNha»)</td>
+</tr>
+<tr>
+<td>«kiểm tra pháp lý nhà đất trước khi đặt cọc ở đâu uy tín»</td>
+<td>như trên</td>
+<td><strong>Không</strong> (5 kết quả đầu đều là công ty luật)</td>
+<td>Tóm tắt AI khuyên «thuê công ty luật», nêu 5 tên khác</td>
+</tr>
+<tr>
+<td>«tra cứu quy hoạch thửa đất online»</td>
+<td>như trên</td>
+<td><strong>Không</strong></td>
+<td>Cổng quy hoạch nhà nước, thongtin.land</td>
+</tr>
+<tr>
+<td>«cách kiểm tra nhà có bị quy hoạch không»</td>
+<td>như trên</td>
+<td><strong>Không</strong></td>
+<td>Báo chí, thư viện pháp luật</td>
+</tr>
+<tr>
+<td>«app tra cứu thông tin ngăn chặn quy hoạch định giá nhà đất theo
+thửa»</td>
+<td>như trên</td>
+<td><strong>Có, đứng đầu</strong></td>
+<td>Tóm tắt AI: «Gnhà.vn là app/web tra cứu theo tờ thửa… cảnh báo ngăn
+chặn… định giá»</td>
+</tr>
+<tr>
+<td>Dola (Lark), anh hỏi 16:20</td>
+<td>anh tự hỏi</td>
+<td>Có, <strong>sai một phần</strong></td>
+<td>«sàn TMĐT», «2022», «15 năm», không nêu sản phẩm</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Chưa hỏi được</strong> (cần trình duyệt, phiên không đăng
+nhập/không có bộ nhớ về Gnhà): Google AI Overview, Gemini, ChatGPT,
+Claude, Grok, Meta AI, Copilot, Perplexity. Google trả trang cần
+JavaScript; DuckDuckGo trả 202 (trang kiểm tra máy). Không bịa câu trả
+lời của AI nào.</p>
+<p><strong>Kết luận</strong>: hỏi đúng tên thì AI hiểu khá đúng; hỏi
+theo nhu cầu (trước cọc, tra quy hoạch, nhà có quy hoạch không) thì Gnhà
+<strong>chưa xuất hiện</strong>. Gnhà chỉ thắng ở câu có đủ cụm «ngăn
+chặn + quy hoạch + định giá theo thửa». Thiếu: trang trả lời trực tiếp
+câu khách hỏi + FAQ schema + nguồn bên ngoài nhắc Gnhà.</p>
+<hr />
+<h2 id="phần-c.-việc-sửa-theo-thứ-tự-người-làm-cách-đo">PHẦN C. VIỆC SỬA
+THEO THỨ TỰ, NGƯỜI LÀM, CÁCH ĐO</h2>
+<p><strong>P0 – xong trước 17:00 11/12 (gỡ nguồn sai):</strong> 1. Bỏ
+khối <code>RealEstateAgent</code>, thay JSON-LD mục A7; sửa
+<code>description</code>, <code>WebSite.name</code> — anh Nam (gộp vào
+t100173, kéo hạn lên 11/12). 2. /lien-he: xoá dòng «Ngày cấp giấy phép:
+16/10/2015» của khối CÔNG TY CỔ PHẦN GNHÀ — anh Duy/anh Huy. 3.
+/tin-dang-bds: đổi title «Sàn đăng tin…» thành «Tin đăng nhà đất chính
+chủ có kiểm tra pháp lý · Gnhà» — anh Duy. 4. Quy chế PDF: giữ tên «Sàn
+giao dịch TMĐT» nếu hồ sơ đăng ký Bộ Công Thương bắt buộc (cần anh/LS
+xác nhận); thêm dòng đầu: «Gnhà là nền tảng tra cứu thông tin pháp lý
+nhà đất và đăng tin chính chủ; Gnhà không phải đơn vị môi giới. Thương
+hiệu của Công ty TNHH Pháp Lý Giải Pháp Tài Chính (hoạt động từ 2015),
+do Công ty Cổ phần Gnhà vận hành.» — Công Lý kiểm câu, anh Nam thay
+file. 5. Mô tả YouTube, Zalo OA, LinkedIn (ngành + trụ sở Pháp) — Bot
+Nội dung soạn theo A1/B3, Mai Minh sửa bằng tài khoản đang quản. 6.
+Facebook (2 trang), TikTok (2 kênh), Lemon8: kiểm mục Giới thiệu/bio,
+sửa theo B3, bỏ địa chỉ cũ và số cá nhân — Phát Lộc trên máy MXH; anh
+chốt trang Facebook chính.</p>
+<p><strong>P1 – trước 17:00 12/12:</strong> 7. /gioi-thieu: đặt bản dài
+A1 làm đoạn đầu; thay «Bốn trụ cột… hệ sinh thái», «hàng đầu», «tiên
+phong»; thêm bảng giá trị khác biệt A3 (bản công khai) — anh Duy/anh Huy
+(t100143, quá hạn). 8. /bang-gia: bỏ «chỉ duy nhất», «hàng đầu»; «GNha»
+→ «Gnhà» — t100135. 9. Bài «Ra mắt Website Gnhà mới» và bài «Gnhà là
+gì»: sửa địa chỉ, ngày cấp, meta theo câu chuẩn — Mai Minh trong Strapi.
+10. App Store/Google Play: tên + đoạn đầu mô tả — anh Nam. 11.
+news.gnha.vn <code>noindex</code>; chat.gnha.vn meta — anh Duy.</p>
+<p><strong>P2 – trước 15/12:</strong> 12. FAQ A6 lên trang chủ hoặc
+/hoi-dap + <code>FAQPage</code> schema — Bot Nội dung soạn, anh Duy gắn.
+13. Ba bài trả lời thẳng câu khách: «Kiểm tra pháp lý nhà đất trước khi
+đặt cọc ở đâu», «Cách kiểm tra nhà có bị quy hoạch không», «Tra quy
+hoạch thửa đất online» — Bot Nội dung (gộp GN-305), Công Lý kiểm luật.
+14. giaiphaptaichinh.net, gtaichinh.vn nối thương hiệu (t100170 giao anh
+Huy; t100169). 15. Google Business Profile: danh mục, mô tả, địa chỉ —
+Vĩnh An kiểm, Mai Minh sửa. 16. Gửi lại sitemap và yêu cầu lập chỉ mục
+/, /gioi-thieu, /lien-he, /tin-dang-bds trên Search Console sau khi sửa
+— Mai Minh.</p>
+<p><strong>Cách đo:</strong> - Sau mỗi đợt sửa: curl lại trang (xoá
+cache Next.js), Vĩnh An ghi bằng chứng URL + đoạn chữ + giờ. - 3–7 ngày
+sau khi Google thu thập lại: chạy vòng hỏi 9 câu trong
+<code>vong-test-ai-den-10.md</code> trên Google AI Overview, Gemini,
+ChatGPT, Claude, Grok, Meta AI, Dola, bằng phiên không đăng nhập/không
+bộ nhớ. Chấm 4 tiêu chí /10. - Đạt khi: hỏi «Gnhà là gì» không còn
+«sàn», «môi giới», «2022», «15 năm»; ít nhất 2/3 câu không gõ tên có
+nhắc Gnhà. - Đưa vào lượt kiểm 2 tiếng/lần đến khi đạt.</p>
+</body>
+</html>
