@@ -223,6 +223,27 @@ input.inp,select.inp{width:100%;border:1px solid #cbd5e1;border-radius:8px;paddi
 .check li .c{flex:0 0 auto;width:18px;height:18px;border:2px solid #0b6e4f;border-radius:5px;margin-top:2px}
 .principle{background:#0f172a;color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px}
 .principle b{color:#fbbf24}
+.fly{margin-top:12px;border:2px solid #f59e0b;border-radius:14px;padding:14px;background:linear-gradient(135deg,#fffbeb,#fff)}
+.fly h3{margin:4px 0 6px;font-size:17px}
+.flysteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.flysteps div{background:#fff;border:1px solid #fde68a;border-radius:10px;padding:9px 10px;font-size:12.8px}
+.flysteps b{display:block;font-size:13.5px;margin-bottom:2px}
+.orbit{position:relative;height:210px;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at center,#dbeafe 0%,#bfdbfe 60%,#93c5fd 100%);perspective:700px;margin-bottom:8px}
+.orbit .scene{position:absolute;left:50%;top:58%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(58deg);animation:spin 14s linear infinite}
+.orbit.paused .scene{animation-play-state:paused}
+@keyframes spin{from{transform:rotateX(58deg) rotateZ(0deg)}to{transform:rotateX(58deg) rotateZ(360deg)}}
+.orbit .lot{position:absolute;transform-style:preserve-3d}
+.orbit .road{position:absolute;background:#cbd5e1;border:1px solid #94a3b8}
+.orbit .house{position:absolute;background:#f8fafc;border:1px solid #475569;box-shadow:0 0 0 1px #475569}
+.orbit .house:before{content:'';position:absolute;left:0;right:0;bottom:100%;height:14px;background:#b45309;transform-origin:bottom;transform:rotateX(-35deg);border:1px solid #7c2d12}
+.orbit .tag3{position:absolute;transform:rotateX(-58deg);font-size:10px;font-weight:700;white-space:nowrap;background:#ffffffdd;border-radius:5px;padding:1px 5px;color:#0f172a}
+.orbit .cap{position:absolute;left:8px;top:8px;background:#0f172a;color:#fbbf24;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px}
+.orbit .ctl{position:absolute;right:8px;bottom:8px;display:flex;gap:4px}
+.orbit .ctl button{border:0;background:#ffffffee;border-radius:7px;font:inherit;font-size:11.5px;font-weight:700;padding:4px 8px;cursor:pointer}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:4px 0 8px}
+.photos div{height:52px;border-radius:7px;display:flex;align-items:flex-end;justify-content:center;font-size:10px;color:#fff;font-weight:700;padding-bottom:3px}
+@media (max-width:760px){.flysteps{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.orbit .scene{animation:none}}
 .layers{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin:14px 0 4px}
 .lay{border-radius:16px;padding:16px 18px;border:2px solid}
 .lay.l1{background:#f0fdf4;border-color:#0b6e4f}
@@ -322,6 +343,7 @@ footer{ text-align:center;color:var(--xam);font-size:12.5px;margin-top:30px}
       <h3>Đã gom về, cất trong kho riêng của Gnhà</h3>
       <ul>
         <li>Cổng tin đăng BĐS kiểu Zillow (tin gắn thửa thật, thẻ BĐS minh bạch).</li>
+        <li><b>Trang tin đăng 3D tự động — không cần quay flycam</b>: chọn thửa hoặc quét Sổ đỏ + vài ảnh điện thoại → tự dựng khung xem 3D/vệ tinh xoay quanh lô đất.</li>
         <li>Địa hình 3D nổi khối, đồng mức nâng cao.</li>
         <li>Tiện ích CAD / cộng đồng chia sẻ.</li>
       </ul>
@@ -380,6 +402,18 @@ footer{ text-align:center;color:var(--xam);font-size:12.5px;margin-top:30px}
       <div class="zcard"><h4>💹 Định giá kiểu Zestimate</h4><p>Tham khảo cách Zillow trình bày giá ước tính. Phần <b>thẩm định giá đất 63 tỉnh</b> vẫn thuộc Lớp 1 và làm ngay.</p></div>
       <div class="zcard"><h4>🪪 Thẻ minh bạch từng BĐS</h4><p>Giá rao vs Giá ước tính Gnhà · Quy hoạch &amp; số Quyết định · Rủi ro ngập/độ dốc từ DEM · Pháp lý đã/chưa kiểm tra bởi Luật sư Gnhà.</p></div>
       <div class="zcard"><h4>🤝 Kết nối Môi giới Hội viên</h4><p>Nút liên hệ trực tiếp môi giới Hội viên Gnhà ngay trên thẻ BĐS — nguồn doanh thu Hội viên và phí giao dịch an toàn.</p></div>
+    </div>
+    <div class="fly">
+      <span class="lb l2">LỚP 2 · Ý TƯỞNG ANH THẮNG 03:04</span>
+      <h3>🎬 Trang tin đăng 3D tự động — không cần quay flycam</h3>
+      <p class="small" style="margin:0">Khi chủ nhà hoặc môi giới đăng tin, chỉ cần <b>chọn đúng thửa đất (hoặc quét Sổ đỏ)</b> + <b>chụp vài tấm ảnh thật bằng điện thoại</b>. Hệ thống tự dựng khung xem 3D/vệ tinh xoay quanh lô đất và tự gắn toàn bộ giá trị từ kho tài sản Gnhà — người đăng không tốn công quay flycam hay dựng hình, khách vẫn xem được căn nhà trực quan 3D.</p>
+      <div class="flysteps">
+        <div><b>① Chọn thửa</b>Chọn đúng thửa trên bản đồ hoặc quét Sổ đỏ (OCR) để lấy ranh.</div>
+        <div><b>② Chụp vài ảnh</b>Vài tấm ảnh thật bằng điện thoại: mặt tiền, đường vào, bên trong.</div>
+        <div><b>③ Tự dựng 3D</b>Khung xem 3D/vệ tinh xoay quanh lô đất: ranh thửa, đường vào, QHPK, lộ giới, địa hình DEM 3D.</div>
+        <div><b>④ Tự gắn giá trị Gnhà</b>Địa chỉ 2 cấp/3 cấp, số Quyết định, định giá đất 63 tỉnh, kiểm tra pháp lý.</div>
+      </div>
+      <p class="small" style="margin:8px 0 0"><b>Mục tiêu anh Thắng:</b> mở rộng hệ sinh thái tiện ích của trang tin đăng để <b>vượt mặt Batdongsan.com.vn, Guland và Muaban</b>, kéo <b>môi giới BĐS vào dùng hằng ngày</b> nhờ tận dụng toàn bộ kho dữ liệu Gnhà đã đem về: ranh thửa, QHPK, lộ giới, số Quyết định, DEM 3D, địa chỉ 2 cấp/3 cấp, bảng giá 63 tỉnh, pháp lý. Trang tin đăng Gnhà thành nơi xem BĐS trực quan và minh bạch nhất thị trường. Dựa trên kho dữ liệu Gnhà đã có sẵn (thửa đất, QHPK, lộ giới, DEM, địa giới, bảng giá đất) nên làm nhanh khi tới Lớp 2. <a href="#phan-2" onclick="preview3D()">👉 Bấm thử khung tin đăng 3D trong bản thiết kế sơ bộ</a></p>
     </div>
     <div class="grid g3" style="margin-top:10px">
       <div class="zcard"><h4>⛰️ Địa hình 3D nổi khối</h4><p>Độ nổi 1.0x–3.0x phủ thửa &amp; QHPK. Để giai đoạn sau; Lớp 1 chỉ dùng cao độ DEM cơ bản.</p></div>
@@ -559,7 +593,7 @@ footer{ text-align:center;color:var(--xam);font-size:12.5px;margin-top:30px}
   <div class="card" style="margin-top:12px;border-style:dashed">
     <h3 style="margin:0 0 4px;font-size:16px">📦 Lớp 2 — Giữ kho để sẵn cho giai đoạn sau <span class="lb l2">CHƯA LÀM LÚC NÀY</span></h3>
     <div class="grid g4 small">
-      <div>🏠 Cổng tin đăng BĐS kiểu Zillow</div><div>⛰️ Địa hình 3D nổi khối</div><div>〰️ Đồng mức nâng cao</div><div>📐 Tiện ích CAD / cộng đồng</div>
+      <div>🏠 Cổng tin đăng BĐS kiểu Zillow</div><div>🎬 Trang tin đăng 3D tự động — không cần quay flycam</div><div class="small muted" style="grid-column:1/-1;margin-top:4px">Mục tiêu Lớp 2: vượt mặt Batdongsan.com.vn, Guland và Muaban bằng hệ sinh thái tiện ích kéo môi giới BĐS vào dùng hằng ngày.</div><div>⛰️ Địa hình 3D nổi khối</div><div>〰️ Đồng mức nâng cao</div><div>📐 Tiện ích CAD / cộng đồng</div>
     </div>
     <p class="small muted" style="margin:8px 0 0">Dữ liệu nền đã gom sẵn vào kho riêng của Gnhà (DEM .tif, địa giới 34/63, VN2000 .prj, mẫu TT16, DWG) để sau này mở rộng nhanh. Hiện tại tập trung nguồn lực làm sắc nét Lớp 1.</p>
   </div>
@@ -798,11 +832,34 @@ function qhPanel(p){
   + '<div class="blk"><h5>💹 Thẩm định giá đất Gnhà</h5><div class="kv"><span>Đơn giá ước tính</span><b>'+fmt(p.gia,1)+' triệu/m²</b></div><div class="kv"><span>Tổng giá trị tham khảo</span><b>'+fmt(tong,2)+' tỷ</b></div><div class="small muted">Từ Kho Bảng giá đất 63 tỉnh + giá thị trường (số minh họa)</div></div>'
   + '<div class="acts"><button class="btn2 demo-act">📄 Xuất Báo cáo TTQH Gnhà</button><button class="btn2 g demo-act">⚖️ Nhờ Luật sư Gnhà rà soát pháp lý</button><button class="btn2 o demo-act">⬇️ Xuất CAD / KML / Excel</button></div>';
 }
+function orbit3d(p){
+  const code = (p.qh[0][0].match(/\((.*?)\)/)||['',''])[1];
+  return '<div class="blk" style="border-color:#f59e0b"><h5>🎬 Tin đăng 3D tự động — không cần quay flycam <span class="l2badge">LỚP 2</span></h5>'
+  + '<div class="orbit" id="orbit"><span class="cap">Xem 3D / vệ tinh · tự xoay quanh lô đất</span>'
+  + '<div class="scene">'
+  + '<div class="road" style="left:-150px;top:62px;width:300px;height:26px"></div>'
+  + '<div class="lot" style="left:-70px;top:-62px;width:140px;height:110px;background:'+p.qh[0][1]+';border:3px solid #f59e0b;box-shadow:0 10px 0 #92400e55"></div>'
+  + '<div class="lot" style="left:-66px;top:40px;width:132px;height:0;border-top:2px dashed #dc2626"></div>'
+  + '<div class="house" style="left:-34px;top:-40px;width:62px;height:44px"></div>'
+  + '<div class="tag3" style="left:-62px;top:-58px">Ranh thửa '+p.thua+'</div>'
+  + '<div class="tag3" style="left:40px;top:-50px;color:#7f1d1d">'+code+'</div>'
+  + '<div class="tag3" style="left:-30px;top:66px">Đường vào</div>'
+  + '<div class="tag3" style="left:-64px;top:44px;color:#b91c1c">Lộ giới</div>'
+  + '<div class="tag3" style="left:30px;top:14px;color:#065f46">DEM '+fmt(p.dem,1)+' m</div>'
+  + '</div>'
+  + '<div class="ctl"><button id="orbitPause">⏸ Dừng xoay</button></div></div>'
+  + '<div class="small muted">Ảnh thật do người đăng chụp bằng điện thoại (minh họa):</div>'
+  + '<div class="photos"><div style="background:linear-gradient(135deg,#f59e0b,#b45309)">📷 Mặt tiền</div><div style="background:linear-gradient(135deg,#0b6e4f,#065f46)">📷 Đường vào</div><div style="background:linear-gradient(135deg,#1d4ed8,#1e3a8a)">📷 Trong nhà</div></div>'
+  + '<div class="kv"><span>Người đăng chỉ cần</span><b>Chọn thửa / quét Sổ đỏ + vài ảnh</b></div>'
+  + '<div class="kv"><span>Tự gắn từ kho Gnhà</span><b>Địa chỉ 2 cấp/3 cấp · số QĐ · giá 63 tỉnh · pháp lý</b></div>'
+  + '<div class="small muted" style="margin-top:3px">Khung 3D minh họa thiết kế — chưa phải mô hình dựng thật.</div></div>';
+}
 function bdsPanel(p){
   const chenh = (p.rao-p.est)/p.est*100;
   const list = PARCELS.map(q=>'<div class="listing'+(q.id===p.id?' sel':'')+'" data-parcel="'+q.id+'"><div class="th" style="background:'+q.qh[0][1]+'"></div><div><b>'+fmt(q.rao,2)+' tỷ · '+q.tin+'</b><small>Tờ '+q.to+' · Thửa '+q.thua+' · '+q.loai+' '+q.xa+', Cà Mau · '+fmt(q.dt,1)+' m²</small></div></div>').join('');
   return '<span class="demo-tag">(Dữ liệu mẫu thiết kế — Cà Mau mới)</span>'
   + '<div class="pcard-img"><span class="st">Đang bán · gắn thửa thật</span><svg viewBox="0 0 300 120"><path d="M40 30 L150 18 L160 100 L50 108Z" fill="#f9a8d4" stroke="#1f2937" stroke-width="2"/><path d="M150 18 L260 12 L268 94 L160 100Z" fill="#fde68a" stroke="#1f2937"/><path d="M0 112 L300 100" stroke="#dc2626" stroke-dasharray="6 4" stroke-width="2"/><text x="100" y="66" font-size="11" font-weight="700" text-anchor="middle">Tờ '+p.to+' · Thửa '+p.thua+'</text></svg></div>'
+  + orbit3d(p)
   + '<div style="font-size:18px;font-weight:800">'+fmt(p.rao,2)+' tỷ <span class="small muted" style="font-weight:500">giá rao</span></div>'
   + '<div class="small" style="margin-bottom:8px">'+p.tin+' · '+fmt(p.dt,1)+' m² · '+p.loai+' '+p.xa+', tỉnh Cà Mau</div>'
   + '<div class="price"><div><small>Giá rao</small><b>'+fmt(p.rao,2)+' tỷ</b></div><div style="background:#f0fdf4;border-color:#86efac"><small>Gnhà Estimate</small><b style="color:#0b6e4f">'+fmt(p.est,2)+' tỷ</b></div></div>'
@@ -822,7 +879,7 @@ function goParcelXa(ten){
 }
 
 /* ---------- Sự kiện bản đồ ---------- */
-$('#side').addEventListener('click', e=>{ const pc=e.target.closest('[data-parcel]'); if(pc){ S.parcel=pc.dataset.parcel; S.z=3; render(); } });
+$('#side').addEventListener('click', e=>{ const ob=e.target.closest('#orbitPause'); if(ob){ const o=$('#orbit'); o.classList.toggle('paused'); ob.textContent=o.classList.contains('paused')?'▶ Xoay tiếp':'⏸ Dừng xoay'; return; } const pc=e.target.closest('[data-parcel]'); if(pc){ S.parcel=pc.dataset.parcel; S.z=3; render(); } });
 $('#mapwrap').addEventListener('click', e=>{
   const pc = e.target.closest('[data-parcel]');
   if (pc){ S.parcel = pc.dataset.parcel; if (S.z<3) S.z=3; if (S.mode==='bds') S.side='bds'; render(); return; }
@@ -878,6 +935,8 @@ function setLop(l){
   render();
 }
 window.setLop = setLop;
+function preview3D(){ setLop(2); S.z=3; S.mode='bds'; S.side='bds'; S.ly.tin=true; render(); }
+window.preview3D = preview3D;
 $$('#lopseg button').forEach(b=>b.onclick=()=>setLop(+b.dataset.l));
 function risk(){
   const p = parcel();
