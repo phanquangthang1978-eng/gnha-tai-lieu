@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Phác thảo Trang Hội viên lý tưởng · Bản chuẩn A → Bản nâng cấp · Gnhà</title>
+<style>
+:root{
+  --cam:#FD5D32; --cam-dam:#E2471E; --cam-nhat:#FFF1EB; --cam-vien:#FFD3C4;
+  --navy:#0E294B; --navy-2:#1C3F6E; --navy-nhat:#EEF3F9;
+  --kem:#FFFBF6; --trang:#FFFFFF; --chu:#1B2A3D; --chu-phu:#4A5A70;
+  --vien:#E6E1DA; --xanh:#1E8A5A; --xanh-nhat:#E8F6EF; --vang:#B7791F; --vang-nhat:#FFF7E6;
+  --bong:0 10px 30px rgba(14,41,75,.10); --bong-nhe:0 4px 14px rgba(14,41,75,.08);
+  --bo:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--kem);color:var(--chu);font-family:"Be Vietnam Pro",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--navy)}
+.wrap{width:min(1240px,100% - 40px);margin:0 auto}
+h1,h2,h3,h4{color:var(--navy);line-height:1.25;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(30px,4.2vw,54px);letter-spacing:-.01em}
+h2{font-size:clamp(25px,3vw,38px)}
+h3{font-size:clamp(19px,2vw,24px)}
+h4{font-size:18px}
+p{margin:0 0 1em}
+.muted{color:var(--chu-phu)}
+.small{font-size:14.5px}
+b,strong{font-weight:700}
+
+/* Header */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--vien)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.top img{height:40px;width:auto}
+.top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.top nav a{white-space:nowrap;text-decoration:none;font-weight:600;font-size:14.5px;color:var(--navy);padding:7px 11px;border-radius:999px}
+.top nav a:hover{background:var(--cam-nhat);color:var(--cam-dam)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;border-radius:999px;padding:5px 12px;line-height:1.3}
+.b-cam{background:var(--cam);color:#fff}
+.b-navy{background:var(--navy);color:#fff}
+.b-vien{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.b-cho{background:var(--vang-nhat);color:#8A5A12;border:1.5px dashed #E0B15A}
+.b-xanh{background:var(--xanh-nhat);color:var(--xanh);border:1.5px solid #BFE5D1}
+.b-nhat{background:var(--cam-nhat);color:var(--cam-dam);border:1.5px solid var(--cam-vien)}
+
+/* Hero */
+.hero{padding:48px 0 28px;background:linear-gradient(180deg,#fff 0%,var(--kem) 100%)}
+.hero .eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.hero h1 span{color:var(--cam)}
+.lead{font-size:clamp(17px,1.6vw,21px);color:var(--chu-phu);max-width:900px}
+.truc{margin-top:22px;background:#fff;border:2px solid var(--cam);border-radius:24px;padding:24px 26px;box-shadow:var(--bong);display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center}
+.truc h2{font-size:clamp(21px,2.2vw,28px);margin-bottom:.4em}
+.truc h2 em{font-style:normal;color:var(--cam)}
+.kho{display:flex;flex-wrap:wrap;gap:8px}
+.kho span{background:var(--navy-nhat);color:var(--navy);font-weight:700;border-radius:12px;padding:8px 12px;font-size:15px}
+.kho .mui{background:transparent;color:var(--cam);padding:8px 2px;font-size:22px}
+.kho .ra{background:var(--cam);color:#fff}
+.khong{margin-top:14px;display:flex;gap:10px;align-items:flex-start;background:var(--navy-nhat);border-radius:14px;padding:12px 14px;font-weight:600;color:var(--navy)}
+.trinh-tu{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.trinh-tu .b{background:#fff;border:1.5px solid var(--vien);border-radius:14px;padding:8px 14px;font-weight:700;color:var(--navy)}
+.trinh-tu .b.on{border-color:var(--cam);color:var(--cam-dam);background:var(--cam-nhat)}
+.trinh-tu .ar{color:var(--cam);font-weight:800}
+
+/* Sections */
+section.phan{padding:56px 0;border-top:1px solid var(--vien)}
+.phan-dau{display:flex;gap:16px;align-items:flex-start;margin-bottom:26px}
+.so-phan{flex:none;width:54px;height:54px;border-radius:16px;background:var(--navy);color:#fff;font-weight:800;font-size:24px;display:grid;place-items:center;box-shadow:var(--bong-nhe)}
+.phan-dau p{margin:0;color:var(--chu-phu);font-size:17.5px}
+.the{background:#fff;border:1px solid var(--vien);border-radius:var(--bo);padding:22px;box-shadow:var(--bong-nhe)}
+.luoi-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.luoi-2>*{min-width:0}
+.may,.may *{min-width:0}
+.luoi-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.luoi-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+
+/* Toggle */
+.chuyen{display:inline-flex;background:#fff;border:1.5px solid var(--vien);border-radius:999px;padding:5px;gap:4px;box-shadow:var(--bong-nhe);max-width:100%}
+.chuyen button{border:0;background:transparent;font:inherit;font-weight:700;color:var(--navy);padding:10px 18px;border-radius:999px;cursor:pointer;font-size:15.5px}
+.chuyen button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.chuyen button.moi[aria-pressed="true"]{background:var(--cam)}
+.thanh-chuyen{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.thanh-chuyen .nhan{font-weight:700;color:var(--chu-phu)}
+
+/* Mock browser */
+.may{border-radius:18px;overflow:hidden;border:1.5px solid var(--vien);background:#fff;box-shadow:var(--bong)}
+.may .thanh{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--navy-nhat);border-bottom:1px solid var(--vien)}
+.may .cham{width:10px;height:10px;border-radius:50%;background:#cfd8e3}
+.may .url{flex:1;background:#fff;border-radius:999px;padding:4px 12px;font-size:13.5px;color:var(--navy);font-weight:600;border:1px solid var(--vien);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.may .than{padding:14px}
+.mh-dau{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--vien);margin-bottom:12px}
+.mh-logo{width:34px;height:34px;border-radius:10px;background:var(--cam);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.mh-logo.mg{background:var(--navy)}
+.mh-ten{font-weight:800;color:var(--navy);font-size:15px;line-height:1.2}
+.mh-ten small{display:block;font-weight:600;color:var(--chu-phu);font-size:12.5px}
+.mh-nut{margin-left:auto;display:flex;gap:6px}
+.mh-nut span{font-size:12px;font-weight:700;border-radius:999px;padding:4px 9px;background:var(--cam-nhat);color:var(--cam-dam)}
+.mh-hero{border-radius:14px;padding:14px;background:linear-gradient(135deg,var(--cam-nhat),#fff);border:1px solid var(--cam-vien);margin-bottom:12px}
+.mh-hero b{display:block;color:var(--navy);font-size:16px}
+.mh-khoi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.mh-khoi div{background:var(--navy-nhat);border-radius:12px;padding:9px;font-size:12.5px;font-weight:700;color:var(--navy);text-align:center;line-height:1.3}
+.mh-tin{display:grid;grid-template-columns:92px 1fr;gap:10px;border:1px solid var(--vien);border-radius:14px;padding:8px;margin-bottom:8px;position:relative}
+.mh-anh{border-radius:10px;background:linear-gradient(135deg,#dfe8d6,#c9d8ea);min-height:72px;position:relative;overflow:hidden}
+.mh-anh svg{width:100%;height:100%;position:absolute;inset:0}
+.mh-tin .t{font-weight:800;color:var(--navy);font-size:14px;line-height:1.3}
+.mh-tin .d{font-size:12.5px;color:var(--chu-phu)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 8px;background:var(--cam-nhat);color:var(--cam-dam);border:1px solid var(--cam-vien)}
+.chip.n{background:var(--navy-nhat);color:var(--navy);border-color:#d5e0ee}
+.chip.c{background:var(--vang-nhat);color:#8A5A12;border:1px dashed #E0B15A}
+.ghim{position:absolute;top:-9px;right:10px;background:var(--cam);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;box-shadow:0 3px 8px rgba(253,93,50,.35)}
+.ss-nhan{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.ss-nhan h3{margin:0;font-size:19px}
+.an-khi-cu .moi-only{display:none}
+.an-khi-moi .cu-only{display:none}
+
+/* 4 điểm tóm tắt */
+.diem4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.diem4 .d{background:#fff;border:1px solid var(--vien);border-radius:18px;padding:16px;box-shadow:var(--bong-nhe);position:relative}
+.diem4 .n{width:36px;height:36px;border-radius:12px;background:var(--cam);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:10px}
+.diem4 h4{margin-bottom:4px}
+.diem4 p{margin:0;font-size:14.5px;color:var(--chu-phu)}
+
+/* Sơ đồ điểm cắm */
+.soc-do{display:grid;gap:16px}
+.cam-diem{display:grid;grid-template-columns:300px 1fr;gap:20px;background:#fff;border:1px solid var(--vien);border-radius:22px;padding:20px;box-shadow:var(--bong-nhe);align-items:center}
+.khung-vt{border:2px solid var(--navy);border-radius:16px;overflow:hidden;background:#fff}
+.khung-vt .vt-dau{background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;padding:6px 10px;display:flex;justify-content:space-between}
+.khung-vt .vt-than{padding:10px;display:grid;gap:6px}
+.o-vt{border-radius:9px;background:var(--navy-nhat);color:var(--navy);font-size:12.5px;font-weight:600;padding:7px 9px;text-align:center}
+.o-vt.mo{opacity:.55}
+.o-vt.cam{background:var(--cam-nhat);border:2px dashed var(--cam);color:var(--cam-dam);font-weight:800;position:relative}
+.o-vt.cam::after{content:"CẮM MỚI";position:absolute;top:-9px;right:8px;background:var(--cam);color:#fff;font-size:9.5px;padding:1px 6px;border-radius:999px;letter-spacing:.04em}
+.hai-o{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cam-diem h3{display:flex;gap:10px;align-items:center}
+.cam-diem h3 .n{flex:none;width:34px;height:34px;border-radius:11px;background:var(--cam);color:#fff;display:grid;place-items:center;font-size:17px}
+.cam-diem ul{margin:6px 0 0;padding-left:20px}
+.cam-diem li{margin-bottom:4px}
+.vi-tri{display:inline-block;font-size:13.5px;font-weight:700;color:var(--navy);background:var(--navy-nhat);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+
+/* Mô phỏng tin đăng */
+.tinh-huong{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tinh-huong button{font:inherit;font-weight:700;border:1.5px solid var(--vien);background:#fff;color:var(--navy);border-radius:16px;padding:10px 16px;cursor:pointer;text-align:left}
+.tinh-huong button[aria-pressed="true"]{border-color:var(--cam);background:var(--cam-nhat);color:var(--cam-dam);box-shadow:0 0 0 3px rgba(253,93,50,.12)}
+.tinh-huong small{display:block;font-weight:600;color:var(--chu-phu);font-size:13px}
+.mp{display:grid;grid-template-columns:1fr 1.35fr;gap:20px;align-items:start}
+.mp .cot-nhan{font-weight:800;font-size:15px;letter-spacing:.02em;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.tin-cu{background:#fff;border:1px solid var(--vien);border-radius:20px;padding:16px;box-shadow:var(--bong-nhe)}
+.so-mo{height:190px;border-radius:14px;background:repeating-linear-gradient(0deg,#ece8e1 0 10px,#e3ded5 10px 12px);filter:blur(1.2px);position:relative;display:grid;place-items:center;color:#8b8478;font-weight:700;margin-bottom:12px}
+.tin-cu .roi{color:#6b7280;font-size:15px}
+.tin-cu .roi div{padding:3px 0;border-bottom:1px dashed #e5e7eb}
+.tin-moi{background:#fff;border:2px solid var(--cam);border-radius:22px;overflow:hidden;box-shadow:var(--bong)}
+.tin-moi .mg-dau{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--navy);color:#fff}
+.tin-moi .mg-dau .mh-logo{background:var(--cam)}
+.tin-moi .mg-dau .mh-ten{color:#fff}
+.tin-moi .mg-dau .mh-ten small{color:#d6e0ee}
+.tin-moi .mg-dau .mh-nut span{background:rgba(255,255,255,.14);color:#fff}
+.tin-moi .noi{padding:16px}
+.tabs{display:flex;gap:6px;background:var(--navy-nhat);border-radius:14px;padding:4px;margin-bottom:10px}
+.tabs button{flex:1;border:0;background:transparent;font:inherit;font-weight:700;color:var(--navy);padding:8px;border-radius:11px;cursor:pointer;font-size:15px}
+.tabs button[aria-selected="true"]{background:#fff;box-shadow:var(--bong-nhe);color:var(--cam-dam)}
+.khung-xem{position:relative;border-radius:16px;overflow:hidden;background:#f3f6fa;aspect-ratio:16/10}
+.khung-xem canvas{width:100%;height:100%;display:block;touch-action:none}
+.anh-dt{position:absolute;inset:0;display:none}
+.anh-dt.hien{display:grid;grid-template-columns:2fr 1fr;gap:6px;padding:6px;background:#fff}
+.anh-dt .a{border-radius:12px;position:relative;overflow:hidden}
+.anh-dt .a span{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);color:var(--navy);font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px}
+.dk3d{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.dk3d button{border:0;background:rgba(255,255,255,.95);color:var(--navy);font:inherit;font-weight:700;font-size:13.5px;border-radius:999px;padding:6px 12px;cursor:pointer;box-shadow:var(--bong-nhe)}
+.nhan-3d{position:absolute;left:10px;top:10px;background:rgba(14,41,75,.88);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
+.tieu-de-tin{margin:12px 0 4px;font-size:20px}
+.nguon-mau{font-size:13.5px;color:var(--chu-phu);margin-bottom:12px}
+.the-kl{border:1px solid var(--vien);border-radius:16px;padding:13px 14px;margin-top:10px;background:#fff}
+.the-kl .kl-dau{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.the-kl h4{margin:0;font-size:16.5px}
+.kl-luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kl-o{background:var(--navy-nhat);border-radius:12px;padding:9px 10px}
+.kl-o small{display:block;color:var(--chu-phu);font-size:12.5px;font-weight:600}
+.kl-o b{display:block;color:var(--navy);font-size:15.5px;line-height:1.3}
+.kl-o.cho{background:var(--vang-nhat);border:1px dashed #E0B15A}
+.kl-o.cho b{color:#8A5A12;font-size:13.5px}
+.nut-phu{display:inline-flex;align-items:center;gap:6px;margin-top:9px;border:1.5px solid var(--navy);color:var(--navy);background:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.nut-cam{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--cam);color:#fff;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(253,93,50,.28);text-decoration:none}
+.thanh-gia{display:grid;gap:7px}
+.thanh-gia .hang{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;font-size:14.5px;font-weight:600}
+.thanh-gia .ray{height:16px;border-radius:999px;background:#eef1f5;overflow:hidden;position:relative}
+.thanh-gia .ray i{display:block;height:100%;border-radius:999px;background:repeating-linear-gradient(45deg,#f3d9a6 0 8px,#f8e7c4 8px 16px)}
+.dh{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:center}
+.dh canvas{width:100%;height:auto;display:block;border-radius:12px;background:#f7f9fc;border:1px solid var(--vien)}
+.mien-tru{margin-top:9px;font-size:13px;color:var(--chu-phu);background:#f8f9fb;border-left:3px solid var(--navy-2);padding:7px 10px;border-radius:8px}
+.zalo{margin-top:14px;border:1.5px solid #cfe0f5;background:#f4f8fd;border-radius:18px;padding:12px}
+.zalo .zl-nhan{font-size:13px;font-weight:800;color:#1d5fa8;margin-bottom:8px}
+.zl-card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #dbe6f3;display:grid;grid-template-columns:120px 1fr}
+.zl-card .zl-anh{background:linear-gradient(135deg,#ffd9c9,#ffeede);position:relative}
+.zl-card .zl-anh canvas{width:100%;height:100%;display:block}
+.zl-card .zl-noi{padding:10px 12px}
+.zl-card .zl-noi b{display:block;color:var(--navy);font-size:14.5px;line-height:1.3}
+.zl-card .zl-noi .zl-mg{font-size:12.5px;color:var(--chu-phu);margin-top:4px}
+.nut-ls{margin-top:12px;width:100%;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:14px;padding:11px;font:inherit;font-weight:800;cursor:pointer}
+.nut-ls small{display:block;font-weight:600;color:var(--chu-phu);font-size:12.5px}
+
+/* Kiến trúc */
+.api{background:#fff;border:1px solid var(--vien);border-radius:22px;padding:22px;box-shadow:var(--bong-nhe)}
+.endpoint{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--navy);color:#fff;border-radius:12px;padding:8px 14px;font-weight:700;font-size:15.5px;word-break:break-all}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--navy-nhat);color:var(--navy);border-radius:6px;padding:1px 6px;font-size:.9em}
+.vao{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.vao span{border:1.5px solid var(--vien);border-radius:12px;padding:6px 12px;font-weight:700;color:var(--navy);background:var(--kem)}
+.khoi6{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.khoi6 .k{border:1px solid var(--vien);border-radius:16px;padding:14px;background:var(--kem)}
+.khoi6 .k b{display:block;color:var(--cam-dam);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;margin-bottom:4px}
+.khoi6 .k p{margin:0;font-size:14.5px;color:var(--chu-phu)}
+.kho-nen{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.kho-nen .k{background:#fff;border:1.5px solid var(--cam-vien);border-radius:16px;padding:14px;text-align:center}
+.kho-nen .k b{display:block;font-size:26px;color:var(--cam);line-height:1.1}
+.kho-nen .k span{font-size:14px;font-weight:600;color:var(--navy)}
+
+/* Domain */
+.dt-luoi{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:stretch}
+.lop{display:grid;gap:10px}
+.lop .l{border-radius:16px;padding:14px 16px;font-weight:700}
+.lop .l small{display:block;font-weight:600;opacity:.85}
+.l-mg{background:var(--cam);color:#fff}
+.l-gnha{background:var(--navy);color:#fff}
+.l-khach{background:#fff;border:2px dashed var(--navy);color:var(--navy)}
+
+/* Sell-out */
+.truoc-sau{display:grid;grid-template-columns:1fr 60px 1fr;gap:12px;align-items:stretch}
+.truoc-sau .mui-ten{display:grid;place-items:center;font-size:34px;color:var(--cam);font-weight:800}
+.thu10{background:#fff;border:2px solid var(--navy);border-radius:24px;padding:22px;box-shadow:var(--bong);margin-top:22px}
+.buoc{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.buoc span{border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;background:var(--navy-nhat);color:var(--navy)}
+.buoc span.on{background:var(--cam);color:#fff}
+.hoso{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.hoso .h{border-radius:16px;border:1px solid var(--vien);padding:12px;background:var(--kem);opacity:.35;transform:translateY(8px);transition:.45s}
+.hoso.hien .h,.hoso .h.hien{opacity:1;transform:none}
+.hoso .h b{display:block;color:var(--navy);font-size:15px}
+.hoso .h span{font-size:13.5px;color:var(--chu-phu)}
+
+/* Slots */
+.slot{border-radius:24px;padding:24px;background:#fff;border:1px solid var(--vien);box-shadow:var(--bong-nhe);margin-bottom:22px}
+.slot.cho{border:2px dashed #E0B15A;background:linear-gradient(180deg,#fffdf8,#fff)}
+.slot.da{border:2px solid #BFE5D1}
+.slot-dau{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.slot-dau h3{margin:0}
+table.khung{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--vien);border-radius:14px;overflow:hidden;font-size:15px}
+table.khung th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-weight:700}
+table.khung td{padding:11px 12px;border-top:1px solid var(--vien);vertical-align:top}
+table.khung td.trong{color:#9a8a6a;font-style:italic;background:#fffdf6}
+.bang-cuon{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pb-luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pb{border-radius:16px;padding:14px;background:var(--cam-nhat);border:1px solid var(--cam-vien)}
+.pb b{color:var(--cam-dam);display:block;margin-bottom:4px}
+.rui-ro{display:grid;gap:10px;margin-top:8px}
+.rui-ro .r{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;background:#fff;border:1px solid var(--vien);border-radius:14px;padding:12px}
+.rui-ro .r .n{width:38px;height:38px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.cau-ban{font-size:18px;font-weight:700;color:var(--navy);background:#fff;border-left:4px solid var(--cam);padding:10px 14px;border-radius:10px;margin:8px 0}
+.pha{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.pha .p{border-radius:18px;padding:16px;border:1.5px solid var(--vien)}
+.pha .p1{background:var(--cam-nhat);border-color:var(--cam-vien)}
+.pha .p2{background:var(--navy-nhat);border-color:#d5e0ee}
+.pha ul{margin:6px 0 0;padding-left:20px}
+
+/* Phần 5 */
+.lo-trinh{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}
+.lt{background:#fff;border:1px solid var(--vien);border-radius:20px;padding:18px;box-shadow:var(--bong-nhe)}
+.lt .b{display:inline-block;font-weight:800;border-radius:999px;padding:4px 12px;font-size:13.5px;margin-bottom:8px}
+.lt.xong .b{background:var(--xanh-nhat);color:var(--xanh)}
+.lt.dang .b{background:var(--cam);color:#fff}
+.lt.sau .b{background:var(--navy-nhat);color:var(--navy)}
+.checklist{margin-top:22px;background:#fff;border:2px solid var(--cam);border-radius:24px;padding:22px;box-shadow:var(--bong)}
+.checklist label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--vien);font-weight:600;cursor:pointer}
+.checklist label span{flex:1;min-width:0}
+.checklist input{width:22px;height:22px;accent-color:var(--cam);flex:none;margin-top:2px}
+.chon{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chon button{font:inherit;font-weight:800;border-radius:999px;padding:11px 18px;cursor:pointer;border:2px solid var(--navy);background:#fff;color:var(--navy)}
+.chon button.chinh{background:var(--cam);border-color:var(--cam);color:#fff}
+.ket-qua-chon{margin-top:12px;font-weight:700;color:var(--navy);min-height:1.5em}
+footer{background:var(--navy);color:#fff;padding:26px 0;margin-top:20px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14.5px}
+footer img{height:34px;background:#fff;border-radius:8px;padding:4px 8px}
+
+
+.co-che-3d{margin-top:10px;background:var(--navy-nhat);border-left:4px solid var(--navy);border-radius:10px;padding:9px 12px;font-size:14px;color:var(--navy)}
+.badge{white-space:nowrap}
+@media (max-width:720px){.badge{white-space:normal;text-align:center}.slot-dau>div{min-width:0}}
+.kl-dau h4{min-width:0}
+.loi-mt{margin-top:12px;background:var(--vang-nhat);border:1.5px solid #E0B15A;border-radius:16px;padding:12px 16px;color:#6b470e}
+.loi-mt ol{margin:6px 0 0;padding-left:20px}
+.ba-so{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ba-so .bs{border-radius:14px;padding:10px 12px;background:var(--navy-nhat);border:1px solid #d5e0ee}
+.ba-so .bs small{display:block;font-size:12.5px;font-weight:700;color:var(--chu-phu)}
+.ba-so .bs b{display:block;color:var(--navy);font-size:15px;line-height:1.3;margin-top:2px}
+.ba-so .bs.cho{background:var(--vang-nhat);border:1px dashed #E0B15A}
+.ba-so .bs.cho b{color:#8A5A12;font-size:13.5px}
+.anh-dt .a span.duoi{top:auto}
+@media (max-width:720px){.ba-so{grid-template-columns:1fr}}
+@media (max-width:1024px){
+  .truc,.dt-luoi{grid-template-columns:1fr}
+  .diem4,.luoi-4,.kho-nen{grid-template-columns:repeat(2,1fr)}
+  .mp{grid-template-columns:1fr}
+  .luoi-3,.pb-luoi,.khoi6{grid-template-columns:repeat(2,1fr)}
+  .hoso{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 28px)}
+  .top .wrap{height:auto;flex-wrap:wrap;padding:8px 0;gap:6px}
+  .top img{height:34px}
+  .top nav{width:100%;margin-left:0;padding-bottom:2px}
+  .top nav a{font-size:13.5px;padding:6px 9px}
+  section.phan{padding:40px 0}
+  .hero{padding:28px 0 18px}
+  .truc{padding:18px}
+  .luoi-2,.luoi-3,.pb-luoi,.khoi6,.pha,.lo-trinh,.cam-diem{grid-template-columns:1fr}
+  .diem4,.luoi-4{grid-template-columns:1fr 1fr}
+  .phan-dau{gap:12px}
+  .so-phan{width:44px;height:44px;font-size:20px;border-radius:13px}
+  .chuyen{display:flex;width:100%}
+  .chuyen button{flex:1;padding:10px 8px;font-size:14px}
+  .ss-cot[data-an="1"]{display:none}
+  .truoc-sau{grid-template-columns:1fr}
+  .truoc-sau .mui-ten{transform:rotate(90deg);font-size:28px}
+  .kl-luoi{grid-template-columns:1fr 1fr}
+  .dh{grid-template-columns:1fr}
+  .thanh-gia .hang{grid-template-columns:110px 1fr}
+  .zl-card{grid-template-columns:96px 1fr}
+  .mh-khoi{grid-template-columns:repeat(3,1fr)}
+  .hoso{grid-template-columns:1fr 1fr}
+  table.khung{min-width:560px}
+}
+@media (max-width:720px){
+  .kl-dau{flex-wrap:wrap}
+  .anh-dt.hien{grid-template-columns:1fr}
+  .zl-card{grid-template-columns:1fr}
+  .zl-card .zl-anh{height:150px}
+  .tabs button{font-size:14px;padding:8px 4px}
+}
+@media (max-width:400px){
+  .diem4{grid-template-columns:1fr}
+  .kl-luoi{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  table.dt-bang{min-width:0}
+  table.dt-bang thead{display:none}
+  table.dt-bang, table.dt-bang tbody, table.dt-bang tr, table.dt-bang td{display:block;width:100%}
+  table.dt-bang tr{border-top:1px solid var(--vien);padding:8px 0}
+  table.dt-bang td{border-top:0;padding:4px 12px}
+  table.dt-bang td::before{content:attr(data-l);display:block;font-size:12px;font-weight:800;color:var(--cam-dam);text-transform:uppercase;letter-spacing:.03em}
+  table.dt-bang td:first-child::before{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="data:image/webp;base64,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" alt="Logo Gnhà">
+    <nav aria-label="Mục lục">
+      <a href="#phan-1">1 · Bản chuẩn A</a>
+      <a href="#phan-2">2 · Module cắm thêm</a>
+      <a href="#phan-3">3 · Domain riêng</a>
+      <a href="#phan-4">4 · Sell-out</a>
+      <a href="#slot-doi-thu">Đối thủ</a>
+      <a href="#slot-phan-bien">Phản biện</a>
+      <a href="#phan-5">5 · Trình tự</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">
+      <span class="badge b-navy">BẢN PHÁC THẢO DUY NHẤT · 27/12/2026</span>
+      <span class="badge b-nhat">Trang Hội viên lý tưởng · Sell-out môi giới tỉnh</span>
+      <span class="badge b-vien">Chưa code · Chờ anh Thắng duyệt</span>
+    </div>
+    <h1>Bản chuẩn A <span>→</span> Bản nâng cấp<br>Trang Hội viên Gnhà</h1>
+    <p class="lead">Giữ nguyên khung bố cục và luồng cơ bản của <b>Trang Hội viên đang chạy</b> (kỹ thuật đã code, đã vận hành). Chỉ <b>cắm thêm đúng 4 điểm mới</b> vào từng vị trí cụ thể — không đập đi xây lại.</p>
+
+    <div class="truc">
+      <div>
+        <h2>Trục cốt lõi: lớp <em>«Đưa dữ liệu có sẵn ra mặt khách»</em></h2>
+        <p style="margin:0">Biến toàn bộ kho dữ liệu Gnhà <b>đang có sẵn</b> thành giá trị <b>nhìn thấy ngay</b> trên Trang Hội viên và trên từng tin đăng của môi giới tỉnh: thẻ kết luận nhìn thấy liền, xoay 3D và đo cao độ trực quan — để môi giới dễ chốt khách và sẵn sàng mua gói Hội viên.</p>
+        <div class="khong">✔ Chỉ dùng kho dữ liệu Gnhà đã có sẵn. Bản phác thảo không đề xuất thu thập thêm dữ liệu.</div>
+      </div>
+      <div>
+        <div class="kho">
+          <span>Số Quyết định</span><span>Đồ án quy hoạch</span><span>Khung giá</span><span>Cao độ DEM</span><span>3D</span><span>Pháp lý</span>
+          <span class="mui">➜</span>
+          <span class="ra">Thẻ nhìn thấy liền trên tin đăng</span>
+          <span class="ra">Xoay 3D &amp; đo cao độ trực quan</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="trinh-tu" aria-label="Trình tự triển khai">
+      <span class="b on">① Phác thảo (đang ở đây)</span><span class="ar">→</span>
+      <span class="b">② Anh Thắng duyệt</span><span class="ar">→</span>
+      <span class="b">③ Mới bắt đầu code &amp; chuẩn hóa dữ liệu</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PHẦN 1 ================= -->
+<section class="phan" id="phan-1">
+  <div class="wrap">
+    <div class="phan-dau">
+      <div class="so-phan">1</div>
+      <div>
+        <h2>Bản chuẩn A = Trang Hội viên đang chạy</h2>
+        <p>Kỹ thuật đã code, đã vận hành: trang mẫu Hội viên <b>An Gia Land</b> (<a href="https://gnha.vn/v2/dai-ly/an-gialand" style="white-space:nowrap">gnha.vn/v2/dai-ly/an-gialand</a>) và trang bán gói <a href="https://gnha.vn/dich-vu/hoi-vien" style="white-space:nowrap">gnha.vn/dich-vu/hoi-vien</a> — đã có web <code>ten.gnha.vn</code> và đủ 5 công cụ: Tra cứu quy hoạch, Định giá sơ bộ/tự động, Giá đất theo bảng giá Nhà nước từng thửa, Thông tin xây dựng, Ngăn chặn; cùng kho tin đăng và Luật sư đồng hành. Đây là nền để cắm thêm, không làm lại.</p>
+        <div class="loi-mt"><b>2 lỗi mặt tiền cần sửa ngay (không cần dữ liệu mới):</b><ol><li>Tab «Pháp lý đã xác minh bởi Gnhà» đang bị giấu ở tab thứ 2; thẻ tin ngoài danh sách chưa có nhãn pháp lý.</li><li>Trang mẫu <code>an-gialand</code> còn tin thử giá «10 đ», «91 đ test» — cần dọn ngay trước khi dùng để chốt sale.</li></ol></div>
+      </div>
+    </div>
+
+    <div class="thanh-chuyen">
+      <span class="nhan">So sánh:</span>
+      <div class="chuyen" role="group" aria-label="Chuyển so sánh">
+        <button type="button" id="btn-cu" aria-pressed="false">Hiện có (Bản chuẩn A)</button>
+        <button type="button" id="btn-moi" class="moi" aria-pressed="true">Sau khi cắm 4 điểm mới</button>
+        <button type="button" id="btn-canh" aria-pressed="false">Xem cạnh nhau</button>
+      </div>
+    </div>
+
+    <div class="luoi-2" id="ss-khung">
+      <div class="ss-cot" id="cot-cu">
+        <div class="ss-nhan"><h3>Hiện có (Bản chuẩn A)</h3><span class="badge b-vien">Đang vận hành</span></div>
+        <div class="may">
+          <div class="thanh"><i class="cham"></i><i class="cham"></i><i class="cham"></i><div class="url">Web Hội viên mang tên môi giới · Gnhà</div></div>
+          <div class="than">
+            <div class="mh-dau"><div class="mh-logo mg">MG</div><div class="mh-ten">Web môi giới nhà đất mang tên bạn<small>Logo, thông tin, số điện thoại của môi giới</small></div><div class="mh-nut"><span>Gọi</span><span>Zalo</span></div></div>
+            <div class="mh-hero"><b>Công cụ tra cứu quy hoạch &amp; định giá</b><span class="small muted">Mục kiểm tra pháp lý cho khách</span></div>
+            <div class="mh-khoi"><div>Quy hoạch</div><div>Định giá</div><div>Thuế</div><div>Giá Nhà nước</div><div>Xây dựng</div><div>Ngăn chặn</div></div>
+            <div class="mh-tin"><div class="mh-anh"></div><div><div class="t">Tin đăng chính chủ</div><div class="d">Tin gắn thửa đất, nối bản đồ quy hoạch · 1 tin – 1 thửa</div><div class="chips"><span class="chip n">Ảnh</span><span class="chip n">Mô tả</span><span class="chip n">Liên hệ môi giới</span></div></div></div>
+            <div class="mh-tin"><div class="mh-anh"></div><div><div class="t">Kho tin Gnhà</div><div class="d">Tìm tin mua bán, cho thuê trong kho tin Gnhà</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ss-cot" id="cot-moi">
+        <div class="ss-nhan"><h3>Sau khi cắm 4 điểm mới</h3><span class="badge b-cam">Bản nâng cấp · phác thảo</span></div>
+        <div class="may" style="border-color:var(--cam)">
+          <div class="thanh"><i class="cham"></i><i class="cham"></i><i class="cham"></i><div class="url">tenmoigioi.gnha.vn · thương hiệu riêng môi giới</div></div>
+          <div class="than">
+            <div class="mh-dau" style="position:relative"><div class="mh-logo mg">MG</div><div class="mh-ten">Tên + logo + hotline/Zalo riêng môi giới tỉnh<small>Điểm cắm #1 · giữ khách trên trang riêng</small></div><div class="mh-nut"><span>Gọi</span><span>Zalo</span></div><span class="ghim" style="top:-4px">#1</span></div>
+            <div class="mh-hero" style="position:relative"><b>Thanh công cụ tra cứu Gnhà trên trang riêng</b><span class="small muted">Điểm cắm #4 · quy hoạch · pháp lý · định giá, kho hàng Gnhà theo tỉnh</span><span class="ghim">#4</span></div>
+            <div class="mh-khoi"><div>Quy hoạch</div><div>Định giá</div><div>Thuế</div><div>Giá Nhà nước</div><div>Xây dựng</div><div>Ngăn chặn</div></div>
+            <div class="mh-tin" style="border-color:var(--cam)"><span class="ghim">#3</span><div class="mh-anh"><svg viewBox="0 0 100 72" preserveAspectRatio="none"><polygon points="20,50 50,36 82,48 52,64" fill="#FD5D32" opacity=".85"/><path d="M8 60 Q50 8 92 60" stroke="#0E294B" stroke-width="2" fill="none" stroke-dasharray="4 3"/></svg></div><div><div class="t">Tin đăng tự dính hồ sơ</div><div class="d">Điểm cắm #2 gắn dữ liệu khi đăng · #3 hiện trên chi tiết tin</div><div class="chips"><span class="chip">Quyết định · Đồ án</span><span class="chip">Khung giá</span><span class="chip n">Cao độ DEM</span><span class="chip n">Xem 3D bên ngoài thửa</span></div></div></div>
+            <div class="mh-tin"><div class="mh-anh"></div><div><div class="t">Kho hàng Gnhà theo tỉnh</div><div class="d">Đồng bộ vào danh sách tin · nút gọi/Zalo vẫn là của môi giới</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="diem4">
+      <div class="d"><div class="n">1</div><h4>Header &amp; Domain</h4><p>Tên miền/subdomain riêng + logo, hotline, Zalo riêng của môi giới tỉnh.</p></div>
+      <div class="d"><div class="n">2</div><h4>Form đăng tin</h4><p>Chọn thửa / Quét Sổ đỏ OCR → dữ liệu kho Gnhà tự dính vào tin.</p></div>
+      <div class="d"><div class="n">3</div><h4>Chi tiết tin đăng</h4><p>Quay 3D tự động không gian bên ngoài lô đất &amp; địa hình xung quanh (giống flycam) + thẻ đo cao độ DEM ngập/độ dốc.</p></div>
+      <div class="d"><div class="n">4</div><h4>Kho hàng &amp; Công cụ</h4><p>Kho hàng Gnhà theo tỉnh + thanh công cụ tra cứu trên trang riêng.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHẦN 2 ================= -->
+<section class="phan" id="phan-2">
+  <div class="wrap">
+    <div class="phan-dau">
+      <div class="so-phan">2</div>
+      <div>
+        <h2>Các module cắm thêm vào Bản chuẩn A</h2>
+        <p>4 điểm cắm, mỗi điểm vào đúng một màn hình đang có. Tất cả lấy từ kho dữ liệu Gnhà có sẵn theo schema <code>gnha-tt16-v1</code>.</p>
+      </div>
+    </div>
+
+    <div class="soc-do">
+      <div class="cam-diem">
+        <div class="khung-vt"><div class="vt-dau"><span>Header trang Hội viên</span><span>Bản chuẩn A</span></div><div class="vt-than"><div class="o-vt cam">Logo · tên · hotline/Zalo riêng môi giới + tên miền riêng</div><div class="o-vt mo">Menu trang</div><div class="o-vt mo">Nội dung trang</div></div></div>
+        <div><span class="vi-tri">Vị trí: Header &amp; Domain</span><h3><span class="n">1</span>Tên miền riêng + thương hiệu riêng môi giới tỉnh</h3><p style="margin:0">Mỗi môi giới giữ tên miền, logo, thương hiệu, hotline/Zalo của họ; ruột là kho hàng và công cụ Gnhà. Giữ khách trên trang riêng, không cần app ngoài. Mặc định bật nhanh bằng subdomain <code>ten.gnha.vn</code>; tên miền riêng <code>.vn</code>/<code>.com</code> là tùy chọn nâng cấp.</p></div>
+      </div>
+      <div class="cam-diem">
+        <div class="khung-vt"><div class="vt-dau"><span>Form đăng tin</span><span>Bản chuẩn A</span></div><div class="vt-than"><div class="o-vt mo">Thông tin tin · ảnh điện thoại</div><div class="o-vt cam">Chọn thửa / Quét Sổ đỏ OCR</div><div class="o-vt cam">Tự dính: Quyết định · Đồ án · Lộ giới · Khung giá · Cao độ DEM</div><div class="o-vt mo">Đăng tin</div></div></div>
+        <div><span class="vi-tri">Vị trí: Form đăng tin môi giới</span><h3><span class="n">2</span>Tin đăng tự động dính hồ sơ từ kho Gnhà</h3><p style="margin:0">Môi giới chọn thửa hoặc quét Sổ đỏ → hệ thống gọi <code>POST /api/v1/gis/parcel-insight</code> (<code>gnha-tt16-v1</code>) → tin tự gắn <b>Số Quyết định, Tên Đồ án quy hoạch, Lộ giới, Khung giá đất, Bản đồ ngập/cao độ DEM</b>. Luồng trên điện thoại gọn trong 3 bước.</p></div>
+      </div>
+      <div class="cam-diem">
+        <div class="khung-vt"><div class="vt-dau"><span>Trang chi tiết tin đăng</span><span>Bản chuẩn A</span></div><div class="vt-than"><div class="hai-o"><div class="o-vt mo">Ảnh chụp bên trong nhà</div><div class="o-vt cam">Xem 3D bên ngoài thửa</div></div><div class="o-vt mo">Mô tả tin</div><div class="hai-o"><div class="o-vt cam">Thẻ cao độ DEM</div><div class="o-vt cam">Thẻ quy hoạch · khung giá</div></div><div class="o-vt mo">Nút gọi / Zalo môi giới</div></div></div>
+        <div><span class="vi-tri">Vị trí: Trang chi tiết tin đăng</span><h3><span class="n">3</span>Quay 3D tự động + đo cao độ DEM</h3><p style="margin:0"><b>Quay 3D tự động, không cần flycam:</b> Quay 3D tự động là <b>3D không gian bên ngoài lô đất &amp; địa hình xung quanh (giống flycam)</b> từ kho dữ liệu Gnhà, ghép cùng <b>ảnh chụp thật bằng điện thoại bên trong căn nhà</b> — không phải tự dựng 3D nội thất. Khách xoay ngay trên trình duyệt khi mở từ Zalo, không cần tải app. <b>Thẻ đo cao độ DEM</b>: độ dốc vùng đồi núi (Đà Lạt) và cảnh báo vùng trũng (Cà Mau), luôn kèm dòng «thông tin tham khảo».</p></div>
+      </div>
+      <div class="cam-diem">
+        <div class="khung-vt"><div class="vt-dau"><span>Danh sách tin &amp; thanh công cụ</span><span>Bản chuẩn A</span></div><div class="vt-than"><div class="o-vt cam">Thanh công cụ tra cứu Gnhà (quy hoạch · pháp lý · định giá)</div><div class="hai-o"><div class="o-vt mo">Tin của môi giới</div><div class="o-vt cam">Kho hàng Gnhà theo tỉnh</div></div><div class="o-vt mo">Nút gọi / Zalo môi giới</div></div></div>
+        <div><span class="vi-tri">Vị trí: Kho hàng &amp; Công cụ</span><h3><span class="n">4</span>Đồng bộ kho hàng + nhúng công cụ Gnhà</h3><p style="margin:0">Kho hàng Gnhà đồng bộ vào danh sách tin của môi giới tỉnh theo khu vực, nút gọi/Zalo giữ nguyên thông tin môi giới. Trọn bộ tra cứu quy hoạch, pháp lý, định giá Gnhà nằm ngay trên trang riêng của môi giới.</p></div>
+      </div>
+    </div>
+
+    <!-- Mô phỏng -->
+    <div style="margin-top:44px">
+      <h3 style="font-size:clamp(21px,2.4vw,30px)">Mô phỏng thẻ tin đăng &amp; chi tiết tin: Bản chuẩn A vs Bản nâng cấp</h3>
+      <p class="muted">Hai tình huống môi giới tỉnh, dùng <b>dữ liệu thật</b> từ Bot Kiểm tra TTQH (địa giới + DEM thực đo SRTM 30m, schema <code>gnha-tt16-v1</code>). Các trường quy hoạch và giá đang để trống trong dữ liệu nguồn nên hiển thị đúng trạng thái chờ nối kho — không điền số thay.</p>
+      <div class="tinh-huong" role="group" aria-label="Chọn tình huống">
+        <button type="button" data-mau="camau" aria-pressed="true">🌊 Cà Mau — Đất vùng trũng<small>Phường An Xuyên · cao độ 1,0 m</small></button>
+        <button type="button" data-mau="dalat" aria-pressed="false">⛰️ Đà Lạt (Lâm Đồng) — Đất đồi dốc<small>Phường Cam Ly - Đà Lạt · cao độ 1.450,0 m</small></button>
+      </div>
+
+      <div class="mp">
+        <div>
+          <div class="cot-nhan"><span class="badge b-vien">Bản chuẩn A</span> Tin gửi kiểu cũ</div>
+          <div class="tin-cu">
+            <div class="so-mo">Ảnh chụp sổ / ảnh đất (mờ)</div>
+            <div class="roi">
+              <div>Cần bán đất, liên hệ…</div>
+              <div>Giá: trao đổi</div>
+              <div>Sổ đỏ, pháp lý rõ ràng</div>
+              <div>Gửi kèm vài dòng chữ rời rạc qua Zalo</div>
+            </div>
+            <p class="small muted" style="margin:12px 0 0">Khách không thấy quy hoạch, khung giá, địa hình; phải hỏi lại nhiều lần.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="cot-nhan"><span class="badge b-cam">Bản nâng cấp</span> Tin đăng chạy dữ liệu có sẵn của Gnhà</div>
+          <article class="tin-moi" id="tin-moi">
+            <div class="mg-dau"><div class="mh-logo">MG</div><div class="mh-ten">Nhà đất Minh An <small>Trang riêng môi giới · Hotline/Zalo riêng của môi giới (tên mẫu minh họa)</small></div><div class="mh-nut"><span>Gọi</span><span>Zalo</span></div></div>
+            <div class="noi">
+              <div class="tabs" role="tablist">
+                <button type="button" role="tab" id="tab-anh" aria-selected="false">Ảnh chụp bên trong nhà</button>
+                <button type="button" role="tab" id="tab-3d" aria-selected="true">Xem 3D bên ngoài thửa</button>
+              </div>
+              <div class="khung-xem">
+                <canvas id="cv3d" aria-label="Khung mô phỏng 3D bên ngoài lô đất và địa hình xung quanh"></canvas>
+                <div class="anh-dt" id="anh-dt">
+                  <div class="a" style="background:linear-gradient(160deg,#f1e6d8,#dcc7ad 60%,#c9b193)"></div>
+                  <div style="display:grid;gap:6px"><div class="a" style="background:linear-gradient(160deg,#d6e6f5,#a9c4e0)"><span>Ảnh 2</span></div><div class="a" style="background:linear-gradient(160deg,#f3e2c8,#d8b98e)"><span>Ảnh 3</span></div></div>
+                </div>
+                <span class="nhan-3d" id="nhan-3d">3D bên ngoài lô đất &amp; địa hình · giống flycam</span>
+                <div class="dk3d" id="dk3d"><button type="button" id="btn-xoay">⏸ Dừng xoay</button></div>
+              </div>
+
+              <div class="co-che-3d"><b>Cơ chế 3D:</b> Quay 3D tự động là <b>3D không gian bên ngoài lô đất &amp; địa hình xung quanh (giống flycam)</b> từ kho dữ liệu Gnhà, ghép cùng <b>ảnh chụp thật bằng điện thoại bên trong căn nhà</b> — không phải tự dựng 3D nội thất. Khung 3D dưới đây là mô phỏng cách hiển thị trong bản phác thảo.</div>
+              <h3 class="tieu-de-tin" id="tin-tieu-de"></h3>
+              <div class="nguon-mau" id="tin-dc"></div>
+
+              <!-- Thẻ 1 -->
+              <div class="the-kl">
+                <div class="kl-dau"><h4>📋 Tóm tắt quy hoạch thửa đất</h4><span class="badge b-cho">Chờ nối kho</span></div>
+                <div class="kl-luoi">
+                  <div class="kl-o cho"><small>Loại đất quy hoạch</small><b>Chờ nối kho QHPK 49 tỉnh có sẵn</b></div>
+                  <div class="kl-o cho"><small>Số hiệu Quyết định</small><b>Chờ nối kho QHPK 49 tỉnh có sẵn</b></div>
+                  <div class="kl-o cho"><small>Tên Đồ án · Lộ giới</small><b>Chờ nối kho QHPK 49 tỉnh có sẵn</b></div>
+                </div>
+                <div class="small muted" style="margin-top:8px">Trường dữ liệu: <code>planning.so_quyet_dinh</code>, <code>planning.do_an_qh</code>, <code>planning.lo_gioi_m</code> — đang để trống trong mẫu nguồn.</div>
+                <button type="button" class="nut-phu">Xem trích lục Đồ án gốc</button>
+                <button type="button" class="nut-phu">Nhờ chuyên gia pháp lý Gnhà kiểm tra bổ sung</button>
+              </div>
+
+              <!-- Thẻ 2 -->
+              <div class="the-kl">
+                <div class="kl-dau"><h4>💰 3 con số đặt cạnh nhau</h4><span class="badge b-cho">Chờ nối kho</span></div>
+                <div class="ba-so">
+                  <div class="bs"><small>Giá rao</small><b>Theo tin môi giới</b></div>
+                  <div class="bs cho"><small>Định giá sơ bộ/tự động</small><b>Chờ nối kho định giá có sẵn</b></div>
+                  <div class="bs cho"><small>Giá đất bảng giá Nhà nước từng thửa</small><b>Chờ nối bảng giá 34 tỉnh mới (quy đổi từ 63 tỉnh cũ) có sẵn</b></div>
+                </div>
+                <div class="small" style="margin-top:8px;color:#8A5A12;font-weight:600">Chờ nối kho QHPK 49 tỉnh &amp; bảng giá 34 tỉnh mới (quy đổi từ 63 tỉnh cũ) có sẵn (trường dữ liệu: <code>valuation</code>). Ước tính nhanh thuế phí sang tên sẽ hiện khi đã nối khung giá.</div>
+              </div>
+
+              <!-- Thẻ 3 -->
+              <div class="the-kl">
+                <div class="kl-dau"><h4>🗺️ Cao độ – Độ dốc – Tham chiếu ngập</h4><span class="badge b-xanh">DEM thực đo</span></div>
+                <div class="dh">
+                  <canvas id="cvdem" width="520" height="250" aria-label="Mặt cắt cao độ DEM"></canvas>
+                  <div class="kl-luoi" style="grid-template-columns:1fr">
+                    <div class="kl-o"><small>Cao độ nền (so với mực nước biển)</small><b id="dem-cao"></b></div>
+                    <div class="kl-o"><small>Độ dốc</small><b id="dem-doc"></b></div>
+                    <div class="kl-o"><small>Lớp tham chiếu ngập / địa hình</small><b id="dem-nhan"></b></div>
+                  </div>
+                </div>
+                <div class="small" id="dem-vung" style="margin-top:8px"></div>
+                <div class="small" id="dem-luuy" style="margin-top:4px;font-weight:600;color:var(--navy)"></div>
+                <div class="mien-tru" id="dem-nguon"></div>
+              </div>
+
+              <!-- Zalo preview -->
+              <div class="zalo">
+                <div class="zl-nhan">💬 Đóng gói 1 chạm gửi Zalo — xem trước link</div>
+                <div class="zl-card">
+                  <div class="zl-anh"><canvas id="cvzl" width="240" height="200"></canvas></div>
+                  <div class="zl-noi">
+                    <b id="zl-tieude"></b>
+                    <div class="chips"><span class="chip n">Giá rao: theo tin môi giới</span><span class="chip c">Diện tích: chờ nối lớp thửa</span></div>
+                    <div class="chips"><span class="chip c">Quy hoạch · Quyết định · Khung giá: chờ nối kho có sẵn</span><span class="chip n" id="zl-dem"></span></div>
+                    <div class="zl-mg">🏠 Nhà đất Minh An · Hotline/Zalo riêng của môi giới · tenmoigioi.gnha.vn</div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="nut-ls">Nhờ chuyên gia pháp lý Gnhà kiểm tra trọn gói trước cọc<small>Nút gắn mã theo dõi giới thiệu · thưởng hồ sơ pháp lý 7–10%</small></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kiến trúc -->
+    <div style="margin-top:44px" id="kien-truc">
+      <h3 style="font-size:clamp(21px,2.4vw,30px)">Kiến trúc dữ liệu dùng chung <code>gnha-tt16-v1</code></h3>
+      <p class="muted">Một cửa dữ liệu duy nhất để cả 4 điểm cắm cùng lấy thông tin thửa — dùng lại kho Gnhà có sẵn.</p>
+      <div class="api">
+        <div class="endpoint">POST /api/v1/gis/parcel-insight</div>
+        <div class="small muted" style="margin-top:10px;font-weight:700">Đầu vào (một trong ba cách)</div>
+        <div class="vao"><span>lat / lng</span><span>Tọa độ VN2000</span><span>parcel_id / polygon_geojson</span></div>
+        <div class="small muted" style="font-weight:700">6 khối đầu ra</div>
+        <div class="khoi6">
+          <div class="k"><b>admin_boundary</b><p>Địa giới 2 cấp mới / 3 cấp cũ.</p></div>
+          <div class="k"><b>parcel</b><p>Số tờ / số thửa, diện tích, ranh thửa WGS84, kinh tuyến trục VN2000.</p></div>
+          <div class="k"><b>planning</b><p>Đồ án quy hoạch, số Quyết định, lộ giới, phân bổ loại đất.</p></div>
+          <div class="k"><b>terrain_dem</b><p>Cao độ, độ dốc, nhãn địa hình, ghi chú rủi ro, lớp địa hình 3D.</p></div>
+          <div class="k"><b>valuation</b><p>Khung giá đất từ kho bảng giá 34 tỉnh mới (quy đổi từ 63 tỉnh cũ).</p></div>
+          <div class="k"><b>tiles</b><p>Lớp bản đồ thửa / QHPK / địa giới 34 &amp; 63 tỉnh.</p></div>
+        </div>
+        <div class="small muted" style="margin-top:16px;font-weight:700">Kho dữ liệu nền đã có sẵn · <code>/workspace/gisvn-du-lieu-dvhc/tron-bo/</code></div>
+        <div class="kho-nen">
+          <div class="k"><b>98</b><span>file DEM cao độ (.tif)</span></div>
+          <div class="k"><b>34 / 63</b><span>hệ tọa độ VN2000 (.prj)</span></div>
+          <div class="k"><b>34 / 63</b><span>bộ địa giới hành chính</span></div>
+          <div class="k"><b>35</b><span>mẫu cơ sở dữ liệu (.gdb) TT16</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHẦN 3 ================= -->
+<section class="phan" id="phan-3">
+  <div class="wrap">
+    <div class="phan-dau">
+      <div class="so-phan">3</div>
+      <div>
+        <h2>Domain riêng cho môi giới tỉnh</h2>
+        <p>Mỗi môi giới giữ tên miền, logo, thương hiệu, hotline/Zalo của họ. Ruột bên trong là kho hàng và công cụ Gnhà.</p>
+      </div>
+    </div>
+    <div class="dt-luoi">
+      <div class="may" style="border-color:var(--cam)">
+        <div class="thanh"><i class="cham"></i><i class="cham"></i><i class="cham"></i><div class="url">🔒 tenmoigioi.gnha.vn &nbsp;·&nbsp; hoặc tên miền riêng .vn / .com</div></div>
+        <div class="than">
+          <div class="mh-dau"><div class="mh-logo mg">MG</div><div class="mh-ten">Nhà đất Minh An<small>Logo · tên · hotline/Zalo riêng của môi giới</small></div><div class="mh-nut"><span>Gọi</span><span>Zalo</span></div></div>
+          <div class="mh-hero"><b>Kho hàng Gnhà theo tỉnh</b><span class="small muted">Tin đổ về theo khu vực môi giới chọn · nút liên hệ là của môi giới</span></div>
+          <div class="mh-khoi"><div>Tra quy hoạch</div><div>Pháp lý</div><div>Định giá</div></div>
+          <div class="mh-tin" style="border-color:var(--cam)"><div class="mh-anh"></div><div><div class="t">Tin đăng có hồ sơ đi kèm</div><div class="chips"><span class="chip c">Quyết định · Đồ án</span><span class="chip n">Cao độ DEM</span><span class="chip n">3D</span></div></div></div>
+          <div class="small muted" style="text-align:center">Vận hành trên nền tảng Gnhà · không kéo khách sang ứng dụng ngoài</div>
+        </div>
+      </div>
+      <div class="lop">
+        <div class="l l-khach">Khách mua nhà đất<small>Mở link từ Zalo, danh thiếp của môi giới — ở lại trên trang mang tên môi giới.</small></div>
+        <div class="l l-mg">Lớp ngoài: thương hiệu môi giới<small>Tên miền / subdomain · logo · tên · hotline · Zalo riêng.</small></div>
+        <div class="l l-gnha">Ruột: kho hàng &amp; công cụ Gnhà<small>Kho tin theo tỉnh · tra cứu quy hoạch, pháp lý, định giá · dữ liệu Quyết định, Đồ án, khung giá, DEM, 3D có sẵn.</small></div>
+        <div class="the" style="padding:16px">
+          <h4>Bật nhanh, không rớt khách</h4>
+          <ul style="margin:0;padding-left:20px">
+            <li><b>Mặc định:</b> subdomain <code>ten.gnha.vn</code> bật trong khoảng 30 giây, dùng được ngay.</li>
+            <li><b>Nâng cấp / gói Pro:</b> tên miền riêng <code>.vn</code> / <code>.com</code> của môi giới.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHẦN 4 ================= -->
+<section class="phan" id="phan-4">
+  <div class="wrap">
+    <div class="phan-dau">
+      <div class="so-phan">4</div>
+      <div>
+        <h2>Định vị sell-out cho môi giới tỉnh</h2>
+        <p>Định vị nội bộ: cảm giác <b>«trang Zillow riêng»</b> kèm hồ sơ pháp lý hoàn chỉnh. Khi chào môi giới tỉnh, dùng câu bán hàng hiểu trong 3 giây:</p>
+      </div>
+    </div>
+    <div class="cau-ban">«Web nhà đất mang tên riêng của anh/chị — tự gắn quy hoạch, khung giá &amp; xem đất 3D như flycam, gửi 1 link Zalo là khách tin ngay»</div>
+
+    <h3 style="margin-top:26px">Khối «Trước &amp; Sau» trên trang bán gói Hội viên</h3>
+    <div class="truoc-sau">
+      <div class="tin-cu">
+        <div class="ss-nhan"><h3>Trước</h3><span class="badge b-vien">Tin gửi kiểu cũ</span></div>
+        <div class="so-mo" style="height:150px">Ảnh sổ mờ</div>
+        <div class="roi"><div>Cần bán đất…</div><div>Giá thương lượng</div><div>Chữ rời rạc, không có quy hoạch</div></div>
+      </div>
+      <div class="mui-ten">➜</div>
+      <div class="the" style="border:2px solid var(--cam)">
+        <div class="ss-nhan"><h3>Sau</h3><span class="badge b-cam">Tin đăng gắn tên riêng môi giới</span></div>
+        <div class="mh-dau"><div class="mh-logo mg">MG</div><div class="mh-ten">Nhà đất Minh An<small>Hotline/Zalo riêng của môi giới</small></div></div>
+        <div class="chips" style="margin-bottom:8px"><span class="chip n">Cà Mau · cao độ 1,0 m · dốc 3,4°</span><span class="chip n">Đà Lạt · cao độ 1.450,0 m · dốc 6,5°</span></div>
+        <div class="chips"><span class="chip n">Xem 3D bên ngoài thửa</span><span class="chip n">Địa hình &amp; cao độ</span><span class="chip c">Quy hoạch · Quyết định · Khung giá: chờ nối kho có sẵn</span></div>
+        <p class="small muted" style="margin:10px 0 0">Số liệu địa giới và DEM thực đo từ mẫu Bot Kiểm tra TTQH.</p>
+      </div>
+    </div>
+
+    <div class="thu10" id="thu-10s">
+      <h3>Thử biến 1 thửa đất thành hồ sơ chuyên nghiệp trong 10 giây</h3>
+      <div class="buoc"><span id="b1" class="on">1 · Chọn thửa mẫu</span><span id="b2">2 · Dữ liệu có sẵn tự dính</span><span id="b3">3 · Thành hồ sơ đẹp</span></div>
+      <div class="tinh-huong">
+        <button type="button" class="thu-chon" data-mau="camau">🌊 Thửa mẫu Cà Mau<small>Phường An Xuyên, Tỉnh Cà Mau</small></button>
+        <button type="button" class="thu-chon" data-mau="dalat">⛰️ Thửa mẫu Đà Lạt<small>Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng</small></button>
+      </div>
+      <div class="hoso" id="hoso">
+        <div class="h"><b>Địa chỉ 2 cấp / 3 cấp</b><span data-h="dc">Chọn một thửa mẫu</span></div>
+        <div class="h"><b>Cao độ DEM thực đo</b><span data-h="dem">—</span></div>
+        <div class="h"><b>Quy hoạch · Quyết định · Khung giá</b><span data-h="qh">—</span></div>
+        <div class="h"><b>Xem 3D bên ngoài thửa</b><span data-h="d3">—</span></div>
+      </div>
+      <div style="margin-top:18px"><button type="button" class="nut-cam" id="btn-bat">Bật trang mang tên riêng của anh/chị ngay</button><div class="small muted" id="bat-kq" style="margin-top:8px"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLOT ĐỐI THỦ ================= -->
+<section class="phan" id="doi-thu-phan-bien" style="padding-bottom:10px">
+  <div class="wrap">
+    <div class="slot da" id="slot-doi-thu">
+      <div class="slot-dau">
+        <div><h3>Nghiên cứu đối thủ trong &amp; ngoài nước</h3><div class="small muted">Zillow, Matterport/Cupix, Rever, Batdongsan, Guland, Nhà Tốt, Real Geeks — chỉ về cách đưa dữ liệu ra mặt khách. Nguồn: <code>kho-gnha/nghien-cuu/nghien-cuu-doi-thu-hoi-vien-trong-ngoai-nuoc-20261227.md</code> (đọc nguồn công khai rạng sáng 27/12/2026).</div></div>
+        <span class="badge b-xanh">Đã ghép từ Agent Nghiên cứu Thị trường &amp; Đối thủ · Gnhà · Đủ 3/3 mảnh ghép</span>
+      </div>
+      <div class="bang-cuon">
+        <table class="khung dt-bang">
+          <thead><tr><th>Đối thủ</th><th>Họ có gì mà Gnhà chưa kéo ra mặt tiền</th><th>Gnhà hiện nay / khoảng trống</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Đối thủ"><b>Zillow 3D Home</b></td><td data-l="Họ có gì">Tour 3D + sơ đồ mặt bằng tương tác trên trang tin; cần camera 360° tương thích. Zillow nêu tin có sơ đồ tương tác có trung bình thêm 43% lượt xem.</td><td data-l="Gnhà">Chưa thấy 3D trên tin gnha.vn.</td></tr>
+            <tr><td data-l="Đối thủ"><b>Zillow Zestimate &amp; First Street</b></td><td data-l="Họ có gì">Giá ước tính Zestimate + biểu đồ lịch sử tới 10 năm; mục rủi ro khí hậu (ngập, cháy, nhiệt…) trên trang tin.</td><td data-l="Gnhà">Định giá là công cụ tra riêng; chưa thấy thẻ rủi ro ngập/dốc trên tin.</td></tr>
+            <tr><td data-l="Đối thủ"><b>Matterport</b></td><td data-l="Họ có gì">Bản sao số 3D nội thất; camera Pro3 3.995 USD + gói Professional 108 USD/tháng.</td><td data-l="Gnhà">Chưa thấy. Môi giới tỉnh khó đầu tư thiết bị như vậy.</td></tr>
+            <tr><td data-l="Đối thủ"><b>CupixHomes</b></td><td data-l="Họ có gì">Tour 3D từ ảnh chụp tại nơi — đã đóng hẳn ngày 10/12/2026.</td><td data-l="Gnhà">Cho thấy 3D dựa vào tự quay từng căn có thể không bền (nhận định của phòng Nghiên cứu).</td></tr>
+            <tr><td data-l="Đối thủ"><b>Rever 3D</b></td><td data-l="Họ có gì">Quay 3D cho chủ nhà ký gửi, chỉ ở một số khu vực.</td><td data-l="Gnhà">Chưa thấy.</td></tr>
+            <tr><td data-l="Đối thủ"><b>Batdongsan.com.vn</b></td><td data-l="Họ có gì">Biểu đồ «Lịch sử giá» tới 5 năm ngay trong tin + nhãn «Tin xác thực».</td><td data-l="Gnhà">Tab pháp lý có định giá và giá Nhà nước nhưng nằm ở tab thứ 2.</td></tr>
+            <tr><td data-l="Đối thủ"><b>Guland</b></td><td data-l="Họ có gì">Đặt sẵn nút «Quy hoạch» và «So sánh giá» ngay ngoài thẻ tin, dẫn về bản đồ khu vực.</td><td data-l="Gnhà">Thẻ tin ngoài danh sách chưa có nhãn pháp lý.</td></tr>
+            <tr><td data-l="Đối thủ"><b>Nhà Tốt</b></td><td data-l="Họ có gì">«Chuyên trang BĐS» / gói Hội viên môi giới: 433.000đ–1.365.000đ/tháng từ 05/01/2027 (chưa VAT).</td><td data-l="Gnhà">Web <code>ten.gnha.vn</code> + kho tin + công cụ pháp lý.</td></tr>
+            <tr><td data-l="Đối thủ"><b>Real Geeks</b></td><td data-l="Họ có gì">Web thương hiệu riêng + CRM: 399 USD/tháng + 500 USD cài đặt.</td><td data-l="Gnhà">Web hội viên chưa thấy CRM/cảnh báo tự động công bố.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 style="margin-top:18px">Gnhà có gì họ không có — khoảng trống môi giới tỉnh</h4>
+      <div class="cau-ban">Môi giới tỉnh bán đất nền, đất vườn, nhà lẻ thường không có máy quét 3D hay flycam, trong khi khách mua sợ nhất dính quy hoạch, ngập/dốc, tranh chấp. Không đối thủ nào biến kho dữ liệu thửa đất có sẵn thành mặt tiền tin đăng minh bạch pháp lý + 3D địa hình bên ngoài lô đất + cao độ cho môi giới tỉnh.</div>
+
+      <h4 style="margin-top:18px">3 tính năng «cái chuyên riêng của Gnhà»</h4>
+      <div class="luoi-3">
+        <div class="the" style="padding:16px;border-top:5px solid var(--cam)"><span class="badge b-cam">Tính năng 1 · Làm được ngay</span><h4 style="margin-top:8px">Thẻ tin có «Hồ sơ thửa» ngay mặt tiền</h4><p class="small muted" style="margin:0">Từ dữ liệu đang giấu ở tab 2: kéo nhãn pháp lý ra ngoài thẻ danh sách, gom 5 công cụ lên đầu trang chi tiết, đặt 3 con số cạnh nhau: <b>Giá rao · Định giá sơ bộ/tự động · Giá đất bảng giá Nhà nước từng thửa</b>.</p></div>
+        <div class="the" style="padding:16px;border-top:5px solid var(--navy)"><span class="badge b-navy">Tính năng 2 · Chờ anh duyệt mới code</span><h4 style="margin-top:8px">3D địa hình bên ngoài lô đất tự động, không cần flycam</h4><p class="small muted" style="margin:0">3D không gian bên ngoài lô đất &amp; địa hình xung quanh (giống flycam) từ DEM/ranh thửa có sẵn, ghép với ảnh chụp thật bằng điện thoại bên trong nhà — không phải tự dựng 3D nội thất.</p></div>
+        <div class="the" style="padding:16px;border-top:5px solid var(--cam)"><span class="badge b-cam">Tính năng 3 · DEM thực đo</span><h4 style="margin-top:8px">Thẻ Cao độ – Độ dốc – Tham chiếu ngập ngay trên tin</h4><p class="small muted" style="margin:0">2 mẫu thật: Phường An Xuyên, Cà Mau — cao độ 1,0 m, độ dốc 3,4°; Phường Cam Ly - Đà Lạt, Lâm Đồng — cao độ 1.450,0 m, độ dốc 6,5°. Kèm nguồn DEM và dòng miễn trừ «thông tin tham khảo».</p></div>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">Thứ tự ưu tiên đề xuất: tính năng 1 trước (chỉ đổi cách trình bày dữ liệu đã có); tính năng 3 và 2 sau, khi kỹ thuật xác nhận. Cách gọi thống nhất: <b>«34 tỉnh mới (quy đổi từ 63 tỉnh cũ)»</b>. Báo cáo đối thủ chưa kiểm chéo.</p>
+    </div>
+
+    <!-- ================= SLOT PHẢN BIỆN ================= -->
+    <div class="slot da" id="slot-phan-bien">
+      <div class="slot-dau">
+        <div><h3>Phản biện &amp; Điểm ăn tiền bán gói Hội viên</h3><div class="small muted">Lớp đưa dữ liệu có sẵn ra mặt khách — 1 màn hình nhìn-thấy-liền trong 5 giây.</div></div>
+        <span class="badge b-xanh">Đã ghép từ Agent Chiến lược &amp; Phản biện · Gnhà</span>
+      </div>
+
+      <h4>1. Điểm ăn tiền &amp; giữ gia hạn</h4>
+      <div class="pb-luoi">
+        <div class="pb"><b>Giữ gia hạn bền nhất</b>Tin đăng tự dính hồ sơ quy hoạch/pháp lý trên web mang tên + logo + Zalo riêng của môi giới tỉnh. Gửi 1 link Zalo là khách tin ngay, không sợ bị cướp khách; đã in lên danh thiếp/Zalo thì năm sau chắc chắn gia hạn.</div>
+        <div class="pb"><b>Mồi chốt sale 30 giây</b>Quay 3D tự động không cần flycam — gây ấn tượng mạnh lúc demo. Là 3D không gian bên ngoài lô đất &amp; địa hình xung quanh (giống flycam) từ kho dữ liệu Gnhà, ghép cùng ảnh chụp thật bằng điện thoại bên trong căn nhà; không quảng cáo là tự dựng 3D nội thất.</div>
+        <div class="pb"><b>Đòn đánh ngách theo địa bàn</b>Đo cao độ ngập (Cà Mau, vùng trũng) và độ dốc (Đà Lạt, vùng đồi).</div>
+      </div>
+
+      <h4 style="margin-top:20px">2. Trên từng tin đăng: 4 thẻ kết luận nhìn thấy ngay (không đổ dữ liệu thô)</h4>
+      <div class="luoi-4">
+        <div class="the" style="padding:14px"><b>📋 Tóm tắt quy hoạch thửa đất</b><div class="small muted">Đặt đầu tin: loại đất quy hoạch + số hiệu Quyết định + nút xem trích lục Đồ án gốc.</div></div>
+        <div class="the" style="padding:14px"><b>💰 3 con số đặt cạnh nhau: Giá rao · Định giá sơ bộ/tự động · Giá đất bảng giá Nhà nước từng thửa</b><div class="small muted">Từ kho bảng giá 34 tỉnh mới (quy đổi từ 63 tỉnh cũ) có sẵn + 1 dòng ước tính nhanh thuế phí sang tên.</div></div>
+        <div class="the" style="padding:14px"><b>🗺️ Địa hình &amp; Cao độ trực quan</b><div class="small muted">Nhãn dễ hiểu: Cao độ nền · Độ dốc · Lớp tham chiếu ngập + nguồn/thời điểm tham chiếu + «thông tin tham khảo».</div></div>
+        <div class="the" style="padding:14px"><b>🔄 Tab «Xem 3D bên ngoài thửa»</b><div class="small muted">Đặt ngay cạnh «Ảnh chụp bên trong nhà»: 3D không gian bên ngoài lô đất &amp; địa hình xung quanh (giống flycam) từ kho dữ liệu Gnhà, xoay mượt trên trình duyệt khi mở từ Zalo, không bắt tải app.</div></div>
+      </div>
+      <p class="small muted" style="margin-top:8px">Kèm khung <b>đóng gói 1 chạm gửi Zalo</b>: link xem trước hiện ảnh/3D + giá + diện tích + dòng «Đủ Quy hoạch · Quyết định · Khung giá», giữ trọn logo – tên – hotline/Zalo riêng của môi giới. (Trong mô phỏng ở Phần 2, dòng quy hoạch đang ghi trạng thái chờ nối kho vì mẫu nguồn để trống các trường này.)</p>
+
+      <h4 style="margin-top:16px">3. Trên trang bán gói Hội viên</h4>
+      <ul style="margin-top:0"><li>Khối «Trước &amp; Sau» trong 1 khung màn hình.</li><li>Khối tương tác «Thử biến 1 thửa đất thành hồ sơ chuyên nghiệp trong 10 giây» → nút «Bật trang mang tên riêng của anh/chị ngay».</li></ul>
+      <p class="small muted">Hai khối này đã dựng ở <a href="#phan-4">Phần 4</a>.</p>
+
+      <h4 style="margin-top:16px">4. Các điểm vá trải nghiệm</h4>
+      <div class="rui-ro">
+        <div class="r"><div class="n">1</div><div><b>Câu bán hàng hiểu trong 3 giây</b><div class="cau-ban" style="font-size:16px">«Web nhà đất mang tên riêng của anh/chị — tự gắn quy hoạch, khung giá &amp; xem đất 3D như flycam, gửi 1 link Zalo là khách tin ngay»</div><span class="small muted">Chữ «trang Zillow riêng» chỉ dùng làm định vị nội bộ, không dùng khi bán ra ngoài.</span></div></div>
+        <div class="r"><div class="n">2</div><div><b>Bật trang trong 30 giây</b> bằng subdomain <code>ten.gnha.vn</code>; tên miền riêng <code>.vn</code>/<code>.com</code> tách làm tùy chọn nâng cấp / gói Pro.</div></div>
+        <div class="r"><div class="n">3</div><div><b>Fallback đẹp khi thiếu lớp dữ liệu:</b> ẩn gọn lớp còn thiếu và hiện nút «Nhờ chuyên gia pháp lý Gnhà kiểm tra bổ sung», không để ô trống xấu hay 3D méo.</div></div>
+        <div class="r"><div class="n">4</div><div><b>Miễn trừ tham khảo bắt buộc cho DEM:</b> ghi nguồn dữ liệu DEM + thời điểm tham chiếu + «thông tin tham khảo», dẫn về dịch vụ kiểm tra thực tế/pháp lý của Gnhà.</div></div>
+        <div class="r"><div class="n">5</div><div><b>Đăng tin trên điện thoại dưới 90 giây (3 bước)</b> + 1 chạm chia sẻ link xem trước đẹp qua Zalo.</div></div>
+      </div>
+
+      <h4 style="margin-top:20px">5. Đề xuất phân tầng đóng gói (trình anh Thắng chốt)</h4>
+      <div class="pha">
+        <div class="p p1"><span class="badge b-cam">Pha 1 · Must-have trên Bản chuẩn A</span><ul><li>Subdomain bật trong 30 giây</li><li>Tin tự dính quy hoạch / khung giá theo <code>gnha-tt16-v1</code> (có fallback đẹp)</li><li>Đăng tin trên điện thoại 3 bước, chia sẻ Zalo</li><li>Nút «Nhờ chuyên gia pháp lý Gnhà kiểm tra trước cọc» gắn mã theo dõi</li></ul><p class="small" style="margin:8px 0 0">Chính sách Gnhà: thưởng giới thiệu Hội viên <b>25%</b>; thưởng giới thiệu hồ sơ pháp lý <b>7–10%</b>.</p></div>
+        <div class="p p2"><span class="badge b-navy">Pha 2 · Tầng Pro</span><ul><li>Tên miền riêng <code>.vn</code> / <code>.com</code></li><li>Quay 3D tự động bên ngoài lô đất &amp; địa hình xung quanh (giống flycam), ghép ảnh điện thoại bên trong nhà</li><li>Đo cao độ ngập / độ dốc</li></ul><p class="small" style="margin:8px 0 0">Anh Thắng chốt mức phí riêng cho tầng Pro.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHẦN 5 ================= -->
+<section class="phan" id="phan-5">
+  <div class="wrap">
+    <div class="phan-dau">
+      <div class="so-phan">5</div>
+      <div>
+        <h2>Trình tự triển khai &amp; bảng chốt quyết định</h2>
+        <p>Phác thảo → Anh Thắng duyệt → mới bắt đầu code &amp; chuẩn hóa dữ liệu. Không đập bỏ bản cũ, không cần hạ tầng mới lớn vì dùng kho dữ liệu Gnhà có sẵn.</p>
+      </div>
+    </div>
+    <div class="lo-trinh">
+      <div class="lt dang"><span class="b">Bước 1 · Đang làm</span><h4>Phác thảo trực quan</h4><p class="small muted" style="margin:0">01 bản phác thảo duy nhất: Bản chuẩn A, 4 điểm cắm, mô phỏng dữ liệu thật, domain riêng, sell-out, phản biện, đối thủ — đủ 3/3 mảnh ghép.</p></div>
+      <div class="lt sau"><span class="b">Bước 2 · Chờ anh</span><h4>Anh Thắng duyệt</h4><p class="small muted" style="margin:0">Anh xem phác thảo, chốt làm hay chỉnh, chốt phân tầng Pha 1 / Pro.</p></div>
+      <div class="lt sau"><span class="b">Bước 3 · Sau khi duyệt</span><h4>Code &amp; chuẩn hóa dữ liệu</h4><p class="small muted" style="margin:0">Chỉ bắt đầu sau khi anh duyệt. Nối kho QHPK 49 tỉnh và bảng giá 34 tỉnh mới (quy đổi từ 63 tỉnh cũ) có sẵn vào schema <code>gnha-tt16-v1</code>; làm trên mẫu thử trước, không đẩy lên trang thật khi chưa duyệt.</p></div>
+    </div>
+
+    <h3 style="margin-top:30px">3 hạng mục triển khai theo pha</h3>
+    <div class="luoi-3">
+      <div class="the"><span class="badge b-cam">Hạng mục 1</span><h4 style="margin-top:8px">Nền dữ liệu ra mặt khách</h4><p class="small muted" style="margin:0">Cửa dữ liệu <code>parcel-insight</code> đọc kho có sẵn; nối QHPK 49 tỉnh &amp; bảng giá 34 tỉnh mới (quy đổi từ 63 tỉnh cũ); quy tắc fallback khi thiếu lớp.</p></div>
+      <div class="the"><span class="badge b-cam">Hạng mục 2 · Pha 1</span><h4 style="margin-top:8px">Cắm vào Bản chuẩn A</h4><p class="small muted" style="margin:0">Subdomain 30 giây, form đăng tin tự dính hồ sơ, thẻ kết luận trên chi tiết tin, đăng tin điện thoại 3 bước, nút nhờ pháp lý kiểm tra trước cọc.</p></div>
+      <div class="the"><span class="badge b-navy">Hạng mục 3 · Pha 2 / Pro</span><h4 style="margin-top:8px">Trải nghiệm nổi bật</h4><p class="small muted" style="margin:0">Tên miền riêng .vn/.com, quay 3D tự động bên ngoài lô đất &amp; địa hình xung quanh (giống flycam) ghép ảnh điện thoại bên trong nhà, đo cao độ ngập/độ dốc.</p></div>
+    </div>
+
+    <div class="checklist">
+      <h3>Phiếu anh Thắng duyệt</h3>
+      <label><input type="checkbox"><span> Đồng ý giữ Bản chuẩn A, chỉ cắm thêm 4 điểm mới (không đập đi xây lại).</span></label>
+      <label><input type="checkbox"><span> Đồng ý trục «Đưa dữ liệu có sẵn ra mặt khách», không thu thập thêm dữ liệu.</span></label>
+      <label><input type="checkbox"><span> Đồng ý Pha 1: subdomain <code>ten.gnha.vn</code> + tin tự dính quy hoạch/khung giá + đăng tin điện thoại 3 bước + nút nhờ pháp lý kiểm tra trước cọc.</span></label>
+      <label><input type="checkbox"><span> Đồng ý Pha 2 / Pro: tên miền riêng + quay 3D tự động bên ngoài lô đất (giống flycam) + đo cao độ ngập/độ dốc.</span></label>
+      <label><input type="checkbox"><span> Đã xem khối Nghiên cứu đối thủ và khối Phản biện (đã ghép đủ 2 phòng).</span></label>
+      <div class="chon">
+        <button type="button" class="chinh" data-chon="Duyệt triển khai">Duyệt triển khai</button>
+        <button type="button" data-chon="Cần chỉnh phác thảo">Cần chỉnh phác thảo</button>
+        <button type="button" data-chon="Chưa làm">Chưa làm</button>
+      </div>
+      <div class="ket-qua-chon" id="chon-kq">Phiếu chỉ để anh đánh dấu khi xem — không tự gửi đi đâu.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="data:image/webp;base64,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" alt="Logo Gnhà">
+    <div>Phác thảo nội bộ · Trang Hội viên lý tưởng · 27/12/2026 (giờ VN)<br>Tên môi giới «Nhà đất Minh An» là tên mẫu minh họa. Địa giới &amp; DEM: dữ liệu thực đo từ mẫu Bot Kiểm tra TTQH.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---- So sánh Bản chuẩn A ----
+  var cu=document.getElementById('cot-cu'), moi=document.getElementById('cot-moi'), khung=document.getElementById('ss-khung');
+  var bCu=document.getElementById('btn-cu'), bMoi=document.getElementById('btn-moi'), bCanh=document.getElementById('btn-canh');
+  function datSS(che){
+    [bCu,bMoi,bCanh].forEach(function(b){b.setAttribute('aria-pressed','false')});
+    if(che==='canh'){ bCanh.setAttribute('aria-pressed','true'); cu.style.display=''; moi.style.display=''; khung.style.gridTemplateColumns=''; }
+    else if(che==='cu'){ bCu.setAttribute('aria-pressed','true'); cu.style.display=''; moi.style.display='none'; khung.style.gridTemplateColumns='1fr'; }
+    else { bMoi.setAttribute('aria-pressed','true'); cu.style.display='none'; moi.style.display=''; khung.style.gridTemplateColumns='1fr'; }
+    if(che==='canh') khung.style.gridTemplateColumns='';
+  }
+  bCu.onclick=function(){datSS('cu')}; bMoi.onclick=function(){datSS('moi')}; bCanh.onclick=function(){datSS('canh')};
+  if(window.innerWidth>900) datSS('canh'); else datSS('moi');
+
+  // ---- Dữ liệu thật từ mẫu Bot Kiểm tra TTQH ----
+  var MAU={
+    camau:{ten:'Cà Mau — Đất vùng trũng', td:'Đất vùng trũng / ven kênh · Phường An Xuyên, Cà Mau',
+      dc:'2 cấp mới: Phường An Xuyên, Tỉnh Cà Mau (mã 32002) · 3 cấp cũ: Xã An Xuyên, TP. Cà Mau · Kinh tuyến trục VN2000 104°30′ · Tâm vùng 9,222268; 105,178648',
+      dcNgan:'Phường An Xuyên, Tỉnh Cà Mau ↔ Xã An Xuyên, TP. Cà Mau',
+      cao:'1,0 m', doc:'3,4°', min:-3.0, max:5.0, e:1.0, nhan:'Vùng trũng đồng bằng',
+      vung:'Vùng 150 m quanh điểm: từ -3,0 m đến 5,0 m.',
+      luuy:'Đồng bằng thấp — lưu ý kiểm tra cốt nền và thoát nước triều cường / mùa mưa.',
+      nguon:'Nguồn: CaMau_34Tinh_DEM_SRTM_30m.tif (DEM SRTM 30 m thực đo) · Thời điểm tham chiếu: theo bản DEM trong kho Gnhà · Thông tin tham khảo, không thay khảo sát thực tế. Cần kiểm tra thực tế: nhờ chuyên gia pháp lý / kỹ thuật Gnhà.',
+      kieu:'trung'},
+    dalat:{ten:'Đà Lạt — Đất đồi dốc', td:'Đất đồi dốc · Phường Cam Ly - Đà Lạt, Lâm Đồng',
+      dc:'2 cấp mới: Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng (mã 24787) · 3 cấp cũ: Xã Tà Nung, TP. Đà Lạt · Kinh tuyến trục VN2000 107°45′ · Tâm vùng 11,929564; 108,365005',
+      dcNgan:'Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng ↔ Xã Tà Nung, TP. Đà Lạt',
+      cao:'1.450,0 m', doc:'6,5°', min:1441.0, max:1460.0, e:1450.0, nhan:'Vùng đồi núi cao nguyên',
+      vung:'Vùng 150 m quanh điểm: từ 1.441,0 m đến 1.460,0 m.',
+      luuy:'Địa hình đồi dốc cao nguyên — quay 3D nổi khối giúp khách thấy rõ thế đất, ta-luy và tầm nhìn.',
+      nguon:'Nguồn: LamDong_34Tinh_DEM_SRTM_30m.tif (DEM SRTM 30 m thực đo) · Thời điểm tham chiếu: theo bản DEM trong kho Gnhà · Thông tin tham khảo, không thay khảo sát thực tế. Cần kiểm tra thực tế: nhờ chuyên gia pháp lý / kỹ thuật Gnhà.',
+      kieu:'doi'}
+  };
+  var hienTai='camau';
+  function fmt(n){return n.toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1});}
+
+  // ---- Mặt cắt DEM ----
+  function veDem(cv,m){
+    var dpr=Math.min(window.devicePixelRatio||1,2), W=cv.clientWidth||520, H=Math.round(W*0.48);
+    cv.width=W*dpr; cv.height=H*dpr; var c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0);
+    c.clearRect(0,0,W,H);
+    var L=46,R=14,T=22,B=34, w=W-L-R, h=H-T-B;
+    var lo=m.min, hi=m.max, pad=(hi-lo)*0.35; lo-=pad; hi+=pad;
+    if(m.kieu==='trung'){ lo=Math.min(lo,-1.5); }
+    function Y(v){return T+(hi-v)/(hi-lo)*h;}
+    // lưới
+    c.strokeStyle='#e3e8ef'; c.lineWidth=1; c.font='600 11px "Be Vietnam Pro",sans-serif'; c.fillStyle='#4A5A70';
+    for(var i=0;i<=3;i++){var v=lo+(hi-lo)*i/3, y=Y(v); c.beginPath(); c.moveTo(L,y); c.lineTo(W-R,y); c.stroke(); c.textAlign='right'; c.fillText(fmt(v),L-6,y+4);}
+    var N=60, pts=[];
+    for(var j=0;j<=N;j++){
+      var t=j/N, v;
+      if(m.kieu==='doi'){ v=m.e + (m.max-m.e)*Math.sin(t*Math.PI*1.3-0.4)*0.9 + (m.e-m.min)*Math.sin(t*Math.PI*3.1)*0.25; }
+      else { v=m.e + 1.6*Math.sin(t*Math.PI*2.2) + 0.9*Math.sin(t*Math.PI*5.3+1); if(t>0.78&&t<0.92) v=Math.min(v,-1.2-1.2*Math.sin((t-0.78)/0.14*Math.PI)); }
+      v=Math.max(m.min,Math.min(m.max,v)); if(Math.abs(t-0.5)<0.001) v=m.e;
+      pts.push([L+t*w,Y(v),v]);
+    }
+    pts[Math.round(N/2)][2]=m.e; pts[Math.round(N/2)][1]=Y(m.e);
+    var g=c.createLinearGradient(0,T,0,H-B);
+    if(m.kieu==='doi'){g.addColorStop(0,'#b9d7a8');g.addColorStop(1,'#e9dcc2');} else {g.addColorStop(0,'#cfe6c0');g.addColorStop(1,'#bcd8ee');}
+    c.beginPath(); c.moveTo(pts[0][0],H-B); pts.forEach(function(p){c.lineTo(p[0],p[1])}); c.lineTo(pts[N][0],H-B); c.closePath(); c.fillStyle=g; c.fill();
+    c.beginPath(); pts.forEach(function(p,k){k?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}); c.strokeStyle='#0E294B'; c.lineWidth=2.2; c.stroke();
+    if(m.kieu==='trung'){ // mực nước tham chiếu 0 m
+      var y0=Y(0); c.setLineDash([6,4]); c.strokeStyle='#2b6fb3'; c.beginPath(); c.moveTo(L,y0); c.lineTo(W-R,y0); c.stroke(); c.setLineDash([]);
+      c.fillStyle='#2b6fb3'; c.textAlign='left'; c.fillText('Mốc 0 m',L+4,y0-4);
+      c.fillStyle='rgba(64,140,205,.25)'; // kênh
+    }
+    var p=pts[Math.round(N/2)];
+    c.fillStyle='#FD5D32'; c.beginPath(); c.arc(p[0],p[1],6,0,Math.PI*2); c.fill(); c.strokeStyle='#fff'; c.lineWidth=2; c.stroke();
+    c.fillStyle='#0E294B'; c.font='800 13px "Be Vietnam Pro",sans-serif'; c.textAlign='center'; c.fillText(fmt(m.e)+' m',p[0],p[1]-12);
+    c.fillStyle='#4A5A70'; c.font='600 11.5px "Be Vietnam Pro",sans-serif';
+    c.fillText('Mặt cắt minh họa dựng từ khoảng cao độ thực đo ('+fmt(m.min)+' → '+fmt(m.max)+' m)',W/2,H-10);
+  }
+
+  // ---- 3D quay quanh thửa ----
+  var cv=document.getElementById('cv3d'), ctx=cv.getContext('2d');
+  var zl=document.getElementById('cvzl'), zc=zl.getContext('2d');
+  var goc=0.6, quay=true, keo=false, x0=0;
+  var thua=[[-1.1,-0.7],[-0.2,-1.0],[1.0,-0.6],[1.2,0.3],[0.4,0.95],[-0.8,0.7],[-1.25,0.0]];
+  function caoDat(x,z,m){
+    if(m.kieu==='doi') return 0.55*x + 0.25*Math.sin(z*2.2) + 0.12*Math.cos(x*3.0);
+    return 0.05*Math.sin(x*2.0)+0.04*Math.cos(z*2.5) - (z>0.9?0.18:0);
+  }
+  function chieu(x,y,z,a,W,H,s){
+    var xr=x*Math.cos(a)-z*Math.sin(a), zr=x*Math.sin(a)+z*Math.cos(a);
+    var tilt=0.62;
+    return [W/2+xr*s, H*0.56 + (zr*tilt - y)*s*0.95, zr];
+  }
+  function ve3D(c,W,H,m,a,nho){
+    c.clearRect(0,0,W,H);
+    var bg=c.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#eaf3fb'); bg.addColorStop(0.62,'#fdf6ee'); bg.addColorStop(1,'#f6efe6');
+    c.fillStyle=bg; c.fillRect(0,0,W,H);
+    var s=Math.min(W,H*1.5)/(nho?4.2:5.2);
+    var G=9, cells=[];
+    for(var i=0;i<G;i++) for(var j=0;j<G;j++){
+      var x1=-2.2+i*4.4/G, x2=-2.2+(i+1)*4.4/G, z1=-2.2+j*4.4/G, z2=-2.2+(j+1)*4.4/G;
+      var q=[[x1,z1],[x2,z1],[x2,z2],[x1,z2]].map(function(p){return chieu(p[0],caoDat(p[0],p[1],m),p[1],a,W,H,s)});
+      var depth=q.reduce(function(t,p){return t+p[2]},0)/4;
+      var hv=(caoDat((x1+x2)/2,(z1+z2)/2,m) - (m.kieu==='doi'?-1.2:-0.3))/ (m.kieu==='doi'?2.4:0.6);
+      cells.push({q:q,d:depth,h:hv});
+    }
+    cells.sort(function(p,q){return q.d-p.d});
+    cells.forEach(function(cl){
+      c.beginPath(); cl.q.forEach(function(p,k){k?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}); c.closePath();
+      var t=Math.max(0,Math.min(1,cl.h));
+      var r,gg,b;
+      if(m.kieu==='doi'){ r=150+t*70; gg=190-t*20; b=130-t*40; } else { r=170+t*40; gg=205-t*5; b=150+t*40; }
+      c.fillStyle='rgb('+Math.round(r)+','+Math.round(gg)+','+Math.round(b)+')'; c.fill();
+      c.strokeStyle='rgba(14,41,75,.10)'; c.lineWidth=1; c.stroke();
+    });
+    // khối thửa nổi
+    var top=thua.map(function(p){return chieu(p[0],caoDat(p[0],p[1],m)+0.10,p[1],a,W,H,s)});
+    var day=thua.map(function(p){return chieu(p[0],caoDat(p[0],p[1],m)-0.22,p[1],a,W,H,s)});
+    for(var k=0;k<thua.length;k++){
+      var n=(k+1)%thua.length;
+      c.beginPath(); c.moveTo(top[k][0],top[k][1]); c.lineTo(top[n][0],top[n][1]); c.lineTo(day[n][0],day[n][1]); c.lineTo(day[k][0],day[k][1]); c.closePath();
+      c.fillStyle='#C9431F'; c.fill();
+    }
+    c.beginPath(); top.forEach(function(p,k){k?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}); c.closePath();
+    c.fillStyle='rgba(253,93,50,.88)'; c.fill(); c.strokeStyle='#fff'; c.lineWidth=nho?1.5:2.5; c.stroke();
+    // ghim
+    var cx=0,cz=0; thua.forEach(function(p){cx+=p[0];cz+=p[1]}); cx/=thua.length; cz/=thua.length;
+    var gp=chieu(cx,caoDat(cx,cz,m)+0.1,cz,a,W,H,s);
+    var hr=nho?7:11, cao=nho?22:36;
+    c.strokeStyle='#0E294B'; c.lineWidth=nho?2:3; c.beginPath(); c.moveTo(gp[0],gp[1]); c.lineTo(gp[0],gp[1]-cao); c.stroke();
+    c.fillStyle='#0E294B'; c.beginPath(); c.arc(gp[0],gp[1]-cao-hr*0.4,hr,0,Math.PI*2); c.fill();
+    c.fillStyle='#fff'; c.beginPath(); c.arc(gp[0],gp[1]-cao-hr*0.4,hr*0.42,0,Math.PI*2); c.fill();
+    if(!nho){
+      // vòng quỹ đạo camera
+      c.setLineDash([5,6]); c.strokeStyle='rgba(14,41,75,.35)'; c.lineWidth=1.5; c.beginPath();
+      for(var u=0;u<=64;u++){var an=u/64*Math.PI*2; var pp=chieu(Math.cos(an)*2.0,0.0,Math.sin(an)*2.0,a,W,H,s); u?c.lineTo(pp[0],pp[1]):c.moveTo(pp[0],pp[1]);}
+      c.stroke(); c.setLineDash([]);
+    }
+  }
+  function kichThuoc(cnv){var dpr=Math.min(window.devicePixelRatio||1,2); var W=cnv.clientWidth, H=cnv.clientHeight; if(cnv===zl){W=cnv.width;H=cnv.height;dpr=1;} if(cnv.width!==Math.round(W*dpr)||cnv.height!==Math.round(H*dpr)){cnv.width=Math.round(W*dpr);cnv.height=Math.round(H*dpr);} var c=cnv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); return [W,H];}
+  var truoc=performance.now();
+  function vong(t){
+    var dt=Math.min(0.05,(t-truoc)/1000); truoc=t;
+    if(quay&&!keo) goc+=dt*0.35;
+    var m=MAU[hienTai];
+    var d=kichThuoc(cv); ve3D(ctx,d[0],d[1],m,goc,false);
+    ve3D(zc,zl.width,zl.height,m,goc+0.8,true);
+    requestAnimationFrame(vong);
+  }
+  requestAnimationFrame(vong);
+  cv.addEventListener('pointerdown',function(e){keo=true;x0=e.clientX;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',function(e){if(keo){goc+=(e.clientX-x0)*0.01;x0=e.clientX;}});
+  cv.addEventListener('pointerup',function(){keo=false}); cv.addEventListener('pointercancel',function(){keo=false});
+  var btnXoay=document.getElementById('btn-xoay');
+  btnXoay.onclick=function(){quay=!quay;btnXoay.textContent=quay?'⏸ Dừng xoay':'▶ Xoay tiếp';};
+
+  // tab ảnh / 3D
+  var tabAnh=document.getElementById('tab-anh'), tab3d=document.getElementById('tab-3d'), anh=document.getElementById('anh-dt'), dk=document.getElementById('dk3d'), nhan=document.getElementById('nhan-3d');
+  function datTab(la3d){tab3d.setAttribute('aria-selected',la3d);tabAnh.setAttribute('aria-selected',!la3d);anh.classList.toggle('hien',!la3d);dk.style.display=la3d?'flex':'none';nhan.textContent=la3d?'3D bên ngoài lô đất & địa hình · giống flycam':'Ảnh chụp điện thoại bên trong nhà · minh họa';}
+  tabAnh.onclick=function(){datTab(false)}; tab3d.onclick=function(){datTab(true)};
+
+  // ---- Chọn tình huống ----
+  var cvdem=document.getElementById('cvdem');
+  function datMau(k){
+    hienTai=k; var m=MAU[k];
+    document.querySelectorAll('.tinh-huong button[data-mau]').forEach(function(b){ if(b.classList.contains('thu-chon'))return; b.setAttribute('aria-pressed',b.dataset.mau===k)});
+    document.getElementById('tin-tieu-de').textContent=m.td;
+    document.getElementById('tin-dc').textContent=m.dc;
+    document.getElementById('dem-cao').textContent=m.cao;
+    document.getElementById('dem-doc').textContent=m.doc;
+    document.getElementById('dem-nhan').textContent=m.nhan;
+    document.getElementById('dem-vung').textContent=m.vung;
+    document.getElementById('dem-luuy').textContent=m.luuy;
+    document.getElementById('dem-nguon').textContent=m.nguon;
+    document.getElementById('zl-tieude').textContent=m.td;
+    document.getElementById('zl-dem').textContent='Cao độ '+m.cao+' · dốc '+m.doc;
+    veDem(cvdem,m);
+  }
+  document.querySelectorAll('.tinh-huong button[data-mau]').forEach(function(b){ if(b.classList.contains('thu-chon'))return; b.onclick=function(){datMau(b.dataset.mau)};});
+  window.addEventListener('resize',function(){veDem(cvdem,MAU[hienTai])});
+  datMau('camau');
+
+  // ---- Thử 10 giây ----
+  var hoso=document.getElementById('hoso');
+  document.querySelectorAll('.thu-chon').forEach(function(b){
+    b.onclick=function(){
+      var m=MAU[b.dataset.mau];
+      document.querySelectorAll('.thu-chon').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      document.getElementById('b2').classList.remove('on'); document.getElementById('b3').classList.remove('on');
+      hoso.querySelectorAll('.h').forEach(function(h){h.classList.remove('hien')});
+      var hs=hoso.querySelectorAll('.h');
+      setTimeout(function(){document.getElementById('b2').classList.add('on');
+        hs[0].querySelector('span').textContent=m.dcNgan; hs[0].classList.add('hien');
+        hs[1].querySelector('span').textContent=m.cao+' · độ dốc '+m.doc+' · '+m.nhan; hs[1].classList.add('hien');
+      },700);
+      setTimeout(function(){document.getElementById('b3').classList.add('on');
+        hs[2].querySelector('span').textContent='Chờ nối kho QHPK 49 tỉnh & bảng giá 34 tỉnh mới (quy đổi từ 63 tỉnh cũ) có sẵn'; hs[2].classList.add('hien');
+        hs[3].querySelector('span').textContent='3D bên ngoài lô đất & địa hình xung quanh (giống flycam) + ảnh điện thoại bên trong nhà'; hs[3].classList.add('hien');
+      },1800);
+    };
+  });
+  document.getElementById('btn-bat').onclick=function(){document.getElementById('bat-kq').textContent='Minh họa: trang bật bằng subdomain tenmoigioi.gnha.vn trong khoảng 30 giây, mang logo, tên, hotline/Zalo riêng của môi giới. (Bản phác thảo — chưa kích hoạt thật.)';};
+
+  document.querySelectorAll('.chon button').forEach(function(b){b.onclick=function(){document.getElementById('chon-kq').textContent='Anh đang chọn: '+b.dataset.chon+' (chỉ ghi nhận trên trang xem, không gửi đi).';};});
+})();
+</script>
+</body>
+</html>
