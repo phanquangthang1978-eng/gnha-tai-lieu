@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--nen:#f4f6f9;--chu:#14213d;--xanh:#0b6e4f;--do:#c62828;--vang:#b7791f;--lam:#1d4ed8;--xam:#6b7280}
+:root{--nen:#f4f6f9;--chu:#14213d;--xanh:#0b6e4f;--vang:#b7791f;--lam:#1d4ed8;--xam:#6b7280}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--nen);color:var(--chu);font-size:15px;line-height:1.45}
 header{background:#0f172a;color:#fff;padding:16px 14px 12px}
@@ -16,16 +16,10 @@ header h1{font-size:20px;margin:0 0 4px}
 header p{margin:0;color:#cbd5e1;font-size:13px}
 nav{position:sticky;top:0;z-index:9;background:#0f172a;display:flex;gap:6px;overflow-x:auto;padding:6px 12px 10px;scrollbar-width:none;border-top:1px solid #1e293b}
 nav a{flex:0 0 auto;color:#e2e8f0;text-decoration:none;font-size:13px;padding:6px 11px;border:1px solid #334155;border-radius:999px;white-space:nowrap}
-nav a:hover{background:#1e293b;border-color:#64748b}
+nav a:hover{background:#1e293b}
 main{max-width:980px;margin:0 auto;padding:12px 12px 64px}
 section{margin:18px 0}
 h2{font-size:18px;margin:0 0 10px;border-left:4px solid var(--xanh);padding-left:9px}
-.so{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
-.so div{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 1px 3px #0001}
-.so b{display:block;font-size:24px;color:var(--chu)}
-.so span{font-size:12.5px;color:var(--xam)}
-.so .x b{color:var(--xanh)}.so .l b{color:var(--lam)}.so .v b{color:var(--vang)}
-.note{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px 12px;font-size:13.5px;color:#065f46;margin:12px 0}
 .searchbox{width:100%;padding:11px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:14.5px;font-family:inherit;background:#fff;margin-bottom:10px;outline:none}
 .searchbox:focus{border-color:var(--lam);box-shadow:0 0 0 3px #1d4ed822}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}
@@ -37,16 +31,10 @@ h2{font-size:18px;margin:0 0 10px;border-left:4px solid var(--xanh);padding-left
 .top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ma{font-weight:700;font-size:13px;color:#0f172a;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .tt{font-size:11.5px;padding:2px 8px;border-radius:999px;font-weight:600}
-.tt-xong{background:#dcfce7;color:#166534}
-.tt-dang{background:#dbeafe;color:#1e3a8a}
-.tt-anh{background:#fef3c7;color:#92400e}
-.tt-kiem{background:#ede9fe;color:#5b21b6}
+.tt-xong{background:#dcfce7;color:#166534}.tt-dang{background:#dbeafe;color:#1e3a8a}.tt-anh{background:#fef3c7;color:#92400e}.tt-kiem{background:#ede9fe;color:#5b21b6}
 .lk{margin-top:4px;display:flex;flex-wrap:wrap;gap:6px}
 .btn{display:inline-block;background:#0f172a;color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:7px 12px;border-radius:9px}
 .btn:hover{background:var(--xanh)}
-.sublinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.subbtn{display:inline-block;background:#f1f5f9;color:#0f172a;text-decoration:none;font-size:12.5px;padding:5px 9px;border-radius:8px;border:1px solid #cbd5e1}
-.subbtn:hover{background:#dbeafe;border-color:#93c5fd}
 details.listwrap{margin-top:6px;border-top:1px solid #e2e8f0;padding-top:8px}
 details.listwrap summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--lam)}
 .itemgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin-top:8px}
@@ -59,144 +47,98 @@ footer{text-align:center;color:var(--xam);font-size:12.5px;margin-top:28px}
 </head>
 <body>
 <header>
-  <h1>📂 Mục lục Tổng kho Google Drive Gnhà</h1>
-  <p>Bản riêng anh Thắng mở xem nhanh · Cập nhật: 02:23 · 27/12/2026 (giờ VN) · Tài khoản: phanquangthang1978@gmail.com</p>
+  <h1>📂 Kho Google Drive Gnhà — Việc đang làm &amp; 6 Ngăn gốc</h1>
+  <p>Bản riêng anh Thắng · Cập nhật: 02:31 · 27/12/2026 (giờ VN) · Drive 5 TB (366,9 GB) · Link cũ A Khoán &amp; A Bảo giữ nguyên 100%</p>
 </header>
 <nav>
-  <a href="#dang-lam">⭐ Quan trọng &amp; Đang chạy</a>
+  <a href="#dang-lam">🔥 Đang làm hiện nay</a>
   <a href="#6-ngan">🗂️ 6 Ngăn gốc Drive</a>
-  <a href="#bin-01">01 Sản xuất 49 tỉnh</a>
-  <a href="#bin-02">02 Khách hàng 63 tỉnh</a>
-  <a href="#bin-03">03 Chuẩn GIS.vn</a>
-  <a href="#bin-04">04 Web &amp; MKT</a>
-  <a href="#bin-05">05 Sao lưu 5TB</a>
+  <a href="#bin-01">01 Sản xuất</a>
+  <a href="#bin-02">02 Khách hàng</a>
+  <a href="#bin-03">03 GIS.vn</a>
+  <a href="#bin-04">04 Web/MKT</a>
+  <a href="#bin-05">05 Sao lưu</a>
   <a href="#bin-06">06 Cá nhân</a>
 </nav>
 <main>
-  <section>
-    <div class="so">
-      <div class="x"><b>7 mục</b><span>Gốc My Drive (1 Sheet + 6 ngăn)</span></div>
-      <div class="l"><b>350 mục</b><span>Đã xếp gọn · 0 xóa · giữ nguyên link</span></div>
-      <div class="v"><b>366,9 GB</b><span>Đã dùng / 5 TB Drive</span></div>
-      <div class="x"><b>100%</b><span>Link cũ A Khoán, A Bảo giữ nguyên</span></div>
-    </div>
-    <div class="note">✅ <b>An tâm chia sẻ:</b> Toàn bộ thư mục đã chia sẻ cho anh Khoán, anh Bảo và đội ngũ đều giữ nguyên ID, đường link và quyền truy cập cũ. Trang này đặt <code>noindex,nofollow</code>, chỉ người có đúng link mới mở được.</div>
-  </section>
-
   <section id="dang-lam">
-    <h2>⭐ Ghim đầu trang — Các kho quan trọng đang chạy hằng ngày</h2>
+    <h2>🔥 Công việc đang làm hiện nay</h2>
     <div class="grid2">
-    <article class="card m-xanh" data-q="00 · bảng mục lục tổng kho dữ liệu gnhà (google sheet) file gốc tại my drive — tự động ghi giờ cập nhật mỗi khi tạo/cập nhật kho lớn. gồm 2 tab: mục lục tổng &amp; 6 ngăn drive mới.">
-      <div class="top"><span class="tt tt-xong">GHIM CHÍNH</span></div>
-      <h4>00 · Bảng Mục lục tổng kho dữ liệu Gnhà (Google Sheet)</h4>
-      <p class="desc">File gốc tại My Drive — tự động ghi giờ cập nhật mỗi khi tạo/cập nhật kho lớn. Gồm 2 tab: Mục lục tổng &amp; 6 ngăn Drive mới.</p>
-      
-      <div class="lk"><a class="btn" href="https://docs.google.com/spreadsheets/d/1pZtGWhsC7JF_Irt_nZhXGPpODv9zcsxP5_J8N9QlkcE/edit" target="_blank" rel="noopener">🔗 Mở Google Sheet Mục lục</a></div>
-    </article>
-    <article class="card m-xanh" data-q="tiến độ 49 tỉnh — cập nhật 2 giờ/lần (5 bot) 23 tỉnh hoàn tất · 25 tỉnh đang chạy · 1 tỉnh chờ · 4.780/8.683 xã có ranh · 34,64 triệu thửa đất.">
+    <article class="card m-xanh">
       <div class="top"><span class="tt tt-dang">ĐANG CHẠY 24/7</span></div>
-      <h4>Tiến độ 49 tỉnh — Cập nhật 2 giờ/lần (5 Bot)</h4>
-      <p class="desc">23 tỉnh hoàn tất · 25 tỉnh đang chạy · 1 tỉnh chờ · 4.780/8.683 xã có ranh · 34,64 triệu thửa đất.</p>
-      
+      <h4>1. Tiến độ số hóa 49 tỉnh (5 Bot chạy song song)</h4>
+      <p class="desc">23 tỉnh xong ranh · 25 tỉnh đang chạy · 1 tỉnh chờ · 4.780/8.683 xã · 34,64 triệu thửa. Đang dựng QHPK 8 tỉnh đủ ranh.</p>
       <div class="lk"><a class="btn" href="https://docs.google.com/spreadsheets/d/1U0HQHtMI2n35BS6-jTm7uhdl59YdId7WkwqvpG9YSuU/edit" target="_blank" rel="noopener">🔗 Mở Bảng Tiến độ 49 tỉnh</a></div>
     </article>
-    <article class="card m-vang" data-q="data xử lý thửa đất và qhpk hoàn tất nơi nộp từng tỉnh đủ 100% thuadat + qhpk + làm mượt + số quyết định để anh khoán kiểm tra duyệt trước giai đoạn 2.">
+    <article class="card m-vang">
       <div class="top"><span class="tt tt-anh">CỔNG DUYỆT A KHOÁN</span></div>
-      <h4>Data xử lý thửa đất và QHPK hoàn tất</h4>
-      <p class="desc">Nơi nộp từng tỉnh đủ 100% ThuaDat + QHPK + làm mượt + số Quyết định để anh Khoán kiểm tra duyệt trước Giai đoạn 2.</p>
-      
+      <h4>2. Thư mục nộp tỉnh hoàn tất cho anh Khoán duyệt</h4>
+      <p class="desc">Tỉnh nào đủ 100% ThuaDat + QHPK + làm mượt + số Quyết định + chuẩn TT16 thì nộp vào đây, báo Lark chờ anh Khoán duyệt sang GĐ2.</p>
       <div class="lk"><a class="btn" href="https://drive.google.com/drive/folders/1i6taLMjHANV-6Nt6AGDcqx-ttm2xaHHI" target="_blank" rel="noopener">🔗 Mở Thư mục Nộp A Khoán</a></div>
     </article>
-    <article class="card m-xanh" data-q="kho dữ liệu gis.vn &amp; thông tư 16/2025/tt-bxd (4,65 gb) 44 file trọn bộ: đvhc 34 mới &amp; 63 cũ, kinh tuyến trục vn2000 .prj, dem .tif, 35 mẫu .gdb tt16, pptx 34 &amp; 63 tỉnh.">
-      <div class="top"><span class="tt tt-xong">CHUẨN GIS MỚI</span></div>
-      <h4>Kho dữ liệu GIS.vn &amp; Thông tư 16/2025/TT-BXD (4,65 GB)</h4>
-      <p class="desc">44 file trọn bộ: ĐVHC 34 mới &amp; 63 cũ, kinh tuyến trục VN2000 .prj, DEM .tif, 35 mẫu .gdb TT16, PPTX 34 &amp; 63 tỉnh.</p>
-      
+    <article class="card m-xanh">
+      <div class="top"><span class="tt tt-xong">ĐANG TRIỂN KHAI</span></div>
+      <h4>3. Chuẩn hóa GIS.vn, Thông tư 16 &amp; Mẫu Cà Mau mới</h4>
+      <p class="desc">44 file (4,65 GB): ĐVHC 34 mới &amp; 63 cũ, VN2000 .prj, DEM .tif, 35 mẫu .gdb TT16 — dùng làm mẫu Bạc Liêu + Cà Mau → Cà Mau mới.</p>
       <div class="lk"><a class="btn" href="https://drive.google.com/drive/folders/166gGHp8dMh5rfFwpJeTSOhxVmFf1KNnk" target="_blank" rel="noopener">🔗 Mở Kho Chuẩn GIS.vn</a></div>
     </article>
-    <article class="card m-xanh" data-q="bản đồ qh · bảng giá đất · quyết định qh (63 tỉnh) 3 kho dữ liệu sống phục vụ khách hàng, web gnha.vn và bot anh bảo (bảng giá đất) — cập nhật liên tục.">
-      <div class="top"><span class="tt tt-dang">3 KHO KHÁCH HÀNG</span></div>
-      <h4>Bản đồ QH · Bảng giá đất · Quyết định QH (63 tỉnh)</h4>
-      <p class="desc">3 kho dữ liệu sống phục vụ khách hàng, web gnha.vn và Bot Anh Bảo (bảng giá đất) — cập nhật liên tục.</p>
-      <div class="sublinks"><a class="subbtn" href="https://drive.google.com/drive/folders/1b80NKqTag5AN-9T5LXeUuhVBa0wKeQtH" target="_blank" rel="noopener">📂 Bản đồ Quy hoạch 63 tỉnh</a><a class="subbtn" href="https://drive.google.com/drive/folders/1ugsPG2EfMaxZgorMFbyHzY0Evbg841HJ" target="_blank" rel="noopener">📂 Bảng giá đất 63 tỉnh (A Bảo)</a><a class="subbtn" href="https://drive.google.com/drive/folders/13f25k3mOQuE-kMM0GGF9jAZvZHOYv5Ht" target="_blank" rel="noopener">📂 Quyết định Quy hoạch 63 tỉnh</a><a class="subbtn" href="https://drive.google.com/drive/folders/1682z0-3BGTIgxxzzJwnwNYlb2q_w3sqJ" target="_blank" rel="noopener">📂 PPTX Bản đồ 63 &amp; 34 tỉnh sau sáp nhập</a></div>
-      <div class="lk"><a class="btn" href="https://drive.google.com/drive/folders/1d3YefqirkJgHcL9OH8x-XvzTEQVxmt13" target="_blank" rel="noopener">🔗 Mở Ngăn 02 · 3 Kho 63 tỉnh</a></div>
-    </article>
-    <article class="card m-xanh" data-q="kho dự phòng sohoa &amp; qhviet (drive 5 tb) thư mục du_phong_sohoa_qhviet_2026 (đang dùng 366,9 gb / 5 tb) — đang gắn khóa api riêng cho rclone đồng bộ tự động 23:30 hằng ngày.">
-      <div class="top"><span class="tt tt-kiem">SAO LƯU 5 TB</span></div>
-      <h4>Kho Dự phòng sohoa &amp; qhviet (Drive 5 TB)</h4>
-      <p class="desc">Thư mục Du_Phong_SoHoa_QHViet_2026 (đang dùng 366,9 GB / 5 TB) — đang gắn khóa API riêng cho rclone đồng bộ tự động 23:30 hằng ngày.</p>
-      
-      <div class="lk"><a class="btn" href="https://drive.google.com/drive/folders/1n2KMO4kAb4oIu00U524WH-2LHXrcN2tB" target="_blank" rel="noopener">🔗 Mở Kho Dự phòng 5TB</a></div>
+    <article class="card m-xanh">
+      <div class="top"><span class="tt tt-kiem">MỤC LỤC GỐC</span></div>
+      <h4>4. Bảng Mục lục tổng kho dữ liệu (Google Sheet)</h4>
+      <p class="desc">Bảng gốc tại My Drive, tự động ghi giờ cập nhật mỗi khi có kho mới hoặc cập nhật lớn.</p>
+      <div class="lk"><a class="btn" href="https://docs.google.com/spreadsheets/d/1pZtGWhsC7JF_Irt_nZhXGPpODv9zcsxP5_J8N9QlkcE/edit" target="_blank" rel="noopener">🔗 Mở Google Sheet Mục lục</a></div>
     </article></div>
   </section>
 
   <section id="6-ngan">
-    <h2>🗂️ Cấu trúc 6 Ngăn gốc Google Drive (Tra nhanh)</h2>
-    <input id="q" class="searchbox" type="search" placeholder="🔎 Gõ tên tỉnh, thư mục hoặc tài liệu để lọc nhanh (ví dụ: Cà Mau, QHPK, bảng giá, gis.vn)...">
+    <h2>🗂️ Toàn bộ 6 Ngăn gốc Google Drive (350 mục · Tra nhanh)</h2>
+    <input id="q" class="searchbox" type="search" placeholder="🔎 Gõ tên tỉnh, thư mục hoặc tài liệu để lọc nhanh...">
     
     <article class="card bin-card" id="bin-01" data-q="01_san_xuat_49_tinh_va_qh sản xuất 49 tỉnh &amp; quy hoạch toàn bộ dữ liệu thửa đất, qhpk, bảng tiến độ, bản giao cho anh khoán và các tỉnh đang chạy.">
-      <div class="top">
-        <span class="ma">01_SAN_XUAT_49_TINH_VA_QH</span>
-        <span class="tt tt-dang">27 mục</span>
-      </div>
+      <div class="top"><span class="ma">01_SAN_XUAT_49_TINH_VA_QH</span><span class="tt tt-dang">27 mục</span></div>
       <h4>Sản xuất 49 tỉnh &amp; Quy hoạch</h4>
       <p class="desc">Toàn bộ dữ liệu thửa đất, QHPK, bảng tiến độ, bản giao cho anh Khoán và các tỉnh đang chạy.</p>
       <div class="lk"><a class="btn" href="https://drive.google.com/drive/folders/1Aw62FHKLjJHSr8UVWfupXZzHabHyRh6G" target="_blank" rel="noopener">📂 Mở ngăn trên Google Drive</a></div>
       
     </article>
-    <article class="card bin-card" id="bin-02" data-q="02_kho_khach_hang_63_tinh kho khách hàng 63 tỉnh 3 kho sống: bản đồ qh 63 tỉnh, bảng giá đất 63 tỉnh, quyết định qh 63 tỉnh.">
-      <div class="top">
-        <span class="ma">02_KHO_KHACH_HANG_63_TINH</span>
-        <span class="tt tt-dang">33 mục</span>
-      </div>
+    <article class="card bin-card" id="bin-02" data-q="02_kho_khach_hang_63_tinh kho khách hàng 63 tỉnh 3 kho sống: bản đồ qh 63 tỉnh, bảng giá đất 63 tỉnh (a bảo), quyết định qh 63 tỉnh.">
+      <div class="top"><span class="ma">02_KHO_KHACH_HANG_63_TINH</span><span class="tt tt-dang">33 mục</span></div>
       <h4>Kho Khách hàng 63 tỉnh</h4>
-      <p class="desc">3 kho sống: Bản đồ QH 63 tỉnh, Bảng giá đất 63 tỉnh, Quyết định QH 63 tỉnh.</p>
+      <p class="desc">3 kho sống: Bản đồ QH 63 tỉnh, Bảng giá đất 63 tỉnh (A Bảo), Quyết định QH 63 tỉnh.</p>
       <div class="lk"><a class="btn" href="https://drive.google.com/drive/folders/1d3YefqirkJgHcL9OH8x-XvzTEQVxmt13" target="_blank" rel="noopener">📂 Mở ngăn trên Google Drive</a></div>
       
     </article>
     <article class="card bin-card" id="bin-03" data-q="03_chuan_gis_dia_gioi_gisvn chuẩn gis, địa giới &amp; thông tư 16 kho gis.vn (44 file · 4.65 gb): 34 tỉnh mới, 63 tỉnh cũ, vn2000 .prj, dem .tif, 35 mẫu .gdb tt16, pptx 34 &amp; 63 tỉnh.">
-      <div class="top">
-        <span class="ma">03_CHUAN_GIS_DIA_GIOI_GISVN</span>
-        <span class="tt tt-dang">2 mục</span>
-      </div>
+      <div class="top"><span class="ma">03_CHUAN_GIS_DIA_GIOI_GISVN</span><span class="tt tt-dang">2 mục</span></div>
       <h4>Chuẩn GIS, Địa giới &amp; Thông tư 16</h4>
       <p class="desc">Kho gis.vn (44 file · 4.65 GB): 34 tỉnh mới, 63 tỉnh cũ, VN2000 .prj, DEM .tif, 35 mẫu .gdb TT16, PPTX 34 &amp; 63 tỉnh.</p>
       <div class="lk"><a class="btn" href="https://drive.google.com/drive/folders/1Hwu8qDQjrikRDYBl3Nvo0_i-t4jeCZXw" target="_blank" rel="noopener">📂 Mở ngăn trên Google Drive</a></div>
       
     </article>
     <article class="card bin-card" id="bin-04" data-q="04_gnha_web_marketing_trinh_bay web, marketing &amp; trình bày gnhà tài liệu marketing, video, slide, bài giảng hội viên, tài liệu web gnha.vn.">
-      <div class="top">
-        <span class="ma">04_GNHA_WEB_MARKETING_TRINH_BAY</span>
-        <span class="tt tt-dang">100 mục</span>
-      </div>
+      <div class="top"><span class="ma">04_GNHA_WEB_MARKETING_TRINH_BAY</span><span class="tt tt-dang">100 mục</span></div>
       <h4>Web, Marketing &amp; Trình bày Gnhà</h4>
       <p class="desc">Tài liệu marketing, video, slide, bài giảng hội viên, tài liệu web gnha.vn.</p>
       <div class="lk"><a class="btn" href="https://drive.google.com/drive/folders/1U-Yb9scR7mqgFoHeSrUtSBhSoCtlZ6GH" target="_blank" rel="noopener">📂 Mở ngăn trên Google Drive</a></div>
       
     </article>
     <article class="card bin-card" id="bin-05" data-q="05_sao_luu_va_he_thong_bot sao lưu 5tb &amp; hệ thống bot kho dự phòng sohoa/qhviet (du_phong_sohoa_qhviet_2026), script bot và bản sao lưu định kỳ.">
-      <div class="top">
-        <span class="ma">05_SAO_LUU_VA_HE_THONG_BOT</span>
-        <span class="tt tt-dang">18 mục</span>
-      </div>
+      <div class="top"><span class="ma">05_SAO_LUU_VA_HE_THONG_BOT</span><span class="tt tt-dang">18 mục</span></div>
       <h4>Sao lưu 5TB &amp; Hệ thống Bot</h4>
       <p class="desc">Kho dự phòng sohoa/qhviet (Du_Phong_SoHoa_QHViet_2026), script bot và bản sao lưu định kỳ.</p>
       <div class="lk"><a class="btn" href="https://drive.google.com/drive/folders/1TOabTBF83Rp7N4ku6gzPR_2GHWjRCcft" target="_blank" rel="noopener">📂 Mở ngăn trên Google Drive</a></div>
       
     </article>
-    <article class="card bin-card" id="bin-06" data-q="06_phap_ly_ho_so_va_ca_nhan pháp lý, hồ sơ &amp; cá nhân (riêng tư) 170 mục hồ sơ pháp lý &amp; cá nhân — ẩn danh sách chi tiết trên trang web để giữ riêng tư, chỉ mở trực tiếp trên drive của anh.">
-      <div class="top">
-        <span class="ma">06_PHAP_LY_HO_SO_VA_CA_NHAN</span>
-        <span class="tt tt-dang">170 mục</span>
-      </div>
+    <article class="card bin-card" id="bin-06" data-q="06_phap_ly_ho_so_va_ca_nhan pháp lý, hồ sơ &amp; cá nhân (riêng tư) 170 mục hồ sơ pháp lý &amp; cá nhân — ẩn danh sách chi tiết trên trang web để giữ riêng tư.">
+      <div class="top"><span class="ma">06_PHAP_LY_HO_SO_VA_CA_NHAN</span><span class="tt tt-dang">170 mục</span></div>
       <h4>Pháp lý, Hồ sơ &amp; Cá nhân (Riêng tư)</h4>
-      <p class="desc">170 mục hồ sơ pháp lý &amp; cá nhân — ẩn danh sách chi tiết trên trang web để giữ riêng tư, chỉ mở trực tiếp trên Drive của anh.</p>
+      <p class="desc">170 mục hồ sơ pháp lý &amp; cá nhân — ẩn danh sách chi tiết trên trang web để giữ riêng tư.</p>
       <div class="lk"><a class="btn" href="https://drive.google.com/drive/folders/1EAG8mTQg-PtimkZSblf11usGTe3BaecB" target="_blank" rel="noopener">📂 Mở ngăn trên Google Drive</a></div>
-      <div class="priv">🔒 Đã ẩn tên 170 hồ sơ pháp lý &amp; cá nhân trên trang web để bảo mật riêng tư. Bấm nút mở trực tiếp trên Drive của anh.</div>
+      <div class="priv">🔒 Đã ẩn tên 170 hồ sơ pháp lý &amp; cá nhân để giữ riêng tư. Bấm nút mở trực tiếp trên Drive của anh.</div>
     </article>
   </section>
 
-  <footer>Bot Anh Thắng Kiểm tra thông tin quy hoạch · Tự động cập nhật mỗi khi thêm/đổi kho dữ liệu Gnhà.</footer>
+  <footer>Bot Anh Thắng Kiểm tra thông tin quy hoạch · Tự động cập nhật song song với Google Sheet Mục lục.</footer>
 </main>
 <script>
 const q = document.getElementById('q');
