@@ -53,3 +53,6 @@
 @media (max-width:900px){.menu2{display:none}}
 .gnha-nation{background:linear-gradient(160deg,#FFF7ED 0%,#FFFFFF 50%,#F1F5F9 100%)!important}
 .stage:has(#menu2.on) #collapse{display:none!important}
+
+/* Khi Menu 2 đang mở: ẩn bảng tra cứu phía sau để không lộ dải/nút × của bảng */
+@media (min-width:901px){.stage:has(#menu2.on) #panel{width:316px}}
