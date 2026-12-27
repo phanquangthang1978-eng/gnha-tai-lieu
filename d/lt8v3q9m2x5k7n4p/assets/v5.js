@@ -233,8 +233,7 @@
   document.addEventListener("click", function (e) {
     var t = e.target;
     if (t.closest("[data-v5shrink]")) { e.preventDefault(); e.stopImmediatePropagation(); shrinkAll(); var rp = $("#reportModal"); if (rp && t.closest("#reportModal")) rp.classList.remove("on"); return; }
-    var op = t.closest("[data-open3d], [data-v5zoom3d]");
-    if (op && !tinOn()) { e.preventDefault(); e.stopImmediatePropagation(); big3d(); return; }
+    /* v6 xử lý bung 3D 360° */
     if (t.closest("[data-v5go]")) { e.preventDefault(); e.stopImmediatePropagation(); goResult(); return; }
     if (t.closest("[data-v5tra]")) { e.preventDefault(); e.stopImmediatePropagation(); goResult(); $("#panel") && $("#panel").classList.remove("closed"); return; }
     if (t.closest("[data-v5popclose]")) { e.preventDefault(); e.stopImmediatePropagation(); popOpen = false; renderPop(); return; }
