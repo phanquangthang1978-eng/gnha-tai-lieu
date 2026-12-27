@@ -7,6 +7,7 @@ function f(n, d) { if (n == null || isNaN(n)) return "—"; return Number(n).toL
 function toast(m) { if (window.GNHA) GNHA.toast(m); }
 
 var META = {
+  lvs: { title: "Nhà phố hẻm 453KA/42 Lê Văn Sỹ, phường Nhiêu Lộc", short: "Lê Văn Sỹ · TP.HCM", kind: "Thửa mẫu kết quả gnha.vn", tag: "Đô thị · hẻm", desc: "Thửa mẫu 69, tờ 11 theo kết quả gnha.vn." },
   kb: { title: "Đất tại xã Khánh Bình, Cà Mau", short: "Khánh Bình · Cà Mau", kind: "Thửa đất thật",
     tag: "Đồng bằng thấp · ven sông",
     desc: "Thửa thật trên lớp ranh thửa, chồng 3 vùng quy hoạch: chưa có ký hiệu, đất ở nông thôn và đường giao thông." },
@@ -32,7 +33,7 @@ function load() {
       ln: { moi: "Xã Hồng Dân, tỉnh Cà Mau", cu: "Xã Lộc Ninh, huyện Hồng Dân, tỉnh Bạc Liêu", qd: "556/QĐ-UBND", qdTen: "Đồ án quy hoạch sử dụng đất đến năm 2030 của huyện Hồng Dân" },
       dl: { moi: "Phường Cam Ly – Đà Lạt, tỉnh Lâm Đồng", cu: "Xã Tà Nung, thành phố Đà Lạt, tỉnh Lâm Đồng", qd: null, qdTen: null }
     };
-    DATA.forEach(function (x) { var a = ADDR[x.id]; x.dcMoi = a.moi; x.dcCu = a.cu; x.qd = a.qd; x.qdTen = a.qdTen; x.kttText = x.kttTxt; });
+    DATA.forEach(function (x) { var a = ADDR[x.id] || { moi: "453KA/42 Đ. Lê Văn Sỹ, phường Nhiêu Lộc, TP. Hồ Chí Minh", cu: "453KA/42 Lê Văn Sỹ, Phường 12, Quận 3, TP. Hồ Chí Minh", qd: null, qdTen: null }; x.dcMoi = a.moi; x.dcCu = a.cu; x.qd = a.qd; x.qdTen = a.qdTen; x.kttText = x.kttTxt; });
     return DATA;
   });
 }
@@ -414,7 +415,7 @@ function render3D(cv, Ls, opt) {
     });
   }
 
-  if (!opt.thumb && VS.bound && Ls.rings && Ls.rings.length) {
+  if (false && !opt.thumb && VS.bound && Ls.rings && Ls.rings.length) {
     var xyP = localXY(g, Ls.center[0], Ls.center[1]);
     var hhP = sample(g, Ls.center[0], Ls.center[1]) - lun;
     var q0 = S(xyP[0], xyP[1], hhP), q1 = S(xyP[0], xyP[1], hhP + relief * 0.16);
@@ -423,7 +424,7 @@ function render3D(cv, Ls, opt) {
     ctx.beginPath(); ctx.arc(q1[0], q1[1] - 7, 7, 0, Math.PI * 2); ctx.fillStyle = "#EA580C"; ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
   }
   // center pin for point listing
-  if (!Ls.rings || !Ls.rings.length) {
+  if (false && (!Ls.rings || !Ls.rings.length)) {
     var xy = localXY(g, Ls.center[0], Ls.center[1]);
     var hh = sample(g, Ls.center[0], Ls.center[1]) - lun;
     var p0 = S(xy[0], xy[1], hh), p1 = S(xy[0], xy[1], hh + relief * 0.12);
@@ -442,7 +443,7 @@ function render3D(cv, Ls, opt) {
     var kindTxt = Ls.kind === "thua" ? "Thửa đất" : Ls.kind === "qhpk" ? "Vùng quy hoạch đất ở" : "Đồi dốc";
     if (Ls.parts && Ls.parts.length) {
       var top = Ls.parts.slice().sort(function (a, b) { return b.pct - a.pct; })[0];
-      kindTxt = (top.loai || "Chưa có ký hiệu") + " " + f(top.pct, 0) + "%";
+      kindTxt = (top.loai || "Đang cập nhật ký hiệu") + " " + f(top.pct, 0) + "%";
     }
     lines.push(kindTxt);
     lines.push(Ls.qd ? "QĐ " + Ls.qd : "Chưa có số QĐ");
@@ -456,6 +457,68 @@ function render3D(cv, Ls, opt) {
     ctx.fillStyle = "#fff"; ctx.textAlign = "center";
     lines.forEach(function (t, i) { ctx.fillStyle = i === 0 ? "#FDBA74" : "#fff"; ctx.fillText(t, b1[0], ly + 17 + i * 16); });
   }
+  // house / BDS block standing on the parcel
+  if (VS.bound !== false || opt.thumb) {
+    var ringH = (Ls.rings && Ls.rings.length) ? Ls.rings[0] : null;
+    var ptsLL = [];
+    if (ringH && ringH.length >= 4) {
+      var cxL = 0, cyL = 0, cnt = ringH.length - 1;
+      for (var i = 0; i < cnt; i++) { cxL += ringH[i][0]; cyL += ringH[i][1]; }
+      cxL /= cnt; cyL /= cnt;
+      var shrink = Ls.id === "lvs" ? 0.86 : 0.46;
+      for (var i = 0; i < cnt; i++) ptsLL.push([cxL + (ringH[i][0] - cxL) * shrink, cyL + (ringH[i][1] - cyL) * shrink]);
+    } else {
+      var dlon = 9 / (111320 * Math.cos(Ls.center[1] * Math.PI / 180)), dlat = 12 / 111132;
+      ptsLL = [[Ls.center[0] - dlon, Ls.center[1] - dlat], [Ls.center[0] + dlon, Ls.center[1] - dlat], [Ls.center[0] + dlon, Ls.center[1] + dlat], [Ls.center[0] - dlon, Ls.center[1] + dlat]];
+    }
+    if (ptsLL.length >= 3 && ptsLL.length <= 8) {
+      var baseHs = ptsLL.map(function (q) { var xy = localXY(g, q[0], q[1]); return { xy: xy, h: sample(g, q[0], q[1]) - lun }; });
+      var topBase = Math.max.apply(null, baseHs.map(function (b) { return b.h; })) + 0.3;
+      var floors = Ls.id === "lvs" ? 10.5 : Ls.id === "dl" ? 6.5 : 7.2;
+      var roofH = floors * 0.38;
+      var bot = baseHs.map(function (b) { return S(b.xy[0], b.xy[1], Math.min(b.h, topBase)); });
+      var top = baseHs.map(function (b) { return S(b.xy[0], b.xy[1], topBase + floors); });
+      var cxm = 0, cym = 0; baseHs.forEach(function (b) { cxm += b.xy[0]; cym += b.xy[1]; }); cxm /= baseHs.length; cym /= baseHs.length;
+      var roof = S(cxm, cym, topBase + floors + roofH);
+      var facesH = [];
+      for (var i = 0; i < bot.length; i++) { var j = (i + 1) % bot.length; facesH.push({ i: i, j: j, d: (bot[i][2] + bot[j][2]) / 2 }); }
+      facesH.sort(function (a, b) { return b.d - a.d; });
+      var wallA = ["#F8FAFC", "#E2E8F0", "#F1F5F9", "#CBD5E1"];
+      facesH.forEach(function (fc, k) {
+        ctx.beginPath();
+        ctx.moveTo(bot[fc.i][0], bot[fc.i][1]); ctx.lineTo(bot[fc.j][0], bot[fc.j][1]); ctx.lineTo(top[fc.j][0], top[fc.j][1]); ctx.lineTo(top[fc.i][0], top[fc.i][1]); ctx.closePath();
+        ctx.fillStyle = wallA[fc.i % wallA.length]; ctx.fill();
+        ctx.strokeStyle = "#475569"; ctx.lineWidth = opt.thumb ? 0.6 : 1.1; ctx.stroke();
+        if (!opt.thumb && floors > 6) {
+          ctx.strokeStyle = "rgba(37,99,235,.55)"; ctx.lineWidth = 1;
+          for (var fl = 1; fl < 3; fl++) {
+            var yy1 = bot[fc.i][1] + (top[fc.i][1] - bot[fc.i][1]) * fl / 3;
+            var yy2 = bot[fc.j][1] + (top[fc.j][1] - bot[fc.j][1]) * fl / 3;
+            ctx.beginPath(); ctx.moveTo(bot[fc.i][0], yy1); ctx.lineTo(bot[fc.j][0], yy2); ctx.stroke();
+          }
+        }
+      });
+      // roof: pyramid-like from edges to center, plus flat top tint
+      ctx.beginPath(); top.forEach(function (q, i) { if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]); }); ctx.closePath();
+      ctx.fillStyle = "#C2410C"; ctx.fill(); ctx.strokeStyle = "#7C2D12"; ctx.lineWidth = 1.2; ctx.stroke();
+      for (var i = 0; i < top.length; i++) {
+        var j = (i + 1) % top.length;
+        ctx.beginPath(); ctx.moveTo(top[i][0], top[i][1]); ctx.lineTo(top[j][0], top[j][1]); ctx.lineTo(roof[0], roof[1]); ctx.closePath();
+        ctx.fillStyle = i % 2 ? "#EA580C" : "#F97316"; ctx.globalAlpha = 0.92; ctx.fill(); ctx.globalAlpha = 1;
+        ctx.strokeStyle = "#9A3412"; ctx.lineWidth = 0.8; ctx.stroke();
+      }
+      if (!opt.thumb) {
+        var lab = S(cxm, cym, topBase + floors + roofH + relief * 0.02);
+        ctx.font = "800 12px Inter, sans-serif";
+        var txt = "BĐS trên thửa";
+        var tw = ctx.measureText(txt).width + 16;
+        ctx.fillStyle = "rgba(255,255,255,.94)";
+        ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(lab[0] - tw / 2, lab[1] - 28, tw, 20, 6); else ctx.rect(lab[0] - tw / 2, lab[1] - 28, tw, 20); ctx.fill();
+        ctx.fillStyle = "#9A3412"; ctx.textAlign = "center"; ctx.fillText(txt, lab[0], lab[1] - 14);
+      }
+    }
+  }
+
   // north arrow
   if (!opt.thumb) {
     var na = S(0, 0, 0), nb = P(0, 40, 0), nc = P(0, 0, 0);
@@ -631,7 +694,7 @@ function initTinMap() {
 function legalBlock(Ls) {
   var m = META[Ls.id];
   var rows = (Ls.parts || []).map(function (p) {
-    var name = p.loai || "Chưa có ký hiệu quy hoạch";
+    var name = p.loai || "Đang cập nhật ký hiệu";
     return "<tr><td><i style=\"background:" + esc(p.mau || "#e5e7eb") + "\"></i>" + esc(p.kh || "—") + "</td><td>" + esc(name) + "<div class=\"bar\"><i style=\"width:" + Math.max(2, p.pct) + "%\"></i></div></td><td>" + esc(p.tt16 || "—") + "</td><td style=\"text-align:right;font-weight:700\">" + f(p.pct, 1) + "%</td></tr>";
   }).join("");
   var areaLabel = Ls.kind === "thua" ? "Diện tích thửa (tính từ ranh)" : Ls.kind === "qhpk" ? "Diện tích vùng quy hoạch" : "Diện tích thửa";
@@ -713,7 +776,7 @@ function openHs(id) {
   VS.lun = 0; VS.nuoc = 0; VS.spin = false; VS.yaw = -0.65; VS.pitch = 0.92; VS.zoom = 1.28;
   VS.exag = cur.stats.gridMax - cur.stats.gridMin > 100 ? 1.6 : 12;
   VS.contour = true; VS.bound = true; VS.qh = false; VS.mode3d = "sat"; VS.contourSat = false;
-  show("hs");
+  setMode("hs");
   var m = META[id];
   viewHs.innerHTML = '<div class="hoso"><div class="hs-top"><button type="button" class="back" data-back="1">← Danh sách tin</button><h2>' + esc(m.title) + '</h2><div class="acts"><button type="button" data-bigmap="' + id + '">Bản đồ lớn</button><button type="button" class="o" data-msg="1">Nhắn tin</button></div></div><div class="hs-wrap"><div class="hs-head"><div><span class="illu">Tin đăng minh họa · đặt trên dữ liệu GIS thật</span><h1>' + esc(m.title) + '</h1><div class="addr">' + esc(cur.dcMoi) + " · <span style=\"color:#64748B\">cũ: " + esc(cur.dcCu) + "</span></div><p class=\"note2\" style=\"margin-top:4px\">" + esc(m.desc) + '</p></div></div><div class="hs-stack">' + legalBlock(cur) + terrainBlock(cur) + "</div></div></div>";
   bindV3($("#v3"), cur);
@@ -734,9 +797,9 @@ function bindV3(cv, Ls) {
   });
   function end() { drag = null; }
   cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
-  cv.addEventListener("wheel", function (e) { e.preventDefault(); VS.zoom = Math.max(0.6, Math.min(3, VS.zoom * (e.deltaY < 0 ? 1.08 : 0.92))); render3D(cv, Ls); }, { passive: false });
+  cv.addEventListener("wheel", function (e) { e.preventDefault(); VS.zoom = Math.max(0.6, Math.min(40, VS.zoom * (e.deltaY < 0 ? 1.08 : 0.92))); render3D(cv, Ls); }, { passive: false });
   cv.addEventListener("touchstart", function (e) { if (e.touches.length === 2) { pinch = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); drag = null; } }, { passive: true });
-  cv.addEventListener("touchmove", function (e) { if (pinch && e.touches.length === 2) { var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); VS.zoom = Math.max(0.6, Math.min(3, VS.zoom * d / pinch)); pinch = d; render3D(cv, Ls); } }, { passive: true });
+  cv.addEventListener("touchmove", function (e) { if (pinch && e.touches.length === 2) { var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); VS.zoom = Math.max(0.6, Math.min(40, VS.zoom * d / pinch)); pinch = d; render3D(cv, Ls); } }, { passive: true });
   cv.addEventListener("touchend", function () { pinch = null; });
 }
 
@@ -779,7 +842,7 @@ function openGuide() {
     '<div class="steps3"><div><b>Bước 1 · Chọn cách tra</b><br>Số tờ / số thửa, địa chỉ, tọa độ VN-2000 hoặc Quét Sổ đỏ.</div><div><b>Bước 2 · Xem thửa trên bản đồ</b><br>Bản đồ phóng tới thửa, hiện ranh thửa và lớp quy hoạch phủ lên.</div><div><b>Bước 3 · Nhận kết quả</b><br>Xem tỷ lệ quy hoạch, số Quyết định, cao độ, rồi xuất Báo cáo TTQH.</div></div>' +
     '<h4 style="margin:8px 0 6px">Khách nhận được sau khi tra</h4><div class="recv">' +
     '<div><b>Ranh thửa</b><br>Thửa mẫu Khánh Bình, diện tích 615,8 m²</div>' +
-    '<div><b>Tỷ lệ quy hoạch</b><br>Chưa có ký hiệu 38,3% · Đất ở nông thôn 31,6% · Đường giao thông 30,1%</div>' +
+    '<div><b>Tỷ lệ quy hoạch</b><br>Đang cập nhật ký hiệu 38,3% · Đất ở nông thôn 31,6% · Đường giao thông 30,1%</div>' +
     '<div><b>Số Quyết định</b><br>1852/QĐ-UBND</div>' +
     '<div><b>Cao độ DEM</b><br>Cao độ tại tâm 1,79 m · độ dốc 2,1°</div>' +
     '<div><b>Địa chỉ cũ ↔ mới</b><br>Mới: Xã Khánh Bình, tỉnh Cà Mau<br>Cũ: Xã Khánh Bình, huyện Trần Văn Thời, tỉnh Cà Mau</div>' +
@@ -797,7 +860,7 @@ function show(m) {
   viewHs.classList.toggle("on", m === "hs");
   var eco = $("#viewEco");
   if (m === "hs2") {}
-  if (eco) eco.classList.toggle("on", m === "hs");
+  if (eco) eco.classList.remove("on");
   if (m === "eco") { eco.classList.add("on"); }
   $$(".flowbar [data-flow]").forEach(function (b) { b.classList.toggle("on", b.dataset.flow === (m === "hs" ? "tin" : m === "eco" ? "hs" : m)); });
   if (m === "tin") { renderList(); initTinMap(); }
@@ -931,6 +994,7 @@ function addMainPins() {
     L.marker([Ls.center[1], Ls.center[0]], { icon: icon, zIndexOffset: 800 }).addTo(mainPins).on("click", function () { openHs(Ls.id); });
   });
 }
+window.G3D = { load: load, list: function () { return LIST; }, render: render3D, profile: drawProfile, VS: VS, waterInfo: waterInfo, waterLevel: waterLevel, footprint: footprintStats, meta: META, setMode: setMode, mode: function () { return mode; } };
 window.addEventListener("hashchange", route);
 route();
 })();
@@ -991,7 +1055,7 @@ route();
     else if (a === "guide") { rail("qh"); var g = document.querySelector("[data-guide]"); if (g) g.click(); }
     else if (a === "report") { if (window.GNHA) GNHA.goXa("kb", 3, true).then(function () { GNHA.selectParcel("kb", 3473); var h = GNHA.reportHtml(); if (h) { document.getElementById("reportBox").innerHTML = h; document.getElementById("reportModal").classList.add("on"); } }); }
     else if (a === "zalo") window.open("https://zalo.me/g/unnppt225", "_blank", "noopener");
-    else if (a === "ktt") { var box = document.getElementById("infoBox"); box.innerHTML = '<div class="mh"><h3>Kinh tuyến trục VN2000 theo tỉnh</h3><button type="button" class="x" data-close="infoModal">×</button></div><p style="font-size:13.5px;line-height:1.55">Mỗi tỉnh có kinh tuyến trục riêng. Nhập sai kinh tuyến thì thửa bị lệch vị trí trên bản đồ.</p><table class="parts"><tr><th>Tỉnh</th><th>Kinh tuyến trục</th><th>Dùng trong mẫu</th></tr><tr><td>Cà Mau (cũ và mới)</td><td>104°30′</td><td>Khánh Bình, Hàng Vịnh</td></tr><tr><td>Bạc Liêu (cũ)</td><td>105°00′</td><td>Lộc Ninh</td></tr><tr><td>Lâm Đồng</td><td>107°45′</td><td>Đồi dốc Đà Lạt</td></tr></table><p class="note2">Nguồn: bộ kinh tuyến trục VN2000 gis.vn đã lưu trong kho Gnhà, theo Quyết định 05/2007/QĐ-BTNMT.</p>'; document.getElementById("infoModal").classList.add("on"); }
+    else if (a === "ktt") { var box = document.getElementById("infoBox"); box.innerHTML = '<div class="mh"><h3>Kinh tuyến trục VN2000 theo tỉnh</h3><button type="button" class="x" data-close="infoModal">×</button></div><p style="font-size:13.5px;line-height:1.55">Mỗi tỉnh có kinh tuyến trục riêng. Nhập sai kinh tuyến thì thửa bị lệch vị trí trên bản đồ.</p><table class="parts"><tr><th>Tỉnh</th><th>Kinh tuyến trục</th><th>Dùng trong mẫu</th></tr><tr><td>Cà Mau (cũ và mới)</td><td>104°30′</td><td>Khánh Bình, Hàng Vịnh</td></tr><tr><td>Bạc Liêu (cũ)</td><td>105°00′</td><td>Lộc Ninh</td></tr><tr><td>Lâm Đồng</td><td>107°45′</td><td>Đồi dốc Đà Lạt</td></tr></table><p class="note2">Nguồn: Kho dữ liệu chuẩn Gnhà (theo Quyết định 05/2007/QĐ-BTNMT).</p>'; document.getElementById("infoModal").classList.add("on"); }
     else if (a === "tt16") { var c = document.getElementById("lyTt16"); if (c && !c.checked) { c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); } var lg = document.getElementById("tLegend"); if (lg) lg.click(); if (window.GNHA) GNHA.toast("Đã bật màu ký hiệu theo Thông tư 16"); }
   }
   function render() {

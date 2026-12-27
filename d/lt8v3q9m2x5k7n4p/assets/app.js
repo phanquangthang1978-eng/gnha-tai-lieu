@@ -30,9 +30,9 @@ var VN = (function () {
 
 /* ---------- Dữ liệu xã mẫu (bộ đóng gói GNHA_TT16_V1) ---------- */
 var XA = {
-  kb: { id: "kb", ten: "Xã Khánh Bình", maMoi: "32110", moi: "Xã Khánh Bình", tinhMoi: "Cà Mau", cu: "Xã Khánh Bình", huyenCu: "Trần Văn Thời", tinhCu: "Cà Mau", ktt: 104.5, kttTxt: "104°30′", thua: true, qd: "1852/QĐ-UBND", tenQd: "Đồ án điều chỉnh Quy hoạch sử dụng đất đến năm 2030 của Huyện Trần Văn Thời, tỉnh Cà Mau", capQd: "Cấp huyện/quận", nguon: "Guland QHSDĐ 2030 (lớp dự phòng khi chưa dùng được Quy hoạch xây dựng)", file: "QHPK_CaMau_TranVanThoi_KhanhBinh_Ban01_20261214-0925", ocr: true },
-  hv: { id: "hv", ten: "Xã Hàng Vịnh (cũ)", maMoi: "32191", moi: "Xã Năm Căn", tinhMoi: "Cà Mau", cu: "Xã Hàng Vịnh", huyenCu: "Năm Căn", tinhCu: "Cà Mau", ktt: 104.5, kttTxt: "104°30′", thua: true, qd: null, tenQd: null, capQd: null, nguon: "Guland QHSDĐ 2030 (lớp dự phòng khi chưa dùng được Quy hoạch xây dựng)", file: "QHPK_CaMau_NamCan_HangVinh_Ban01_20261213-2127", ocr: true },
-  ln: { id: "ln", ten: "Xã Lộc Ninh (cũ)", maMoi: "31843", moi: "Xã Hồng Dân", tinhMoi: "Cà Mau", cu: "Xã Lộc Ninh", huyenCu: "Hồng Dân", tinhCu: "Bạc Liêu", ktt: 105.0, kttTxt: "105°00′", thua: false, qd: "556/QĐ-UBND", tenQd: "Đồ án Quy hoạch sử dụng đất đến năm 2030 huyện Hồng Dân", capQd: "Cấp huyện/quận", nguon: "Guland QHSDĐ 2030 (lớp dự phòng vì QHXD Bạc Liêu không có ngói dùng được)", file: "QHPK_BacLieu_HongDan_LocNinh_Ban01_20261227-1246", ocr: false }
+  kb: { id: "kb", ten: "Xã Khánh Bình", maMoi: "32110", moi: "Xã Khánh Bình", tinhMoi: "Cà Mau", cu: "Xã Khánh Bình", huyenCu: "Trần Văn Thời", tinhCu: "Cà Mau", ktt: 104.5, kttTxt: "104°30′", thua: true, qd: "1852/QĐ-UBND", tenQd: "Đồ án điều chỉnh Quy hoạch sử dụng đất đến năm 2030 của Huyện Trần Văn Thời, tỉnh Cà Mau", capQd: "Cấp huyện/quận", nguon: "Kho dữ liệu quy hoạch Gnhà", file: "QHPK_CaMau_TranVanThoi_KhanhBinh_Ban01_20261214-0925", ocr: true },
+  hv: { id: "hv", ten: "Xã Hàng Vịnh (cũ)", maMoi: "32191", moi: "Xã Năm Căn", tinhMoi: "Cà Mau", cu: "Xã Hàng Vịnh", huyenCu: "Năm Căn", tinhCu: "Cà Mau", ktt: 104.5, kttTxt: "104°30′", thua: true, qd: null, tenQd: null, capQd: null, nguon: "Kho dữ liệu quy hoạch Gnhà", file: "QHPK_CaMau_NamCan_HangVinh_Ban01_20261213-2127", ocr: true },
+  ln: { id: "ln", ten: "Xã Lộc Ninh (cũ)", maMoi: "31843", moi: "Xã Hồng Dân", tinhMoi: "Cà Mau", cu: "Xã Lộc Ninh", huyenCu: "Hồng Dân", tinhCu: "Bạc Liêu", ktt: 105.0, kttTxt: "105°00′", thua: false, qd: "556/QĐ-UBND", tenQd: "Đồ án Quy hoạch sử dụng đất đến năm 2030 huyện Hồng Dân", capQd: "Cấp huyện/quận", nguon: "Kho dữ liệu quy hoạch Gnhà", file: "QHPK_BacLieu_HongDan_LocNinh_Ban01_20261227-1246", ocr: false }
 };
 var CANH_BAO = { binh_thuong: "Bình thường", vung_trung_ngap: "Vùng trũng ngập", dat_doc: "Đất dốc" };
 var LUC = { LUC: "Đất trồng lúa", CLN: "Đất trồng cây lâu năm", NTS: "Đất nuôi trồng thủy sản", ONT: "Đất ở tại nông thôn", ODT: "Đất ở tại đô thị", DGT: "Đất giao thông", BHK: "Đất trồng cây hằng năm khác", SON: "Đất sông, ngòi, kênh, rạch, suối", DTL: "Đất thủy lợi", DGD: "Đất giáo dục", DNL: "Đất công trình năng lượng", TMD: "Đất thương mại, dịch vụ", NTD: "Đất nghĩa trang", DSH: "Đất sinh hoạt cộng đồng", TIN: "Đất tín ngưỡng", DYT: "Đất y tế", TSC: "Đất trụ sở cơ quan", SKC: "Đất cơ sở sản xuất phi nông nghiệp", CQP: "Đất quốc phòng", RSX: "Đất rừng sản xuất", DBV: "Đất bãi thải, xử lý chất thải", DCH: "Đất chợ", DVH: "Đất văn hóa", CAN: "Đất an ninh", DDT: "Đất di tích", TON: "Đất tôn giáo" };
@@ -221,10 +221,10 @@ function syncOldSelects() {
 function barsHtml(parts) {
   if (!parts.length) return '<p class="note">Thửa không chồng lên vùng QHPK nào trong bộ mẫu.</p>';
   var agg = {};
-  parts.forEach(function (x) { var k = (x.q.kh_web || "—") + "|" + (x.q.loai_dat || "Chưa có ký hiệu"); if (!agg[k]) agg[k] = { q: x.q, pct: 0 }; agg[k].pct += x.pct; });
+  parts.forEach(function (x) { var k = (x.q.kh_web || "—") + "|" + (x.q.loai_dat || "Đang cập nhật ký hiệu"); if (!agg[k]) agg[k] = { q: x.q, pct: 0 }; agg[k].pct += x.pct; });
   return '<div class="bars">' + Object.keys(agg).sort(function (a, b) { return agg[b].pct - agg[a].pct; }).map(function (k) {
     var a = agg[k], q = a.q, pct = Math.min(100, a.pct);
-    return '<div class="bar"><div class="t"><i style="background:' + esc(q.ma_mau || "#E5E7EB") + '"></i><span><b>' + esc(q.kh_web || "") + "</b>" + (q.kh_web ? " · " : "") + esc(q.loai_dat || "Chưa có ký hiệu") + '</span></div><b>' + fmt(pct) + '%</b><div class="p"><u style="width:' + pct + "%;background:" + esc(q.mau_hex_tt16 || "#EA580C") + '"></u></div></div>';
+    return '<div class="bar"><div class="t"><i style="background:' + esc(q.ma_mau || "#E5E7EB") + '"></i><span><b>' + esc(q.kh_web || "") + "</b>" + (q.kh_web ? " · " : "") + esc(q.loai_dat || "Đang cập nhật ký hiệu") + '</span></div><b>' + fmt(pct) + '%</b><div class="p"><u style="width:' + pct + "%;background:" + esc(q.mau_hex_tt16 || "#EA580C") + '"></u></div></div>';
   }).join("") + "</div>";
 }
 function demWarn(p) {
@@ -247,7 +247,7 @@ function resultHtml() {
     '<div class="kv">' +
     '<div class="c"><small>Diện tích thửa (theo ranh)</small><b>' + fmt(p.area_geom_m2) + ' m²</b></div>' +
     '<div class="c"><small>Loại đất hiện trạng</small><b>' + esc(p.land_use_code ? p.land_use_code + " · " + (LUC[p.land_use_code] || "") : "Chưa có") + '</b></div>' +
-    '<div class="c full"><small>Quy hoạch phân khu / SDĐ tại thửa (vùng chiếm nhiều nhất)</small><b>' + (top ? esc(top.kh_web ? top.kh_web + " · " + (top.loai_dat || "") : "Chưa có ký hiệu trên bản đồ quy hoạch") : "—") + '</b></div>' +
+    '<div class="c full"><small>Quy hoạch phân khu / SDĐ tại thửa (vùng chiếm nhiều nhất)</small><b>' + (top ? esc(top.kh_web ? top.kh_web + " · " + (top.loai_dat || "") : "Đang cập nhật ký hiệu trên bản đồ quy hoạch") : "—") + '</b></div>' +
     '<div class="c"><small>Ký hiệu TT16</small><b style="font-size:12.5px">' + esc(top && top.ma_tt16 ? top.ma_tt16 : "—") + '</b></div>' +
     '<div class="c"><small>Nhóm đất TT16</small><b style="font-size:13px">' + esc(top && top.nhom_dat_tt16 ? top.nhom_dat_tt16 : "—") + '</b></div>' +
     '<div class="c full"><small>Số Quyết định phê duyệt</small><b>' + esc(qdText(xa)) + '</b>' + (xa.tenQd ? '<div class="note">' + esc(xa.tenQd) + " · " + esc(xa.capQd) + "</div>" : "") + '</div>' +
@@ -276,7 +276,7 @@ function qhResultHtml() {
   return '<button type="button" class="back" data-act="back">‹ Quay lại tra cứu</button>' +
     '<div class="rhead"><h2>Vùng quy hoạch</h2><span class="badge o">QHPK</span></div>' +
     '<div class="addr"><div><span>2 cấp mới</span><b>' + esc((q.xa_moi || xa.moi) + ", tỉnh " + xa.tinhMoi) + '</b></div><div><span>3 cấp cũ</span><b>' + esc(adminOld(xa)) + '</b></div></div>' +
-    '<div class="kv"><div class="c full"><small>Loại đất quy hoạch</small><b>' + esc((q.kh_web || "—") + " · " + (q.loai_dat || "Chưa có ký hiệu")) + '</b></div>' +
+    '<div class="kv"><div class="c full"><small>Loại đất quy hoạch</small><b>' + esc((q.kh_web || "—") + " · " + (q.loai_dat || "Đang cập nhật ký hiệu")) + '</b></div>' +
     '<div class="c"><small>Diện tích vùng</small><b>' + fmt(q.dt_m2) + ' m²</b></div><div class="c"><small>Ký hiệu TT16</small><b style="font-size:12px">' + esc(q.ma_tt16 || "—") + '</b></div>' +
     '<div class="c full"><small>Số Quyết định</small><b>' + esc(qdText(xa)) + '</b></div>' +
     '<div class="c"><small>Cao độ DEM</small><b>' + fmt(q.cao_do_m, 2) + ' m</b></div><div class="c"><small>Cảnh báo</small><b style="font-size:13px">' + esc(CANH_BAO[q.canh_bao_dh] || "—") + '</b></div></div>' +
@@ -335,9 +335,9 @@ function setRailOn(k) { $$(".rail button").forEach(function (x) { x.classList.to
 function renderLegend() {
   var D = DATA[S.xa]; if (!D || !D.qh) return;
   var seen = {};
-  D.qh.forEach(function (o) { var k = (o.p.kh_web || "—") + "|" + (o.p.loai_dat || "Chưa có ký hiệu"); if (!seen[k]) seen[k] = { p: o.p, n: 0 }; seen[k].n++; });
-  $("#legendSrc").textContent = (S.tt16 ? "Màu theo Thông tư 16/2025/TT-BXD" : "Màu theo bản đồ quy hoạch (nguồn Guland)") + " · " + XA[S.xa].ten;
-  $("#legendBody").innerHTML = Object.keys(seen).sort(function (a, b) { return seen[b].n - seen[a].n; }).map(function (k) { var s = seen[k]; return '<div class="lg"><i style="background:' + esc(qhColor(s.p)) + '"></i>' + (s.p.kh_web ? '<b>' + esc(s.p.kh_web) + '</b> ' : '') + esc(s.p.loai_dat || "Chưa có ký hiệu") + "<small>" + fmt(s.n, 0) + " vùng</small></div>"; }).join("");
+  D.qh.forEach(function (o) { var k = (o.p.kh_web || "—") + "|" + (o.p.loai_dat || "Đang cập nhật ký hiệu"); if (!seen[k]) seen[k] = { p: o.p, n: 0 }; seen[k].n++; });
+  $("#legendSrc").textContent = (S.tt16 ? "Màu theo Thông tư 16/2025/TT-BXD" : "Màu theo bản đồ quy hoạch trong kho Gnhà") + " · " + XA[S.xa].ten;
+  $("#legendBody").innerHTML = Object.keys(seen).sort(function (a, b) { return seen[b].n - seen[a].n; }).map(function (k) { var s = seen[k]; return '<div class="lg"><i style="background:' + esc(qhColor(s.p)) + '"></i>' + (s.p.kh_web ? '<b>' + esc(s.p.kh_web) + '</b> ' : '') + esc(s.p.loai_dat || "Đang cập nhật ký hiệu") + "<small>" + fmt(s.n, 0) + " vùng</small></div>"; }).join("");
 }
 
 /* ---------- HUD ---------- */
@@ -380,7 +380,7 @@ function renderNation() {
       '<div class="sv-side"><h3>① Toàn quốc · ' + (S.mode === "moi" ? "34 tỉnh, thành mới" : "63 tỉnh, thành cũ") + '</h3><p class="note">Bấm vào tỉnh để xem. Bấm <b>Cà Mau</b>' + (S.mode === "cu" ? " hoặc <b>Bạc Liêu</b>" : " (mới, gồm Cà Mau + Bạc Liêu)") + " để xuống tầng ② xã &amp; QHPK.</p>" +
       '<div class="sv-list"><button type="button" data-prov="cm"><span>Cà Mau' + (S.mode === "moi" ? " (mới)" : "") + "<small>" + (S.mode === "moi" ? "Sáp nhập: " + esc(cm.sap) + " · 64 xã, phường mới" : "Tỉnh Cà Mau cũ") + '</small></span><span>›</span></button>' +
       (S.mode === "cu" ? '<button type="button" data-prov="cm"><span>Bạc Liêu<small>Tỉnh cũ · nay thuộc Cà Mau mới</small></span><span>›</span></button>' : "") + "</div>" +
-      '<p class="note" style="margin-top:10px">Ranh tỉnh lấy từ bộ địa giới công khai đã tải (gis.vn). Dữ liệu thửa &amp; QHPK thật hiện có ở 3 xã mẫu.</p></div></div>';
+      '<p class="note" style="margin-top:10px">Ranh tỉnh lấy từ bộ địa giới hành chính trong kho dữ liệu Gnhà. Dữ liệu thửa &amp; QHPK thật hiện có ở 3 xã mẫu.</p></div></div>';
   });
 }
 function renderCommune() {
@@ -446,12 +446,12 @@ function runOcrStep(n) {
 function reportHtml() {
   if (S.sel == null) return null;
   var id = S.xa, xa = XA[id], I = parcelInfo(id, S.sel), p = I.p;
-  var rows = I.parts.map(function (x) { return "<tr><td>" + esc(x.q.kh_web || "—") + "</td><td>" + esc(x.q.loai_dat || "Chưa có ký hiệu") + "</td><td>" + esc(x.q.ma_tt16 || "—") + "</td><td>" + fmt(x.pct) + "%</td></tr>"; }).join("");
+  var rows = I.parts.map(function (x) { return "<tr><td>" + esc(x.q.kh_web || "—") + "</td><td>" + esc(x.q.loai_dat || "Đang cập nhật ký hiệu") + "</td><td>" + esc(!x.q.ma_tt16 || x.q.ma_tt16 === "Đang cập nhật ký hiệu" ? "Đang cập nhật ký hiệu" : x.q.ma_tt16) + "</td><td>" + fmt(x.pct) + "%</td></tr>"; }).join("");
   return '<div class="mh noprint"><h3>Xem trước Báo cáo TTQH</h3><div style="display:flex;gap:8px"><button type="button" class="btn btn-o" onclick="window.print()" style="height:36px">In / Lưu PDF</button><button type="button" class="x" data-close="reportModal">×</button></div></div>' +
     '<div class="rp"><div style="display:flex;align-items:center;gap:10px"><img src="./assets/logo.webp" alt="Gnhà" style="height:30px"><b>CÔNG TY CỔ PHẦN GNHÀ</b></div>' +
     "<h2>BÁO CÁO THÔNG TIN QUY HOẠCH</h2><p class=\"sub\">Bản thiết kế · dữ liệu bộ đóng gói GNHA_TT16_V1 · " + esc(xa.file) + "</p>" +
     '<h4>1. Thông tin thửa đất</h4><table class="tt"><tr><th>Địa chỉ 2 cấp mới</th><td>' + esc(adminNew(xa, p)) + "</td></tr><tr><th>Địa chỉ 3 cấp cũ</th><td>" + esc(adminOld(xa)) + "</td></tr><tr><th>Số tờ / số thửa</th><td>Chưa gắn số tờ, số thửa</td></tr><tr><th>Diện tích theo ranh</th><td>" + fmt(p.area_geom_m2) + " m²</td></tr><tr><th>Loại đất hiện trạng</th><td>" + esc(p.land_use_code ? p.land_use_code + " · " + (LUC[p.land_use_code] || "") : "Chưa có") + "</td></tr><tr><th>Toạ độ tâm (WGS84)</th><td>" + I.c.lat.toFixed(6) + ", " + I.c.lng.toFixed(6) + "</td></tr><tr><th>Toạ độ tâm VN2000 (KTT " + xa.kttTxt + ")</th><td>X " + num(I.vn.x) + " · Y " + num(I.vn.y) + "</td></tr></table>" +
-    '<h4>2. Thông tin quy hoạch</h4><table class="tt"><tr><th>Số Quyết định</th><td>' + esc(qdText(xa)) + (xa.tenQd ? "<br>" + esc(xa.tenQd) + " · " + esc(xa.capQd) : "") + "</td></tr><tr><th>Nguồn lớp quy hoạch</th><td>" + esc(xa.nguon) + "</td></tr><tr><th>Lộ giới</th><td>Chưa có số liệu trong bộ đóng gói</td></tr></table>" +
+    '<h4>2. Thông tin quy hoạch</h4><table class="tt"><tr><th>Số Quyết định</th><td>' + esc(qdText(xa)) + (xa.tenQd ? "<br>" + esc(xa.tenQd) + " · " + esc(xa.capQd) : "") + "</td></tr><tr><th>Nguồn lớp quy hoạch</th><td>Kho dữ liệu quy hoạch Gnhà" + (xa.qd ? " — theo Quyết định " + esc(xa.qd) : "") + "</td></tr><tr><th>Lộ giới</th><td>Chưa có số liệu trong bộ đóng gói</td></tr></table>" +
     '<table class="tt" style="margin-top:8px"><tr><th>Ký hiệu</th><th>Loại đất quy hoạch</th><th>Mã TT16</th><th>Tỷ lệ</th></tr>' + rows + "</table>" +
     '<h4>3. Cao độ nền (DEM SRTM 30 m)</h4><table class="tt"><tr><th>Cao độ tại thửa</th><td>' + fmt(p.cao_do_m, 2) + " m</td></tr><tr><th>Thấp nhất – cao nhất</th><td>" + fmt(p.cao_do_min_m, 2) + " – " + fmt(p.cao_do_max_m, 2) + " m</td></tr><tr><th>Độ dốc</th><td>" + fmt(p.do_doc_pct, 2) + "%</td></tr><tr><th>Nhận định địa hình</th><td>" + esc(CANH_BAO[p.canh_bao_dh] || "—") + "</td></tr></table>" +
     '<h4>4. Định giá</h4><p>Chưa gắn giá từ Kho Bảng giá đất 63 tỉnh.</p>' +
