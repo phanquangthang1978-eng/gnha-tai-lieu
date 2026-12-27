@@ -389,7 +389,7 @@
     if (window.G3D) G3D.setMode("bando");
     var body = $("#panelBody"); if (!body) return;
     body.innerHTML = sampleBar() + '<button type="button" class="back" data-act="back">‹ Quay lại tra cứu</button><div class="rhead"><h2>Kết quả thông tin quy hoạch</h2><span class="badge o">Thửa 69 · Tờ 11</span></div>' +
-      '<div class="addr"><div><span>2 cấp mới</span><b>453KA/42 Đ. Lê Văn Sỹ, Nhiêu Lộc, Hồ Chí Minh</b></div><div><span>3 cấp cũ</span><b>Trường Sa, Phường 12, Quận 3</b></div><div><span>Số tờ / thửa</span><b>Tờ 11, Thửa 69 · 48,99 m²</b></div></div>' +
+      '<div class="addr"><div><span>2 cấp mới</span><b>1046/17 Trường Sa, phường Nhiêu Lộc, TP. Hồ Chí Minh</b></div><div><span>3 cấp cũ</span><b>453KA/42 Lê Văn Sỹ, Phường 12, Quận 3, TP. Hồ Chí Minh</b></div><div><span>Số tờ / thửa</span><b>Tờ 11, Thửa 69 · 48,99 m²</b></div></div>' +
       '<div class="lx-actions"><button type="button" class="lx-btn n" data-open3d="lvs">Quay 3D 360° thửa đất này</button><button type="button" class="lx-btn o" data-zalo="qd">Tải Quyết định phường/xã (PDF)</button></div>' +
       serviceBlock(svc) + logicBox();
     $("#panel").classList.remove("closed");
