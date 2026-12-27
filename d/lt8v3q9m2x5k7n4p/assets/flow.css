@@ -228,3 +228,52 @@
 }
 .vruler span{display:block;line-height:1.25;white-space:nowrap}
 .vruler{width:68px}
+/* Bộ giá trị miễn phí trên bản đồ */
+.freebtn{position:absolute;left:14px;bottom:58px;z-index:720;display:flex;align-items:center;gap:10px;border:0;border-radius:16px;padding:9px 14px 9px 10px;background:linear-gradient(135deg,#EA580C,#F97316);color:#fff;box-shadow:0 10px 24px -8px rgba(234,88,12,.75);text-align:left;max-width:330px}
+.freebtn .gi{flex:none;width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:19px}
+.freebtn b{display:block;font-size:14.5px;line-height:1.2}
+.freebtn small{display:block;font-size:11.5px;opacity:.95;margin-top:2px;line-height:1.3}
+.freebtn:hover{filter:brightness(1.05)}
+.freepanel{position:absolute;left:14px;bottom:58px;z-index:760;width:392px;max-width:calc(100% - 28px);max-height:calc(100% - 80px);background:#fff;border:1px solid var(--ln);border-radius:18px;box-shadow:0 24px 50px -18px rgba(15,23,42,.45);display:none;flex-direction:column;overflow:hidden}
+.freepanel.on{display:flex}
+.fp-head{padding:13px 14px 10px;background:linear-gradient(135deg,#0F2744,#1E3A5F);color:#fff;position:relative}
+.fp-head h3{margin:0 26px 3px 0;font-size:16.5px}
+.fp-head p{margin:0;font-size:12.5px;line-height:1.45;color:#DCE6F2}
+.fp-head .x{position:absolute;right:10px;top:9px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px}
+.fp-who{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 12px 6px}
+.fp-who button{border:1px solid var(--ln);background:#fff;border-radius:11px;padding:7px 8px;font-size:12.5px;font-weight:700;color:var(--tx);text-align:left;line-height:1.25}
+.fp-who button.on{border-color:#FDBA74;background:var(--ot);color:var(--od)}
+.fp-body{overflow:auto;padding:4px 12px 12px}
+.fp-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--ln);border-radius:13px;padding:9px 10px;margin-top:7px;background:#fff}
+.fp-item .ic2{flex:none;width:32px;height:32px;border-radius:9px;background:var(--sf);display:flex;align-items:center;justify-content:center;font-size:17px}
+.fp-item .tx{flex:1;min-width:0}
+.fp-item b{display:block;font-size:13.5px;line-height:1.3}
+.fp-item span{display:block;font-size:12px;color:var(--mu);line-height:1.4;margin-top:2px}
+.fp-item .kw{display:inline-block;margin-top:4px;font-size:10.5px;color:#1D4ED8;background:#EFF6FF;border-radius:6px;padding:1px 6px;font-weight:650}
+.fp-item button,.fp-item a{flex:none;align-self:center;height:30px;padding:0 10px;border-radius:999px;border:1px solid #FDBA74;background:#fff;color:var(--od);font-size:12px;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.fp-item button:hover{background:var(--ot)}
+.fp-foot{border-top:1px solid var(--ln);padding:9px 12px;font-size:12px;color:var(--tx);line-height:1.45;background:var(--sf)}
+.fp-foot .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fp-foot button{height:28px;border-radius:999px;border:1px solid var(--ln);background:#fff;font-size:12px;font-weight:700;padding:0 10px}
+.fp-foot button.o{background:var(--o);border-color:var(--o);color:#fff}
+@media (max-width:980px){
+  .freebtn{left:10px;bottom:10px;max-width:calc(100% - 70px);padding:7px 11px 7px 8px;z-index:720}
+  .freebtn b{font-size:13.5px}
+  .freepanel{left:0;right:0;bottom:0;width:100%;max-width:none;max-height:78%;border-radius:18px 18px 0 0}
+}
+.seo-free{max-width:1180px;margin:0 auto;padding:26px 18px 34px;color:var(--tx)}
+.seo-free h2{font-size:21px;margin:0 0 8px}
+.seo-free h3{font-size:15.5px;margin:0 0 6px}
+.seo-free p{font-size:14px;line-height:1.55;margin:0 0 10px}
+.seo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 18px}
+.seo-grid article{border:1px solid var(--ln);border-radius:14px;padding:13px 14px;background:#fff}
+.seo-grid article p{font-size:13px;color:var(--mu);margin:0}
+.seo-who{margin:6px 0 12px;padding-left:18px;font-size:13.5px;line-height:1.6}
+.seo-note{font-size:12.5px;color:var(--mu)}
+.fp-foot button{white-space:normal;height:auto;min-height:28px;padding:5px 10px;line-height:1.3}
+@media (max-width:980px){.seo-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.seo-grid{grid-template-columns:1fr}}
+@media (max-width:980px){
+  .freepanel{position:fixed;left:0;right:0;bottom:0;width:100%;max-width:none;height:72vh;max-height:72vh;z-index:1200}
+  .freepanel .fp-body{flex:1 1 auto;min-height:0}
+}

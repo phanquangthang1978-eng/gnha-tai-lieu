@@ -934,3 +934,91 @@ function addMainPins() {
 window.addEventListener("hashchange", route);
 route();
 })();
+
+/* ---------- Bộ giá trị miễn phí trên bản đồ ---------- */
+(function () {
+  var FREE = {
+    mua: { ten: "🏠 Người mua ở & Đầu tư", items: [
+      ["🗺️", "Kho bản đồ quy hoạch 63 tỉnh / 34 tỉnh mới", "Xem ranh phường/xã và lớp quy hoạch ngay trên bản đồ, nhận diện sớm đất vướng quy hoạch, mở đường, kẹt lộ giới.", "tra cứu quy hoạch", "parcel"],
+      ["📸", "Quét ảnh Sổ đỏ định vị đất (4 bước miễn phí)", "Chụp trang tọa độ Sổ đỏ là thấy ranh đất được vẽ lên bản đồ vệ tinh.", "định vị sổ đỏ trên bản đồ", "ocr"],
+      ["⛰️", "Độ cao nền đất & cảnh báo ngập úng / độ dốc", "Xem cao độ nền, vùng trũng dễ ngập và đồi dốc ngay trên nền ảnh vệ tinh.", "cao độ nền đất", "dem"],
+      ["🛰️", "Địa hình DEM 3D phủ ảnh vệ tinh thật", "Xoay 360°, đổi 3 chế độ xem: vệ tinh thật, vệ tinh + quy hoạch & ranh thửa, DEM + ngập/lún.", "bản đồ 3d địa hình", "3d"],
+      ["🔁", "Địa chỉ mới sau sáp nhập", "Xem song song địa chỉ 2 cấp mới và 3 cấp cũ ghi trên Sổ đỏ.", "sáp nhập tỉnh 34 tỉnh", "dvhc"],
+      ["🛰️", "So sánh hiện trạng thực tế & lớp quy hoạch", "Bật ảnh vệ tinh để đối chiếu nhà, đường hiện trạng với lớp quy hoạch.", "xem quy hoạch trên ảnh vệ tinh", "sat"]
+    ] },
+    moigioi: { ten: "🤝 Môi giới BĐS", items: [
+      ["🗺️", "Trả lời nhanh khách «đất này quy hoạch gì?»", "Mở thửa mẫu: ranh thửa, tỷ lệ từng loại đất quy hoạch và số Quyết định.", "tra cứu quy hoạch", "parcel"],
+      ["📜", "Kho Quyết định phê duyệt đồ án quy hoạch", "Dẫn được số Quyết định và năm ban hành gắn với phường/xã khi khách hỏi căn cứ.", "quyết định quy hoạch", "report"],
+      ["🏠", "Tin đăng có đủ thông tin GIS 3D", "Tin gắn thửa thật, có 3D vệ tinh, độ lún / ngập, quy hoạch và địa chỉ cũ – mới.", "tin đăng bất động sản", "tin"],
+      ["🔁", "Đổi địa chỉ 63 tỉnh cũ ↔ 34 tỉnh mới", "Đối chiếu địa chỉ cũ và mới khi soạn tin, hợp đồng.", "đổi địa chỉ sau sáp nhập", "dvhc"],
+      ["🌐", "Xem trước website tên miền riêng", "Gói Hội viên dành riêng cho môi giới: trang riêng + tin đăng BĐS 3D GIS.", "website môi giới bất động sản", "eco"],
+      ["💬", "Cộng đồng Zalo & kho tài liệu thực chiến", "Nhận file bản đồ quy hoạch, Quyết định đồ án, Bảng giá đất Nhà nước.", "bản đồ quy hoạch pdf", "zalo"]
+    ] },
+    chudat: { ten: "🏡 Chủ đất & Pháp lý", items: [
+      ["🔁", "Tra cứu & đổi địa chỉ 34 tỉnh mới ↔ 63 tỉnh cũ", "Địa chỉ trên Sổ đỏ nay thuộc phường/xã nào: khớp song song 2 cấp mới ↔ 3 cấp cũ.", "địa chỉ mới sau sáp nhập", "dvhc"],
+      ["📸", "Quét ảnh Sổ đỏ định vị vị trí đất", "Định vị đúng thửa từ Sổ đỏ để phát hiện nhầm lô, lệch ranh trước khi đặt cọc.", "tọa độ sổ đỏ", "ocr"],
+      ["📜", "Số Quyết định quy hoạch của khu đất", "Hiện số Quyết định thật trong kho; chưa có thì ghi rõ chưa có.", "quyết định phê duyệt quy hoạch", "report"],
+      ["💵", "Bảng giá đất hằng năm của Nhà nước", "Mốc giá chính thức để ước tính thuế, lệ phí trước bạ; khác với giá thị trường.", "bảng giá đất", "gia"],
+      ["📄", "Xem trước Báo cáo TTQH", "Báo cáo thông tin quy hoạch của thửa, in hoặc lưu PDF.", "báo cáo thông tin quy hoạch", "report"],
+      ["💬", "Nhận tài liệu qua Zalo cộng đồng", "Bản đồ quy hoạch, Quyết định đồ án, Bảng giá đất Nhà nước.", "bản đồ quy hoạch pdf", "zalo"]
+    ] },
+    kythuat: { ten: "📐 Kỹ thuật GIS & Thẩm định", items: [
+      ["📐", "Định vị & đổi hệ tọa độ Sổ đỏ VN2000 → Google Maps", "Nhập X, Y VN2000 theo kinh tuyến trục của tỉnh, xem ngay vị trí trên bản đồ vệ tinh.", "đổi tọa độ vn2000 sang google maps", "coord"],
+      ["📏", "Áp ranh Sổ đỏ kiểm tra đất & đo nhanh kích thước", "Đo cạnh, mặt tiền, diện tích để so với số ghi trên Sổ đỏ.", "đo diện tích đất trên bản đồ", "measure"],
+      ["🧭", "Kinh tuyến trục VN2000 theo tỉnh", "Cà Mau 104°30′, Bạc Liêu 105°00′, Lâm Đồng 107°45′ — dùng đúng để không lệch vị trí.", "kinh tuyến trục vn2000", "ktt"],
+      ["🏷️", "Ký hiệu loại đất theo Thông tư 16", "Bật màu chuẩn TT16/2025/TT-BXD và bảng ký hiệu loại đất.", "thông tư 16 ký hiệu quy hoạch", "tt16"],
+      ["⛰️", "Cao độ DEM 30 m, độ dốc & vùng trũng", "Xem cao độ, độ dốc, vùng trũng trên nền vệ tinh và khối 3D.", "dem cao độ địa hình", "dem"],
+      ["🗂️", "Kho bản đồ quy hoạch để đối chiếu", "Mở kho bản đồ quy hoạch 63 tỉnh / 34 tỉnh mới.", "dữ liệu quy hoạch gis", "kho"]
+    ] }
+  };
+  var who = "mua";
+  function rail(k) { var b = document.querySelector('[data-rail="' + k + '"]'); if (b) b.click(); }
+  function act(a) {
+    var panel = document.getElementById("freepanel");
+    if (window.innerWidth <= 980 && a !== "zalo") panel.classList.remove("on"), document.getElementById("freebtn").style.display = "";
+    if (a === "parcel") { if (window.GNHA) GNHA.goXa("kb", 3, true).then(function () { GNHA.selectParcel("kb", 3473); }); }
+    else if (a === "ocr") rail("ocr");
+    else if (a === "dem") { rail("dem"); var t = document.getElementById("tDem"); if (t && !t.classList.contains("on")) t.click(); }
+    else if (a === "dvhc") rail("dvhc");
+    else if (a === "measure") rail("kt");
+    else if (a === "gia") rail("nn");
+    else if (a === "kho") rail("kho");
+    else if (a === "sat") { var sb = document.querySelector('[data-base="vetinh"]'); if (sb && !sb.classList.contains("on")) sb.click(); }
+    else if (a === "coord") { rail("qh"); if (window.GNHA) { GNHA.S.view = "search"; GNHA.S.tab = "toado"; } var tb = document.querySelector('[data-tab="toado"]'); if (tb) tb.click(); }
+    else if (a === "3d") { location.hash = "#tin/kb"; }
+    else if (a === "tin") { location.hash = "#tin"; }
+    else if (a === "eco") { location.hash = "#he-sinh-thai"; }
+    else if (a === "guide") { rail("qh"); var g = document.querySelector("[data-guide]"); if (g) g.click(); }
+    else if (a === "report") { if (window.GNHA) GNHA.goXa("kb", 3, true).then(function () { GNHA.selectParcel("kb", 3473); var h = GNHA.reportHtml(); if (h) { document.getElementById("reportBox").innerHTML = h; document.getElementById("reportModal").classList.add("on"); } }); }
+    else if (a === "zalo") window.open("https://zalo.me/g/unnppt225", "_blank", "noopener");
+    else if (a === "ktt") { var box = document.getElementById("infoBox"); box.innerHTML = '<div class="mh"><h3>Kinh tuyến trục VN2000 theo tỉnh</h3><button type="button" class="x" data-close="infoModal">×</button></div><p style="font-size:13.5px;line-height:1.55">Mỗi tỉnh có kinh tuyến trục riêng. Nhập sai kinh tuyến thì thửa bị lệch vị trí trên bản đồ.</p><table class="parts"><tr><th>Tỉnh</th><th>Kinh tuyến trục</th><th>Dùng trong mẫu</th></tr><tr><td>Cà Mau (cũ và mới)</td><td>104°30′</td><td>Khánh Bình, Hàng Vịnh</td></tr><tr><td>Bạc Liêu (cũ)</td><td>105°00′</td><td>Lộc Ninh</td></tr><tr><td>Lâm Đồng</td><td>107°45′</td><td>Đồi dốc Đà Lạt</td></tr></table><p class="note2">Nguồn: bộ kinh tuyến trục VN2000 gis.vn đã lưu trong kho Gnhà, theo Quyết định 05/2007/QĐ-BTNMT.</p>'; document.getElementById("infoModal").classList.add("on"); }
+    else if (a === "tt16") { var c = document.getElementById("lyTt16"); if (c && !c.checked) { c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); } var lg = document.getElementById("tLegend"); if (lg) lg.click(); if (window.GNHA) GNHA.toast("Đã bật màu ký hiệu theo Thông tư 16"); }
+  }
+  function render() {
+    var p = document.getElementById("freepanel");
+    var g = FREE[who];
+    p.querySelector(".fp-who").innerHTML = Object.keys(FREE).map(function (k) { return '<button type="button" data-who="' + k + '" class="' + (k === who ? "on" : "") + '">' + FREE[k].ten + "</button>"; }).join("");
+    p.querySelector(".fp-body").innerHTML = g.items.map(function (it) {
+      var btn = it[4] === "zalo" ? '<a href="https://zalo.me/g/unnppt225" target="_blank" rel="noopener">Mở Zalo</a>' : '<button type="button" data-free="' + it[4] + '">Dùng ngay</button>';
+      return '<div class="fp-item"><div class="ic2">' + it[0] + '</div><div class="tx"><b>' + it[1] + '</b><span>' + it[2] + '</span><span class="kw">' + it[3] + '</span></div>' + btn + "</div>";
+    }).join("");
+  }
+  function init() {
+    var mw = document.getElementById("mapwrap");
+    if (!mw || document.getElementById("freebtn")) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "freebtn"; b.id = "freebtn";
+    b.innerHTML = '<span class="gi">🎁</span><span><b>Nhận miễn phí ngay</b><small>10 giá trị miễn phí theo 4 nhóm: quy hoạch, địa chỉ cũ – mới, cao độ, 3D vệ tinh</small></span>';
+    var p = document.createElement("div");
+    p.className = "freepanel"; p.id = "freepanel";
+    p.innerHTML = '<div class="fp-head"><button type="button" class="x" id="freeclose" aria-label="Đóng">×</button><h3>Bộ giá trị miễn phí Gnhà</h3><p>Chọn anh/chị là ai để thấy ngay thứ dùng được liền trên bản đồ. Miễn phí để xem nhanh; cần kết luận chắc chắn mới dùng gói tra cứu.</p></div><div class="fp-who"></div><div class="fp-body"></div><div class="fp-foot">Cần kết luận chắc để đặt cọc, công chứng, vay vốn?<div class="row"><button type="button" class="o" data-flow="hs">Gói Tra cứu chuyên sâu (từ 99.000 đ/lượt)</button><button type="button" data-flow="hs">Hội viên Môi giới: trang riêng + tin 3D</button></div></div>';
+    mw.appendChild(b); mw.appendChild(p);
+    b.onclick = function () { p.classList.add("on"); b.style.display = "none"; render(); };
+    p.querySelector("#freeclose").onclick = function () { p.classList.remove("on"); b.style.display = ""; };
+    p.addEventListener("click", function (e) {
+      var w = e.target.closest("[data-who]"); if (w) { who = w.dataset.who; render(); return; }
+      var f = e.target.closest("[data-free]"); if (f) { act(f.dataset.free); if (window.innerWidth > 980 && ["3d", "tin", "eco"].indexOf(f.dataset.free) < 0) { /* keep panel */ } }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
