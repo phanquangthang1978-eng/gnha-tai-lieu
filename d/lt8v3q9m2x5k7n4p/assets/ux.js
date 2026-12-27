@@ -116,9 +116,16 @@
     var rb = e.target.closest(".rail [data-rail]");
     if (rb) {
       var k = rb.dataset.rail;
+      if (k !== "d3") {
+        var vt = $("#viewTin"), vh = $("#viewHs"), ve = $("#viewEco");
+        if ((vt && vt.classList.contains("on")) || (vh && vh.classList.contains("on")) || (ve && ve.classList.contains("on"))) {
+          var bd = $('.flowbar [data-flow="bando"]'); if (bd) bd.click();
+          $("#panel").classList.remove("closed");
+        }
+      }
       if (k === "thue" || k === "xd" || k === "nc" || k === "gia" || k === "nn") {
         e.preventDefault(); e.stopImmediatePropagation();
-        if ($("#viewTin") && $("#viewTin").classList.contains("on")) { var bd = $('.flowbar [data-flow="bando"]'); }
+        
         openSvc(k); return;
       }
       if (k === "d3") {
