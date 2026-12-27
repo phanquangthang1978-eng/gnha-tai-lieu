@@ -141,3 +141,7 @@
 .rp table.tt:has(th:nth-child(4)) th:nth-child(3),.rp table.tt:has(th:nth-child(4)) td:nth-child(3){width:32%;word-break:break-all}
 .rp table.tt:has(th:nth-child(4)) th:nth-child(4),.rp table.tt:has(th:nth-child(4)) td:nth-child(4){width:14%;white-space:nowrap;text-align:right}
 #reportModal .box{width:min(860px,100%)}
+.lx-v3{overflow:hidden}
+.lx-v3 canvas#v3{height:100%!important;width:100%!important}
+.lx-ctl,.lx-sims,.lx-prof{position:relative;z-index:2;background:#fff}
+.lx-modes3d{position:absolute!important;left:10px;right:10px;bottom:8px;padding:0;background:transparent;z-index:3}
