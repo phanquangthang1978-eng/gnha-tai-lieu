@@ -179,7 +179,7 @@
     if (go) { e.preventDefault(); e.stopImmediatePropagation(); act(go.dataset.m2go); return; }
     if (e.target.closest("[data-m2hotro]")) { e.preventDefault(); e.stopImmediatePropagation(); toast("Hỗ trợ trực tuyến Gnhà · Hotline 1900 58 88 57"); return; }
     var it = e.target.closest("[data-m2]");
-    if (it) { e.preventDefault(); e.stopImmediatePropagation(); detail = { g: it.dataset.m2g, k: it.dataset.m2 }; render(open); return; }
+    if (it) { e.preventDefault(); e.stopImmediatePropagation(); act(it.dataset.m2); return; } /* v4: mở thẳng dịch vụ trong 1 click */
     if (open && !e.target.closest("#menu2") && !e.target.closest("#collapse")) close();
   }, true);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) { if (detail) { detail = null; render(open, true); } else close(); } });
