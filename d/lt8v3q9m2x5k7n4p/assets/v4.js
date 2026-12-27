@@ -138,6 +138,8 @@
     else if (six) six.remove();
 
     b.classList.toggle("v4-locked", !paid);
+    // bỏ khối 6 dịch vụ mẫu Lê Văn Sỹ lặp lại (đã có trong v4six); với thửa khác khối này còn mang số liệu của thửa mẫu
+    $$(".svc", deep).forEach(function (x) { x.style.display = "none"; });
 
     // hỏi đăng bán cuối kết quả
     var sell = $("#v4sell");

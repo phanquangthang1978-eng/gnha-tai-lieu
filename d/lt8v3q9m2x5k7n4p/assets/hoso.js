@@ -227,7 +227,7 @@
     if (lvsMap && !tinOn) {
       if (!ov) {
         ov = document.createElement("div"); ov.id = "lvsMapOv";
-        ov.innerHTML = '<img src="./data/qh_levansy_goc.jpg" alt="Bản đồ quy hoạch Gnhà · Thửa 69, Tờ 11">' +
+        ov.innerHTML = '<img src="./data/qh_levansy_clean.jpg" alt="Bản đồ quy hoạch Gnhà · Thửa 69, Tờ 11">' +
           '<div class="lvs-tag">Bản đồ quy hoạch Gnhà · Thửa 69, Tờ 11</div>';
         host.appendChild(ov);
       }
