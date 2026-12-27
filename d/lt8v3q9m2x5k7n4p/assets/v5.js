@@ -270,7 +270,7 @@
   document.addEventListener("focusin", function (e) { if (e.target.id === "v5q") suggest(); });
 
   function tick() {
-    try { ensureOverlay(); renderPop(); actionBar(); tidy(); shrinkButtons(); header(); mobLabels(); if ($("#freepanel.on")) renderFree(); } catch (err) { if (window.console) console.warn("v5", err); }
+    try { ensureOverlay(); renderPop(); actionBar(); tidy(); shrinkButtons(); header(); mobLabels(); /* v7: giữ thẻ Bộ giá trị bản c349e68 */ } catch (err) { if (window.console) console.warn("v5", err); }
   }
   function boot() {
     setInterval(tick, 400);

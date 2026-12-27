@@ -483,17 +483,18 @@ function render3D(cv, Ls, opt) {
       var facesH = [];
       for (var i = 0; i < bot.length; i++) { var j = (i + 1) % bot.length; facesH.push({ i: i, j: j, d: (bot[i][2] + bot[j][2]) / 2 }); }
       facesH.sort(function (a, b) { return b.d - a.d; });
-      var wallA = ["#F8FAFC", "#E2E8F0", "#F1F5F9", "#CBD5E1"];
+      var wallA = Ls.id === "lvs" ? ["#F6CFC4", "#E9B5A8", "#FBE3DB", "#E3AA9C"] : ["#F8FAFC", "#E2E8F0", "#F1F5F9", "#CBD5E1"];
       facesH.forEach(function (fc, k) {
         ctx.beginPath();
         ctx.moveTo(bot[fc.i][0], bot[fc.i][1]); ctx.lineTo(bot[fc.j][0], bot[fc.j][1]); ctx.lineTo(top[fc.j][0], top[fc.j][1]); ctx.lineTo(top[fc.i][0], top[fc.i][1]); ctx.closePath();
         ctx.fillStyle = wallA[fc.i % wallA.length]; ctx.fill();
         ctx.strokeStyle = "#475569"; ctx.lineWidth = opt.thumb ? 0.6 : 1.1; ctx.stroke();
         if (!opt.thumb && floors > 6) {
-          ctx.strokeStyle = "rgba(37,99,235,.55)"; ctx.lineWidth = 1;
-          for (var fl = 1; fl < 3; fl++) {
-            var yy1 = bot[fc.i][1] + (top[fc.i][1] - bot[fc.i][1]) * fl / 3;
-            var yy2 = bot[fc.j][1] + (top[fc.j][1] - bot[fc.j][1]) * fl / 3;
+          var nf = Ls.id === "lvs" ? 4 : 3;
+          ctx.strokeStyle = Ls.id === "lvs" ? "rgba(30,41,59,.75)" : "rgba(37,99,235,.55)"; ctx.lineWidth = Ls.id === "lvs" ? 1.6 : 1;
+          for (var fl = 1; fl < nf; fl++) {
+            var yy1 = bot[fc.i][1] + (top[fc.i][1] - bot[fc.i][1]) * fl / nf;
+            var yy2 = bot[fc.j][1] + (top[fc.j][1] - bot[fc.j][1]) * fl / nf;
             ctx.beginPath(); ctx.moveTo(bot[fc.i][0], yy1); ctx.lineTo(bot[fc.j][0], yy2); ctx.stroke();
           }
         }
