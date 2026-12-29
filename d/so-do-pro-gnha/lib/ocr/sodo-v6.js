@@ -7,6 +7,8 @@ const V4 = window.GNHA_V4 || {};
 
 /* ---------- icon nét đơn giản ---------- */
 const P = {
+  goc: '<circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
+  kq: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M9 12h6M9 16h6"/>',
   doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>',
   canh: '<path d="M4 6l9-2 7 6-3 10-11-1z"/><circle cx="4" cy="6" r="1.4"/><circle cx="20" cy="10" r="1.4"/><circle cx="6" cy="19" r="1.4"/>',
   tim: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
@@ -193,12 +195,12 @@ function setMini(on, title){
   if (title) $('#v6MiniTitle').textContent = title;
 }
 const TABS = {
-  so: [['tai', 'Tải sổ', '📄'], ['goc', 'Chấm góc', '✏️'], ['bando', 'Bản đồ', '🗺️'], ['kq', 'Kết quả', '📋'], ['xuat', 'Xuất file', '📤']],
-  map: [['tim', 'Tìm thửa', '🔎'], ['bando', 'Bản đồ', '🗺️'], ['kq', 'Kết quả', '📋'], ['xuat', 'Xuất file', '📤']],
-  kq: [['bando', 'Bản đồ', '🗺️'], ['kq', 'Kết quả', '📋'], ['qh', 'Quy hoạch', '🧭'], ['xuat', 'Xuất file', '📤']]
+  so: [['tai', 'Tải sổ', 'doc'], ['goc', 'Chấm góc', 'goc'], ['bando', 'Bản đồ', 'bando'], ['kq', 'Kết quả', 'kq'], ['xuat', 'Xuất file', 'xuat']],
+  map: [['tim', 'Tìm thửa', 'tim'], ['bando', 'Bản đồ', 'bando'], ['kq', 'Kết quả', 'kq'], ['xuat', 'Xuất file', 'xuat']],
+  kq: [['bando', 'Bản đồ', 'bando'], ['kq', 'Kết quả', 'kq'], ['qh', 'Quy hoạch', 'qh'], ['xuat', 'Xuất file', 'xuat']]
 };
 function renderMiniTabs(kind){
-  mtabs.innerHTML = (TABS[kind] || TABS.so).map(t => '<button type="button" data-mtab="' + t[0] + '"><span class="b">' + t[2] + '</span>' + t[1] + '</button>').join('');
+  mtabs.innerHTML = (TABS[kind] || TABS.so).map(t => '<button type="button" data-mtab="' + t[0] + '"><span class="b">' + icon(t[2], 'currentColor').replace('width="28" height="28"', 'width="24" height="24"') + '</span>' + t[1] + '</button>').join('');
 }
 function mob(m){ if (window.innerWidth <= 900 && G.showMobile) G.showMobile(m); }
 function scrollToEl(sel){ const e = $(sel); if (e && e.offsetParent !== null) { const y = e.getBoundingClientRect().top + window.scrollY - 64; window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); return true; } return false; }
@@ -257,6 +259,34 @@ function openTool(id, fromNav){
       if (id === 'pdf-tham-dinh' && hasParcel()) { const b = $('#v5ExpInline [data-v5exp="pdf"]'); }
     }, 400);
   }
+}
+function highlightExport(){
+  const x = $('#v5ExpInline'); if (!x) return;
+  x.classList.add('v6hot'); x.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  setTimeout(() => x.classList.remove('v6hot'), 4000);
+}
+function showParcelOnMap(f){
+  const p = f.p; let ring = (p.rings && p.rings[0]) || [];
+  if (ring.length > 3 && ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1]) ring = ring.slice(0, -1);
+  if (ring.length >= 3) {
+    const pts = ring.map(ll => { const v = G.fromWGS(ll[1], ll[0]); return { x: v.x, y: v.y, z: '', gc: 'VN2000' }; });
+    G.S.pts = pts; G.S.origin = pts.map(q => ({ ...q })); G.S.movedN = G.S.movedE = 0;
+    G.S.name = 'Thửa ' + p.thua + ' tờ ' + p.to + ' – ' + f.ten;
+    G.refresh(false);
+  }
+  const ns = $('#sdpNoSo'); if (ns) ns.classList.remove('on');
+  [300, 800, 1500].forEach(ms => setTimeout(() => { mob('map'); const pl = document.querySelector('#v4Place'); if (pl) pl.classList.remove('on'); }, ms));
+  [400, 1000, 1800].forEach(ms => setTimeout(() => { const mw = document.querySelector('#mapwrap'); if (mw) { const r = mw.getBoundingClientRect(); window.scrollTo({ top: Math.max(0, r.top + window.scrollY - 64), behavior: 'smooth' }); } }, ms));
+  const fly = () => {
+    try {
+      G.map.invalidateSize();
+      const lls = G.S.pts.map(q => { const w = G.toWGS(q); return [w[1], w[0]]; });
+      if (lls.length >= 3) G.map.flyToBounds(L.latLngBounds(lls).pad(0.8), { duration: 1.4, maxZoom: 19 });
+      else G.map.flyTo(L.latLngBounds(p.rings[0]).getCenter(), 18, { duration: 1.4 });
+    } catch(e){}
+  };
+  [350, 900, 1600].forEach(ms => setTimeout(fly, ms));
+  setTimeout(() => G.toast && G.toast('Thửa ' + p.thua + ' tờ ' + p.to + ' – ' + f.ten + ' · ' + Number(p.dt).toLocaleString('vi-VN') + ' m²'), 500);
 }
 function hasParcel(){ return G.S.pts && G.S.pts.filter(p => isFinite(p.x) && isFinite(p.y)).length >= 3; }
 function needParcel(msg){ G.toast && G.toast(msg); mob('data'); const t = $('.tabs button[data-t="ocr"]'); if (t) t.click(); }
@@ -346,10 +376,13 @@ document.addEventListener('click', e => {
     if (V4.setRole) V4.setRole(k);
     $$('.v6goal').forEach(b => b.classList.toggle('on', b.dataset.goal === k));
     const rb = $('#v4Role'); if (rb) rb.classList.remove('on');
-    const map = { moigioi: 'dang-tin-3d', canbo: 'xuat-file', nganhang: 'pdf-tham-dinh', muaban: 'dinh-quy-hoach' };
-    // sau khi chọn mục tiêu, đưa tới nhóm phù hợp trên trang chủ
-    const grp = { moigioi: 'moi-gioi', canbo: 'toa-do-xuat', nganhang: 'ngan-hang', muaban: 'quy-hoach' }[k];
-    const c = $('#v6g-' + grp); if (c) home.scrollTo({ top: c.offsetTop - 150, behavior: 'smooth' });
+    const map = { moigioi: 'dang-tin-3d', canbo: 'co-so-toa-do', nganhang: 'pdf-tham-dinh', muaban: 'dinh-quy-hoach' };
+    // chọn mục tiêu: mở thẳng công cụ chính của mục tiêu đó
+    if (map[k]) {
+      go({ s: 'tool', tool: map[k] });
+      if (k === 'canbo') setTimeout(() => highlightExport(), 700);
+      if (k === 'nganhang') setTimeout(() => { const x = $('#v5ExpInline [data-v5exp="pdf"]'); if (x) { x.classList.add('v6hot'); x.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, 700);
+    }
     return;
   }
   const chip = e.target.closest && e.target.closest('[data-chip]');
@@ -426,12 +459,7 @@ async function lookupParcel(q){
     box.querySelectorAll('[data-found]').forEach(b => b.onclick = () => {
       const x = f[+b.dataset.found];
       go({ s: 'tool', tool: 'khong-co-so' });
-      setTimeout(() => {
-        try {
-          const d = x.p; // parcel rings in sample
-          G.toast('Đã tìm thấy thửa ' + d.thua + ' tờ ' + d.to);
-        } catch(e){}
-      }, 300);
+      showParcelOnMap(x);
     });
   } catch(e) { box.textContent = 'Chưa tra được thửa.'; }
 }
