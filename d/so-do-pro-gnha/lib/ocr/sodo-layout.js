@@ -86,7 +86,7 @@ feat.innerHTML = '<div class="box"><div style="display:flex;justify-content:spac
   '<button type="button" class="btn sdpGuideBtn" data-video="video/hd_toado.mp4" data-title="Có sổ, có tọa độ">▶ Có sổ, có tọa độ</button>' +
   '<button type="button" class="btn sdpGuideBtn" data-video="video/hd_socu.mp4" data-title="Sổ cũ chỉ có cạnh">▶ Sổ cũ chỉ có cạnh</button>' +
   '<button type="button" class="btn sdpGuideBtn" data-video="video/hd_khongso.mp4" data-title="Không có sổ">▶ Không có sổ</button>' +
-  '<button type="button" class="btn sdpGuideBtn" data-video="video/hd_vetay.mp4" data-title="Sơ đồ vẽ tay / trích đo">▶ Sơ đồ vẽ tay</button></div></div></div>';
+  '<button type="button" class="btn sdpGuideBtn" data-video="video/hd_vetay.mp4" data-title="Sơ đồ vẽ tay / trích đo">▶ Sơ đồ vẽ tay</button><button type="button" class="btn sdpGuideBtn" data-video="video/hd_xuat.mp4" data-title="Xuất file">▶ Xuất file</button></div></div></div>';
 document.body.appendChild(feat);
 document.getElementById('sdpFeatBtn').onclick = () => feat.classList.add('on');
 document.getElementById('sdpFeatClose').onclick = () => feat.classList.remove('on');
