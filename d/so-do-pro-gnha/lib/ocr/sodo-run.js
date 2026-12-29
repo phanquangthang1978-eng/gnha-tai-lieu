@@ -301,6 +301,7 @@ async function processFiles(files, hooks){
   }
   const allText = texts.join('\n');
   const info = parseInfo(allText);
+  info.ocrText = allText.slice(0, 6000);
   const coordPts = findCoords(allText);
 
   prog(58, 'Đang tìm bảng chiều dài cạnh và sơ đồ thửa…');

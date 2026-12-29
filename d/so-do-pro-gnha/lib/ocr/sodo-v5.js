@@ -281,19 +281,52 @@ function shpVN2000(){
 function geojson(){ const b = $('#exGeo'); if (b) b.click(); }
 function kml(){ const b = $('#exKml'); if (b) b.click(); }
 function dxf(){ const b = $('#exDxf'); if (b) b.click(); }
-function pdf(){
+function loadScriptV6(src){ return new Promise((res, rej) => { if (document.querySelector('script[src="' + src + '"]')) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+async function pdf(){
   const res = $('#v4Result'); if (!res) return;
-  const w = window.open('', '_blank');
-  const clone = res.cloneNode(true);
-  clone.querySelectorAll('button,input,.v5exp,#v5GoalCta').forEach(x => x.remove());
-  const html = '<html><head><meta charset="utf-8"><title>Báo cáo thửa – Gnhà Sổ đỏ Pro</title><style>body{font-family:Arial,sans-serif;font-size:14px;padding:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:4px}.kv{display:grid;grid-template-columns:220px 1fr}.big{font-weight:700;font-size:18px;padding:8px;border:1px solid #999;margin:6px 0}</style></head><body><h2>Gnhà Sổ đỏ Pro – Báo cáo thửa</h2>' + clone.innerHTML + '</body></html>';
-  if (!w) {
-    // trình duyệt chặn cửa sổ: tải file HTML báo cáo
-    dl(base() + '_bao_cao.html', html, 'text/html');
-    G.toast('Đã tải file báo cáo. Mở file rồi chọn In → Lưu PDF.');
-    return;
+  G.toast('Đang tạo file PDF…');
+  try {
+    await loadScriptV6('lib/html2canvas.min.js');
+    await loadScriptV6('lib/jspdf.umd.min.js');
+    const clone = res.cloneNode(true);
+    clone.querySelectorAll('button,input,select,.v5exp,#v5GoalCta').forEach(x => x.remove());
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;left:-10000px;top:0;width:760px;background:#fff;padding:24px;font-family:Arial,sans-serif;color:#1d2b3a';
+    box.innerHTML = '<h2 style="color:#0f2a4a;margin:0 0 10px">Gnhà Sổ đỏ Pro – Báo cáo thửa</h2>';
+    clone.style.display = 'block';
+    box.appendChild(clone);
+    const foot = document.createElement('div');
+    foot.style.cssText = 'margin-top:12px;color:#5d6b7a;font-size:13px';
+    foot.textContent = 'Ngày lập: ' + new Date().toLocaleDateString('vi-VN') + ' · Gnhà';
+    box.appendChild(foot);
+    document.body.appendChild(box);
+    const canvas = await html2canvas(box, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+    box.remove();
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const pw = 210, ph = 297, m = 8;
+    const iw = pw - 2 * m;
+    const ih = canvas.height * iw / canvas.width;
+    const pageH = ph - 2 * m;
+    let y = 0, page = 0;
+    while (y < ih - 0.5) {
+      if (page > 0) doc.addPage();
+      // cắt theo trang
+      const sliceH = Math.min(pageH, ih - y);
+      const sc = document.createElement('canvas');
+      sc.width = canvas.width;
+      sc.height = Math.round(sliceH * canvas.width / iw);
+      sc.getContext('2d').drawImage(canvas, 0, Math.round(y * canvas.width / iw), canvas.width, sc.height, 0, 0, canvas.width, sc.height);
+      doc.addImage(sc.toDataURL('image/jpeg', 0.92), 'JPEG', m, m, iw, sliceH);
+      y += pageH; page++;
+    }
+    const blob = doc.output('blob');
+    dl(base() + '_bao_cao.pdf', blob, 'application/pdf');
+    G.toast('Đã tải file PDF báo cáo.');
+  } catch (e) {
+    console.warn(e);
+    G.toast('Chưa tạo được PDF: ' + (e && e.message || e));
   }
-  w.document.write(html); w.document.close(); setTimeout(() => { try { w.print(); } catch(e){} }, 500);
 }
 function share(is3d){
   window.__v4Share3D = !!is3d;
@@ -375,16 +408,17 @@ if ($('#v4Result')) resObs.observe($('#v4Result'), { childList: true, attributes
 
 /* ================= QHPK ================= */
 const TT16 = null;
+const QHPK_BASE = (window.GNHA_QHPK_BASE || 'https://phanquangthang1978-eng.github.io/gnha-qhpk-tiles/');
 let qhIndex = null;
 async function loadIndex(){
   if (qhIndex) return qhIndex;
-  try { qhIndex = await fetch('data/qhpk16/index.json').then(r => r.ok ? r.json() : []); } catch(e) { qhIndex = []; }
+  try { qhIndex = await fetch(QHPK_BASE + 'index.json').then(r => r.ok ? r.json() : []); } catch(e) { qhIndex = []; }
   return qhIndex;
 }
 const tileCache = {};
 async function tile(t, key){
   const id = t + '/' + key;
-  if (!(id in tileCache)) tileCache[id] = fetch('data/qhpk16/' + t + '/' + key + '.json.gz').then(async r => { if (!r.ok) return null; const buf = await r.arrayBuffer(); const u = new Uint8Array(buf); if (u[0] === 0x1f && u[1] === 0x8b) { const ds = new DecompressionStream('gzip'); const out = await new Response(new Blob([buf]).stream().pipeThrough(ds)).text(); return JSON.parse(out); } return JSON.parse(new TextDecoder().decode(u)); }).catch(() => null);
+  if (!(id in tileCache)) tileCache[id] = fetch(QHPK_BASE + t + '/' + key + '.json.gz').then(async r => { if (!r.ok) return null; const buf = await r.arrayBuffer(); const u = new Uint8Array(buf); if (u[0] === 0x1f && u[1] === 0x8b) { const ds = new DecompressionStream('gzip'); const out = await new Response(new Blob([buf]).stream().pipeThrough(ds)).text(); return JSON.parse(out); } return JSON.parse(new TextDecoder().decode(u)); }).catch(() => null);
   return tileCache[id];
 }
 function inRing(pt, ring){
@@ -440,14 +474,54 @@ function tableHtml(title, rows, Ap, qd, answer){
   return h;
 }
 const PLAN_OK = /^(ODT|ONT|DGT|DHT|SON|MNC|DTL|CLN|LUC|LUK|BHK|HNK|NTS|RSX|RPH|RDD|NKH|CAN|TIN|TON|SKC|SKK|TSC|DTS|CQP|CAN)$/;
-function answerHtml(rows){
-  // "dính quy hoạch" = có đất quy hoạch không phải đất ở / đất hiện trạng nông nghiệp? Dùng: phần diện tích thuộc đất giao thông, hạ tầng, công trình công cộng, cây xanh, dự án.
-  const dinh = rows.filter(r => /giao thông|hạ tầng|công cộng|cây xanh|giáo dục|y tế|dự án|thương mại|dịch vụ|công nghiệp|nghĩa trang|an ninh|quốc phòng|thủy lợi|văn hóa|thể dục|chợ/i.test(r.ten));
-  const yes = dinh.length > 0;
-  const pct = dinh.reduce((s, r) => s + r.a, 0) / rows.reduce((s, r) => s + r.a, 0) * 100;
-  return '<div class="v5ans ' + (yes ? 'yes' : 'no') + '">Thửa có dính quy hoạch? <b>' + (yes ? 'CÓ' : 'KHÔNG') + '</b>' +
-    (yes ? '<small>Có ' + fmt(pct, 1) + '% diện tích thuộc: ' + dinh.map(r => esc(r.ten)).join(', ') + '.</small>' : '<small>Không thấy phần đất giao thông, hạ tầng hay công trình công cộng trên thửa.</small>') + '</div>';
+function soMucDich(){
+  try { const v = sessionStorage.getItem('gnha_sdp_mucdich'); if (v) return v; } catch(e){}
+  const ui = window.GNHA_SDP_UI; const t = ui && ui.st && ui.st.res && ui.st.res.info && ui.st.res.info.ocrText;
+  if (!t) return '';
+  const m = String(t).match(/M[ụu]\s*c\s*[đd][íi]ch\s*s[ửu]\s*d[ụu]ng\s*[:.]?\s*([^\n.;]{3,80})/i);
+  return m ? m[1].trim() : '';
 }
+function nhomDat(s){
+  s = String(s || '').toLowerCase();
+  if (/giao thông|đường/.test(s)) return 'giao thông';
+  if (/ở tại|đất ở|nhà ở|thổ cư|\bont\b|\bodt\b|\bnno\b/.test(s)) return 'đất ở';
+  if (/lúa|\bluc\b|\bluk\b/.test(s)) return 'đất trồng lúa';
+  if (/cây lâu năm|\bcln\b|vườn/.test(s)) return 'đất trồng cây lâu năm';
+  if (/cây hằng năm|hàng năm|\bbhk\b|\bhnk\b/.test(s)) return 'đất trồng cây hằng năm';
+  if (/nuôi trồng|thủy sản|thuỷ sản|\bnts\b/.test(s)) return 'đất nuôi trồng thủy sản';
+  if (/rừng/.test(s)) return 'đất rừng';
+  if (/nông nghiệp/.test(s)) return 'đất nông nghiệp';
+  if (/thương mại|dịch vụ|\btmd\b/.test(s)) return 'đất thương mại dịch vụ';
+  if (/sản xuất|công nghiệp|\bskc\b|\bskk\b/.test(s)) return 'đất sản xuất';
+  return '';
+}
+const HA_TANG = /giao thông|đường|hạ tầng|công cộng|cây xanh|giáo dục|trường|y tế|văn hóa|thể dục|chợ|công viên|nghĩa trang|an ninh|quốc phòng|thủy lợi|bãi đỗ|đầu mối/i;
+function answerHtml(rows){
+  const total = rows.reduce((s, r) => s + r.a, 0) || 1;
+  const md = soMucDich();
+  const nhomSo = nhomDat(md);
+  const parts = [];
+  rows.forEach(r => {
+    const ht = HA_TANG.test(r.ten) || /^(DGT|DHT|DTL)$/.test(r.k);
+    const nhom = nhomDat(r.ten + ' ' + r.k);
+    const khac = !!(nhomSo && nhom && nhom !== nhomSo && !(nhomSo === 'đất nông nghiệp' && /^đất (trồng|nuôi)/.test(nhom)));
+    if (ht || khac) parts.push({ r, ly: ht ? 'đất giao thông / hạ tầng / công trình công cộng' : 'khác mục đích trên sổ (' + nhomSo + ')' });
+  });
+  const yes = parts.length > 0;
+  let h = '<div class="v5ans ' + (yes ? 'yes' : 'no') + '">Thửa có dính quy hoạch? <b>' + (yes ? 'CÓ' : 'KHÔNG') + '</b>';
+  if (yes) h += '<small>' + parts.map(p => esc(p.r.ten) + ': ' + fmt(p.r.a, 1) + ' m² (' + fmt(p.r.a / total * 100, 1) + '%) – ' + p.ly).join('<br>') + '</small>';
+  else h += '<small>Không có phần đất giao thông, hạ tầng, công trình công cộng' + (nhomSo ? ', và không có phần khác mục đích trên sổ' : '') + '.</small>';
+  h += '<small>Mục đích sử dụng trên sổ: ' + (md ? '<b>' + esc(md) + '</b>' : '<i>chưa đọc được</i>') + '<label style="display:block;margin-top:4px;font-weight:400">Chọn hoặc sửa mục đích trên sổ: <select id="v6MucDich" style="font-size:15px"><option value="">-- chọn --</option>' + ['Đất ở', 'Đất trồng lúa', 'Đất trồng cây lâu năm', 'Đất trồng cây hằng năm', 'Đất nuôi trồng thủy sản', 'Đất nông nghiệp', 'Đất thương mại dịch vụ', 'Đất sản xuất'].map(x => '<option' + (md === x ? ' selected' : '') + '>' + x + '</option>').join('') + '</select></label></small>';
+  if (!nhomSo) h += '<small>Chưa biết mục đích trên sổ nên chỉ xét phần giao thông, hạ tầng, công trình công cộng. Chọn mục đích để xét thêm phần khác mục đích.</small>';
+  h += '</div>';
+  return h;
+}
+document.addEventListener('change', e => {
+  if (e.target && e.target.id === 'v6MucDich') {
+    try { sessionStorage.setItem('gnha_sdp_mucdich', e.target.value); } catch(x){}
+    const b = $('#v4QHbody'); if (b) b.dataset.v5sig = '';
+  }
+});
 let ldData = null;
 async function sampleLD(){
   if (ldData) return ldData;
