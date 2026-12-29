@@ -478,7 +478,12 @@ function calc(){
     cls = 'warn'; html += '<br>Chưa có diện tích trên sổ để so sánh. Hãy nhập vào ô «Diện tích ghi trên sổ».';
   }
   if (note) { cls = 'warn'; html += '<br>⚠' + esc(note) + ' <button type="button" class="btn pri" id="sdpFixArea" style="font-size:1em;padding:8px 14px">Dùng ' + num(areaSo / 10) + ' m²</button>'; }
-  if (P.length !== L.length) html += '<br>Lưu ý: số góc đã bấm (' + P.length + ') khác số cạnh trong bảng (' + L.length + ').';
+  if (P.length !== L.length) {
+    const ok = areaSo && Math.abs((A - areaSo) / areaSo) <= 0.05;
+    html += ok
+      ? '<br>ℹ Bảng trên sổ có ' + L.length + ' cạnh (gồm cả thửa bên cạnh vẽ chung sơ đồ), thửa này có ' + P.length + ' góc. Diện tích đã khớp nên kết quả dùng được.'
+      : '<br>Lưu ý: số góc đã bấm (' + P.length + ') khác số cạnh trong bảng (' + L.length + '). Nếu sơ đồ vẽ chung nhiều thửa, hãy bỏ tick «Dùng» ở các cạnh không thuộc thửa này.';
+  }
   out.classList.add(cls);
   out.innerHTML = html;
   drawPreview(P, s);
