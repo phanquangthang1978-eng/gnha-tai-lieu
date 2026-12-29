@@ -399,17 +399,22 @@ const CELL = 0.01;
 async function qh16For(ll){
   const idx = await loadIndex();
   const c = ll[0];
-  const hit = idx.find(p => c[0] >= p.bbox[0] && c[0] <= p.bbox[2] && c[1] >= p.bbox[1] && c[1] <= p.bbox[3]);
-  if (!hit) return null;
+  const hits = idx.filter(p => c[0] >= p.bbox[0] && c[0] <= p.bbox[2] && c[1] >= p.bbox[1] && c[1] <= p.bbox[3]);
+  if (!hits.length) return null;
   const lngs = ll.map(p => p[0]), lats = ll.map(p => p[1]);
+  for (const hit of hits) {
   const feats = []; const seen = new Set();
+
   for (let x = Math.floor(Math.min(...lngs) / CELL); x <= Math.floor(Math.max(...lngs) / CELL); x++)
     for (let y = Math.floor(Math.min(...lats) / CELL); y <= Math.floor(Math.max(...lats) / CELL); y++) {
       const t = await tile(hit.dir, x + '_' + y);
       if (!t) continue;
       t.f.forEach(f => { if (seen.has(f.id)) return; seen.add(f.id); feats.push(f); });
     }
-  return { ten: hit.ten, feats, qd: hit.qd || '' };
+  if (feats.length) return { ten: hit.ten, feats, qd: hit.qd || '' };
+  }
+  return null;
+
 }
 function polysOf(geom){ return geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : []; }
 function cleanRows(rows, Ap){
@@ -551,7 +556,7 @@ async function fixQH(){
     if (role() === 'muaban' && !$('#v5GoalCta')) body.insertAdjacentHTML('afterend', '<div id="v5GoalCta" class="v5cta"><b>🏠 Kết quả cho người mua bán</b><div>Câu trả lời ở trên. Có thể lưu lại bằng PDF báo cáo.</div><button type="button" class="btn" data-v5exp="pdf">📄 Lưu PDF kết quả</button></div>');
   } finally { qhBusy = false; }
 }
-setInterval(() => { fixQH(); decorateResult(); adaptJourney(); renderCrumb(); }, 700);
+setInterval(() => { for (const f of [fixQH, decorateResult, adaptJourney, renderCrumb]) { try { const q = f(); if (q && q.catch) q.catch(e => console.warn('v5', f.name, e)); } catch(e) { console.warn('v5', f.name, e && e.stack); } } }, 700);
 
 /* ================= Popup đọc file lỗi ================= */
 function fixPop(){
