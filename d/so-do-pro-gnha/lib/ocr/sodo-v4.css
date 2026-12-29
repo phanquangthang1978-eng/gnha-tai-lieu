@@ -127,3 +127,13 @@ body.v4sat .leaflet-container{background:#2f3b2a}
 body{padding-bottom:110px!important}
 #sdpBox, #left, #app{scroll-padding-bottom:120px}
 button, input, .btn{scroll-margin-bottom:120px;scroll-margin-top:90px}
+
+.v4multi{position:relative;width:220px;height:150px;margin:8px auto;transform:skewY(-12deg)}
+.v4multi .pc{position:absolute;left:60px;width:100px;border:3px solid #c0392b;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0f2a4a}
+.v4multi .a{top:0;height:95px;background:#fde2e2}
+.v4multi .b{top:95px;height:55px;background:#eeeeee;border-top:none;animation:v4nb 2.4s ease-in-out infinite}
+.v4multi .nb{position:absolute;bottom:-22px;font-size:12px;color:#555;font-weight:400;white-space:nowrap}
+.v4multi .cut{position:absolute;left:50px;top:92px;width:120px;border-top:4px dashed #1a7f37;animation:v4cut 2.4s ease-in-out infinite}
+.v4multi .v4hand{position:absolute;left:170px;top:70px}
+@keyframes v4nb{0%,30%{opacity:1}60%,100%{opacity:.25}}
+@keyframes v4cut{0%{top:140px;opacity:0}40%,100%{top:92px;opacity:1}}

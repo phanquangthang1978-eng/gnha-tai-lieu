@@ -468,12 +468,32 @@ $('#sdpResume').onclick = () => {
   } else toast('Hãy tải lại file sổ đó, máy sẽ giữ lại các góc đã bấm nếu đúng sổ.');
 };
 
-$('#nsTim').onclick = () => {
+$('#nsTim').onclick = async () => {
   const to = $('#nsTo').value.trim(), thua = $('#nsThua').value.trim(), xa = $('#nsXa').value.trim();
-  if (!to || !thua) { $('#nsTimKq').textContent = 'Hãy nhập cả số tờ và số thửa.'; return; }
-  $('#nsTimKq').innerHTML = 'Chưa tìm được thửa ' + esc(thua) + ', tờ ' + esc(to) + (xa ? ', ' + esc(xa) : '') + ': trang <b>sẽ nối dữ liệu Gnhà</b> (dữ liệu thửa đất chưa có trên trang này). Trong lúc chờ, anh/chị dùng Cách B để đến vị trí và khoanh thửa trên ảnh vệ tinh.';
-  setNext('dùng Cách B để đến vị trí thửa, rồi khoanh thửa trên ảnh vệ tinh.');
+  const kq = $('#nsTimKq');
+  if (!to || !thua) { kq.textContent = 'Hãy nhập cả số tờ và số thửa.'; return; }
+  kq.textContent = 'Đang tìm…';
+  // Dùng cùng cách tra như ô tìm trong bảng «Đặt vị trí».
+  let found = [];
+  try { if (window.GNHA_V4 && GNHA_V4.findThua) found = await GNHA_V4.findThua(+to, +thua, xa); } catch (e) {}
+  if (!found.length) {
+    kq.innerHTML = 'Chưa tìm được thửa ' + esc(thua) + ', tờ ' + esc(to) + (xa ? ', ' + esc(xa) : '') + ' trong dữ liệu Gnhà hiện có. Anh/chị dùng Cách B để đến vị trí và khoanh thửa trên ảnh vệ tinh.';
+    setNext('dùng Cách B để đến vị trí thửa, rồi khoanh thửa trên ảnh vệ tinh.');
+    return;
+  }
+  kq.innerHTML = 'Tìm thấy ' + found.length + ' thửa. Bấm vào thửa đúng để đưa bản đồ tới đó.' + found.slice(0, 12).map((f, i) => '<div style="margin-top:6px"><button type="button" class="btn" data-ns="' + i + '">Thửa ' + f.p.thua + ' tờ ' + f.p.to + ' · ' + Number(f.p.dt).toLocaleString('vi-VN') + ' m² · ' + esc(f.ten) + '</button></div>').join('');
+  kq._found = found;
 };
+$('#nsTimKq').addEventListener('click', e => {
+  const b = e.target.closest('button[data-ns]'); if (!b) return;
+  const f = $('#nsTimKq')._found[+b.dataset.ns];
+  const c = L.latLngBounds(f.p.rings[0]).getCenter();
+  $('#sdpNoSo').classList.remove('on');
+  home.classList.remove('on');
+  if (window.innerWidth <= 900 && G.showMobile) G.showMobile('map');
+  G.map.flyTo(c, 18, { duration: 1.2 });
+  setNext('bản đồ đã tới thửa ' + f.p.thua + ' tờ ' + f.p.to + '. Bấm «Khoanh vùng tay» rồi bấm từng góc thửa trên ảnh vệ tinh.');
+});
 
 function parseLatLng(s){
   s = String(s || '');

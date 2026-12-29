@@ -99,7 +99,17 @@ function uiState(){
   const panelOpen = $('#sdpPanel') && $('#sdpPanel').classList.contains('on');
   return { st, panelOpen };
 }
+// Lần đầu vào trang, bản đồ đang hiện thửa mẫu: chưa tính là người dùng đã làm bước nào.
+let userActed = /sdp=/.test(location.hash);
+function markActed(){ if (!userActed) { userActed = true; setTimeout(renderJourney, 50); } }
+['#fileAnh', '#sdpSketchFile', '#sdpHomeFile'].forEach(sel => { const el = $(sel); if (el) el.addEventListener('change', () => { if (el.files && el.files.length) markActed(); }); });
+document.addEventListener('drop', () => setTimeout(() => { const ui = window.GNHA_SDP_UI; if (ui && ui.st && ((ui.st.files && ui.st.files.length) || ui.st.res)) markActed(); }, 300), true);
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-mau], #sdpSample, #btnXongKhoanh');
+  if (b) markActed();
+}, true);
 function currentStep(){
+  if (!userActed) return 'doc';
   const { st, panelOpen } = uiState();
   const read = !!(st && st.res) || (parcelOnMap() && !isLocal());
   if (!read && !parcelOnMap()) return 'doc';
@@ -204,6 +214,7 @@ const POP = {
   bang: ['Không thấy bảng tọa độ hay bảng cạnh', 'Máy chưa tìm thấy bảng số trên sổ. Anh/chị kiểm tra đã tải đủ các trang có bảng chưa, hoặc nhập tay chiều dài cạnh.', 'canh'],
   goc: ['Số góc chưa đúng', 'Các góc đã bấm chưa đủ hoặc chưa đi vòng quanh thửa. Anh/chị bấm lại từng góc theo một chiều, hết vòng thì dừng.', 'goc'],
   lech: ['Diện tích lệch quá 5% so với sổ', 'Hình vừa dựng chưa khớp diện tích trên sổ. Nếu sơ đồ vẽ chung nhiều thửa (bảng cạnh nhiều hơn số góc của thửa), anh/chị bỏ tick «Dùng» ở những cạnh không thuộc thửa này trong bảng cạnh bên phải, rồi bấm lại «Tính hình thửa & diện tích». Sau đó kiểm tra lại các góc đã bấm: chỉ bấm các góc của đúng thửa này, đi theo vòng quanh thửa.', 'goc'],
+  nhieu: ['Sơ đồ vẽ chung cả thửa bên cạnh', 'Hình vừa bấm có cả thửa bên cạnh nên diện tích lớn hơn sổ. Sơ đồ không có đường chia giữa hai thửa. Anh/chị bấm lại chỉ các góc của thửa này, gồm cả các góc nằm trên cạnh ngoài nơi ranh chung với thửa bên cạnh gặp cạnh ngoài. Hoặc bấm «Cắt theo diện tích sổ» để máy đề xuất hình cắt, rồi xem và xác nhận.', 'goc'],
   thapphan: ['Diện tích có thể bị mất dấu thập phân', 'Số diện tích đọc được có vẻ lớn gấp 10 lần. Anh/chị kiểm tra ô «Diện tích ghi trên sổ» và sửa nếu thiếu dấu phẩy.', 'canh'],
   vitri: ['Thửa chưa được đặt vào vị trí thật', 'Hình đang ở tọa độ tạm. Anh/chị tìm xã hoặc số thửa, rồi kéo hình vào đúng thửa trên ảnh vệ tinh.', 'vitri'],
   qh: ['Khu vực này Gnhà đang cập nhật quy hoạch', 'Chỗ này chưa có dữ liệu quy hoạch. Kết quả diện tích và tọa độ vẫn dùng được.', 'qh'],
@@ -255,7 +266,16 @@ const resBox = $('#sdpRes');
 if (resBox) new MutationObserver(() => {
   const t = resBox.innerText || '';
   if (resBox.classList.contains('on')) {
-    if (/Lệch quá 5%/.test(t)) showPop('lech');
+    const shm = window.GNHA_SDP_SHAPE;
+    if (shm && shm.multi && /Lệch quá/.test(t)) {
+      showPop('nhieu');
+      if (popKind === 'nhieu') {
+        $('#v4PopAnim').innerHTML = '<div class="v4multi"><div class="pc a">509</div><div class="pc b">508<div class="nb">thửa bên cạnh</div></div><div class="cut"></div><div class="v4hand">👆</div></div>';
+        if (!$('#v4PopCut')) { const bc = document.createElement('button'); bc.type = 'button'; bc.className = 'btn pri'; bc.id = 'v4PopCut'; bc.textContent = '✂ Cắt theo diện tích sổ'; bc.onclick = () => { pop.classList.remove('on'); const x = $('#sdpCutArea'); if (x) { x.scrollIntoView({ behavior: 'smooth', block: 'center' }); x.click(); } }; $('#v4PopRetry').before(bc); }
+        $('#v4PopCut').style.display = '';
+      }
+    } else if (/Lệch quá 5%/.test(t)) showPop('lech');
+    if (popKind !== 'nhieu' && $('#v4PopCut')) $('#v4PopCut').style.display = 'none';
     if (/Cần bấm ít nhất 3 góc/.test(t)) showPop('goc');
     checkDecimal();
   }
@@ -1163,5 +1183,13 @@ function fitParcelNow(){
   };
 })();
 
-window.GNHA_V4 = { open3D, showPop, renderResult, openPlace, currentStep };
+async function findThua(to, thua, xa){
+  const found = [];
+  for (const k of ['hoi_cu', 'long_dien']) {
+    const d = await loadSampleData(k);
+    d.parcels.forEach(p => { if (p.thua === thua && (to == null || isNaN(to) || p.to === to) && (!xa || norm(d.ten).includes(norm(xa)))) found.push({ k, p, ten: d.ten }); });
+  }
+  return found;
+}
+window.GNHA_V4 = { findThua, open3D, showPop, renderResult, openPlace, currentStep };
 })();

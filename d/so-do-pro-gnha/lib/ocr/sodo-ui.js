@@ -471,6 +471,65 @@ function untwistClicks(){
   st.clicks = Q; drawSketch();
   return true;
 }
+
+// Đề xuất cắt: dời cạnh chia song song dọc cạnh dài cho tới khi diện tích phần giữ lại bằng diện tích trên sổ.
+function clipHalf(P, A, B, keepLeft){
+  const side = p => (B[0] - A[0]) * (p[1] - A[1]) - (B[1] - A[1]) * (p[0] - A[0]);
+  const inside = p => keepLeft ? side(p) >= -1e-9 : side(p) <= 1e-9;
+  const inter = (p, q) => { const sp = side(p), sq = side(q); const t = sp / (sp - sq); return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; };
+  const out = [];
+  for (let i = 0; i < P.length; i++) {
+    const p = P[i], q = P[(i + 1) % P.length];
+    if (inside(p)) out.push(p);
+    if (inside(p) !== inside(q)) out.push(inter(p, q));
+  }
+  return out;
+}
+function cutAt(P, e, t){
+  // e: chỉ số cạnh đầu mút; cắt bằng đường song song với cạnh e, đi từ cạnh e về phía cạnh đối diện.
+  const n = P.length, a = P[e], b = P[(e + 1) % n];
+  const o = P[(e + 2) % n], q = P[(e + 3) % n];
+  // hướng từ cạnh e tới cạnh đối diện
+  const A = [a[0] + (q[0] - a[0]) * t, a[1] + (q[1] - a[1]) * t];
+  const B = [b[0] + (o[0] - b[0]) * t, b[1] + (o[1] - b[1]) * t];
+  const keepLeft = ((B[0] - A[0]) * (a[1] - A[1]) - (B[1] - A[1]) * (a[0] - A[0])) >= 0;
+  return clipHalf(P, A, B, keepLeft);
+}
+function suggestCut(){
+  const sh = st.shape; if (!sh) return;
+  const P = sh.P, s = sh.s, target = parseNum($('#sdpAreaSo').value);
+  const box = $('#sdpCutBox');
+  if (P.length !== 4) { box.innerHTML = '<div class="hint">Chỉ đề xuất cắt được khi hình đã bấm có 4 góc. Anh/chị bấm lại đúng các góc của thửa này.</div>'; return; }
+  const E = edgePx(P);
+  // hai cạnh đầu mút là hai cạnh đối diện ngắn hơn
+  const ends = (E[0] + E[2] <= E[1] + E[3]) ? [0, 2] : [1, 3];
+  // giữ phần phía trên sơ đồ (phía nhãn thửa thường nằm trên)
+  const midY = e => (P[e][1] + P[(e + 1) % 4][1]) / 2;
+  ends.sort((x, y) => midY(x) - midY(y));
+  const e = ends[0];
+  let lo = 0.01, hi = 0.99;
+  for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; if (polyAreaPx(cutAt(P, e, m)) * s * s < target) lo = m; else hi = m; }
+  const t = (lo + hi) / 2;
+  const Q = cutAt(P, e, t).map(p => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10]);
+  const Aq = polyAreaPx(Q) * s * s;
+  st.cutSuggest = { Q, s };
+  box.innerHTML = '<div style="margin-top:8px;padding:8px;border:2px dashed #d4a017;border-radius:8px;background:#fffbea"><b>Đề xuất (cần anh/chị xác nhận):</b> cắt bớt phần thửa bên cạnh, giữ phần phía trên. Diện tích đề xuất: <b>' + num(Aq) + ' m²</b>, diện tích trên sổ: <b>' + num(target) + ' m²</b>.<br>Hãy xem hình nét đứt trên sơ đồ. Nếu đúng thửa thì bấm «Dùng hình đề xuất», nếu không thì bấm lại đúng các góc của thửa này.<br><button type="button" class="btn pri" id="sdpCutOk">✔ Dùng hình đề xuất</button> <button type="button" class="btn" id="sdpCutNo">Không dùng</button></div>';
+  drawSketch();
+  const cv = $('#sdpSketch'), c = cv.getContext('2d');
+  c.save(); c.strokeStyle = '#1a7f37'; c.lineWidth = Math.max(3, cv.width / 250); c.setLineDash([12, 8]);
+  c.beginPath(); Q.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.stroke(); c.restore();
+  $('#sdpCutOk').onclick = () => {
+    st.clicks = st.cutSuggest.Q.map(p => p.slice()); st.cutSuggest = null;
+    st.shape = { P: st.clicks.map(p => p.slice()), s, A: polyAreaPx(st.clicks) * s * s };
+    drawSketch();
+    const A2 = st.shape.A, d = (A2 - target) / target * 100;
+    $('#sdpRes').innerHTML = 'Đã dùng hình đề xuất. Diện tích: <b>' + num(A2) + ' m²</b> · Diện tích trên sổ: <b>' + num(target) + ' m²</b> · Lệch: <b>' + (d > 0 ? '+' : '') + num(d) + '%</b>' + (Math.abs(d) <= 5 ? ' ✔ Khớp trong 5%.' : '');
+    $('#sdpRes').className = 'sdpRes on ' + (Math.abs(d) <= 5 ? 'ok' : 'warn');
+    window.GNHA_SDP_SHAPE = { area: A2, scale: s, n: st.clicks.length, areaSo: target, multi: false };
+    drawPreview(st.clicks, s);
+  };
+  $('#sdpCutNo').onclick = () => { st.cutSuggest = null; box.innerHTML = ''; drawSketch(); };
+}
 function calc(){
   const untwisted = untwistClicks();
   const P = st.clicks;
@@ -489,10 +548,11 @@ function calc(){
   const areaRef = parseNum($('#sdpAreaSo').value);
   if (!U.subset && areaRef > 0 && E.length !== L.length && L.length >= 15 && L.length > 3 * E.length) {
     const A0 = polyAreaPx(P);
-    const refs = [areaRef, areaRef / 10];
+    const refs = [areaRef];
     const errOf = t => { let e0 = 0; for (const e of E) { let rel = Infinity; for (const l of L) rel = Math.min(rel, Math.abs(e * t - l) / Math.max(l, 0.5)); e0 += Math.min(rel, 0.3); } return e0 / E.length; };
     const cands = [s];
     for (const e of E) for (const l of L) { if (e > 3 && l >= 3) { const t = l / e; if (t > 0.002 && t < 5) cands.push(t); } }
+    for (const e of E) for (const l of consecSums(L, 4)) { if (e > 3 && l >= 3) { const t = l / e; if (t > 0.002 && t < 5) cands.push(t); } }
     const eBest = Math.min(...cands.map(errOf));
     let pick = s, pickD = Math.min(...refs.map(a => Math.abs(A0 * s * s - a) / a));
     for (const t of cands) {
@@ -500,7 +560,21 @@ function calc(){
       const d = Math.min(...refs.map(a => Math.abs(A0 * t * t - a) / a));
       if (d < pickD - 1e-6) { pickD = d; pick = t; }
     }
-    s = pick;
+    // Chỉ đổi tỷ lệ khi tỷ lệ ban đầu cho diện tích lệch quá 15% so với sổ. Nếu tỷ lệ ban đầu đã gần đúng (vd bấm đúng dải thửa 509) thì giữ nguyên.
+    if (Math.min(...refs.map(a => Math.abs(A0 * s * s - a) / a)) > 0.15) s = pick;
+    // Thửa 509 bấm đúng dải thửa: cạnh dài của dải không có trong bảng nên tỷ lệ bị chọn sai.
+    // Nếu tỷ lệ hiện tại vẫn lệch quá 15%, thử tỷ lệ suy từ cạnh ngắn (cạnh đầu mút) khớp với một cạnh trong bảng;
+    // nếu tỷ lệ đó cho diện tích khớp sổ trong 5% thì dùng.
+    if (E.length === 4 && Math.abs(A0 * s * s - areaRef) / areaRef > 0.15) {
+      const eMin = Math.min(...E);
+      let bestT = null, bestD = 0.05;
+      for (const l of L) {
+        if (l < 3) continue;
+        const t = l / eMin, d = Math.abs(A0 * t * t - areaRef) / areaRef;
+        if (d < bestD) { bestD = d; bestT = t; }
+      }
+      if (bestT) s = bestT;
+    }
   }
   const A = polyAreaPx(P) * s * s;
   const per = E.reduce((a, b) => a + b, 0) * s;
@@ -534,6 +608,13 @@ function calc(){
   $('#sdpToMap').style.display = '';
   $('#sdpMapHint').style.display = '';
   window.GNHA_SDP_SHAPE = { area: A, scale: s, n: P.length, method: f.method, areaSo };
+  // Sơ đồ vẽ chung nhiều thửa, không có đường chia: hình bấm gồm cả thửa bên cạnh.
+  window.GNHA_SDP_SHAPE.multi = !!(areaSo && Math.abs(A - areaSo) / areaSo > 0.15 && L.length > P.length && A > areaSo);
+  window.GNHA_SDP_SHAPE.nEdges = L.length;
+  if (window.GNHA_SDP_SHAPE.multi) {
+    out.innerHTML += '<br><button type="button" class="btn pri" id="sdpCutArea" style="font-size:1em;padding:8px 14px;margin-top:6px">✂ Cắt theo diện tích sổ</button><div id="sdpCutBox"></div>';
+    $('#sdpCutArea').onclick = suggestCut;
+  }
   const fix = $('#sdpFixArea');
   if (fix) fix.onclick = () => { $('#sdpAreaSo').value = String(Math.round(areaSo / 10 * 10) / 10).replace('.', ','); calc(); };
 }
