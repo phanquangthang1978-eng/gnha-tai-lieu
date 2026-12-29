@@ -57,10 +57,10 @@ home.innerHTML = [
 '<div class="sdpHomeTop"><h1>Gnhà Sổ đỏ Pro</h1><div><button class="btn sdpBig" id="sdpFont">Chữ to hơn</button></div></div>',
 '<div class="sdpAsk">Anh/chị đang có gì trong tay? Bấm vào một ô bên dưới:</div>',
 '<div class="sdpCards">',
-'<button class="sdpCard" data-mode="toado"><b>1. Có sổ, có tọa độ</b><span>Sổ có bảng ghi các số dài (tọa độ) ở góc thửa. Tải file lên, máy tự vẽ thửa.</span></button>',
-'<button class="sdpCard" data-mode="canh"><b>2. Sổ cũ chỉ có cạnh</b><span>Sổ không có tọa độ, chỉ có sơ đồ thửa và bảng «Chiều dài (m)». Tải file lên, rồi bấm các góc thửa trên sơ đồ.</span></button>',
-'<button class="sdpCard" data-mode="khongso"><b>3. Không có sổ</b><span>Tìm theo số tờ, số thửa, hoặc tìm địa chỉ / dán link bản đồ, rồi khoanh thửa trên ảnh vệ tinh.</span></button>',
-'<button class="sdpCard" data-mode="vetay"><b>4. Sơ đồ vẽ tay / trích đo</b><span>Chụp ảnh sơ đồ vẽ tay hoặc bản trích đo. Bấm các góc và nhập chiều dài cạnh.</span></button>',
+'<button class="sdpCard" data-mode="toado"><b>1. Có sổ, có tọa độ</b><span>Sổ có bảng tọa độ các góc.</span></button>',
+'<button class="sdpCard" data-mode="canh"><b>2. Sổ cũ chỉ có cạnh</b><span>Sổ chỉ có sơ đồ và chiều dài cạnh.</span></button>',
+'<button class="sdpCard" data-mode="khongso"><b>3. Không có sổ</b><span>Tìm theo số tờ, số thửa hoặc địa chỉ.</span></button>',
+'<button class="sdpCard" data-mode="vetay"><b>4. Sơ đồ vẽ tay / trích đo</b><span>Ảnh sơ đồ vẽ tay, bấm góc và nhập cạnh.</span></button>',
 '</div>',
 '<div class="sdpCards" style="margin-top:14px">',
 '<label class="sdpCard drop" id="sdpHomeDrop"><b>Hoặc thả file vào đây</b><span>Thả file PDF hoặc ảnh Sổ đỏ vào ô này. Máy tự nhận biết loại sổ. Bấm vào ô để chọn file.</span><input type="file" id="sdpHomeFile" accept="application/pdf,image/*,.pdf" multiple hidden></label>',
@@ -90,7 +90,7 @@ document.body.appendChild(home);
 
 const nextBar = document.createElement('div');
 nextBar.id = 'sdpNext';
-nextBar.innerHTML = '<span id="sdpNextTxt">Bước tiếp theo: chọn loại hồ sơ.</span><button class="btn sm" id="sdpHomeBtn">Màn hình đầu</button><button class="btn sm" id="sdpFont2">Chữ to hơn</button>';
+nextBar.innerHTML = '<span id="sdpNextTxt">Bước tiếp theo: chọn loại hồ sơ.</span><button class="btn sm" id="sdpHomeBtn">Đổi loại hồ sơ</button><button class="btn sm" id="sdpFont2">Chữ to hơn</button>';
 document.body.appendChild(nextBar);
 function setNext(t){ $('#sdpNextTxt').textContent = 'Bước tiếp theo: ' + t; }
 

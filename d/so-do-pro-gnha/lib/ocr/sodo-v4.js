@@ -20,16 +20,22 @@ const ROLES = {
   muaban: { ic: '🏠', ten: 'Người mua bán', mo: 'Diện tích đúng không, có dính quy hoạch không' }
 };
 let role = null;
-try { role = localStorage.getItem('gnha_sdp_role'); } catch(e){}
+try { role = sessionStorage.getItem('gnha_sdp_goal'); } catch(e){}
+if (/sdp=/.test(location.hash) && !role) role = 'muaban';
 const q = new URLSearchParams(location.search);
-if (q.get('doi-tuong') && ROLES[q.get('doi-tuong')]) { role = q.get('doi-tuong'); try { localStorage.setItem('gnha_sdp_role', role); } catch(e){} }
+if (q.get('doi-tuong') && ROLES[q.get('doi-tuong')]) { role = q.get('doi-tuong'); try { sessionStorage.setItem('gnha_sdp_goal', role); } catch(e){} }
 
 const roleBox = document.createElement('div'); roleBox.id = 'v4Role';
-roleBox.innerHTML = '<div class="box"><h2>Bạn là ai?</h2><div class="v4roles">' + Object.entries(ROLES).map(([k, r]) => '<button type="button" data-role="' + k + '"><span class="ic">' + r.ic + '</span>' + r.ten + '<small>' + r.mo + '</small></button>').join('') + '</div><p style="text-align:center;margin:10px 0 0;color:#3b4a5a">Chọn một để trang sắp xếp các bước và công cụ phù hợp với anh/chị. Có thể đổi lại sau.</p></div>';
+roleBox.innerHTML = '<div class="box v5goal"><div class="v5brand">Gnhà Sổ đỏ Pro</div><h2>Anh/chị muốn làm gì?</h2><div class="v5goals">' +
+  [['moigioi','🤝','Môi giới','Đăng tin 3D'],['canbo','📐','Cán bộ / Công ty đo vẽ','Lấy tọa độ VN2000 và xuất DXF/CSV'],['nganhang','🏦','Ngân hàng','Kiểm tài sản và xuất PDF thẩm định'],['muaban','🏠','Người mua bán','Thửa có dính quy hoạch không?']]
+  .map(g => '<button type="button" data-role="' + g[0] + '"><span class="ic">' + g[1] + '</span><span class="tx"><b>' + g[2] + '</b><small>' + g[3] + '</small></span><span class="go">›</span></button>').join('') +
+  '</div><p class="v5note">Bấm một ô. Bước sau sẽ hỏi anh/chị đang có sổ hay không.</p></div>';
 document.body.appendChild(roleBox);
 roleBox.addEventListener('click', e => { const b = e.target.closest('[data-role]'); if (b) setRole(b.dataset.role); });
 function setRole(k){
-  role = k; try { localStorage.setItem('gnha_sdp_role', k); } catch(e){}
+  role = k; try { sessionStorage.setItem('gnha_sdp_goal', k); } catch(e){}
+  const h = $('#sdpHome'); if (h && !window.__v5Shared) h.classList.add('on');
+  window.__v5Goal = k;
   roleBox.classList.remove('on');
   applyRole();
 }
@@ -245,12 +251,13 @@ if (!window.Promise || !document.querySelector || !window.FileReader) showPop('t
 function afterRead(){
   const ui = window.GNHA_SDP_UI; const res = ui && ui.st.res;
   setTimeout(() => {
-    if (!res) { showPop('file'); return; }
+    if (!res) { if (ui && ui.st.busy) { setTimeout(afterRead, 1500); return; } showPop('file'); return; }
     const txt = (($('#sdpPanel') && $('#sdpPanel').innerText) || '') + ' ' + (($('#ocrInfo') && $('#ocrInfo').textContent) || '');
     const edges = $$('#sdpEdges .sdpE').filter(i => i.value.trim()).length;
     const hasCoord = G.S.pts && G.S.pts.length >= 3 && !isLocal() && /tọa độ|VN2000/i.test(G.S.name || '');
     if (res.mode !== 'toado' && !edges && !hasCoord && $('#sdpPanel') && $('#sdpPanel').classList.contains('on')) showPop('bang');
-    if (/Lỗi khi đọc|không đọc/i.test(txt)) showPop('file');
+    if (/Lỗi khi đọc/i.test(txt)) showPop('file');
+    else if (res.mode === 'none' && !(res.sketch)) showPop('file');
     checkDecimal();
     renderJourney();
   }, 800);
@@ -1090,8 +1097,8 @@ applyRole();
 if (location.hash === '#tai-so' || q.get('bat-dau')) {
   window.__v4HoldScroll = true;
   setTimeout(() => {
-    const home = $('#sdpHome'); if (home) home.classList.remove('on');
-    if (window.innerWidth <= 900 && G.showMobile) G.showMobile('data');
+    if (role) return; // màn hình «đang có gì trong tay» vẫn hiện
+    return;
     const tb = document.querySelector('.tabs button[data-t="ocr"]'); if (tb) tb.click();
     const d = $('#drop'); if (d) { const y = d.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); d.classList.add('sdpBlink'); }
     [1800, 3000, 4500].forEach(ms => setTimeout(() => { const d2 = $('#drop'); if (d2 && d2.offsetParent) { const y2 = d2.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({ top: Math.max(0, y2) }); } }, ms));
@@ -1191,5 +1198,5 @@ async function findThua(to, thua, xa){
   }
   return found;
 }
-window.GNHA_V4 = { findThua, open3D, showPop, renderResult, openPlace, currentStep };
+window.GNHA_V4 = { get role(){ return role; }, setRole, findThua, open3D, showPop, renderResult, openPlace, currentStep };
 })();

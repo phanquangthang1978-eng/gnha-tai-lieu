@@ -31,7 +31,35 @@ async function fileToPages(file, onProg){
     }
     return pages;
   }
-  const url = URL.createObjectURL(file);
+  let src = file;
+  const isHeic = /heic|heif/i.test(file.type || '') || /\.(heic|heif)$/i.test(file.name || '');
+  if (isHeic) {
+    try {
+      const probe = await createImageBitmap(file);
+      probe.close && probe.close();
+    } catch (e) {
+      if (onProg) onProg(0.05);
+      await loadScript('lib/ocr/heic2any.min.js');
+      const out = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.9 });
+      src = Array.isArray(out) ? out[0] : out;
+    }
+  }
+  // ảnh điện thoại: tự xoay theo chiều chụp (EXIF) và thu nhỏ ảnh quá lớn để máy không treo
+  if (window.createImageBitmap) {
+    try {
+      const bm = await createImageBitmap(src, { imageOrientation: 'from-image' });
+      const MAX = 2600;
+      const k = Math.min(1, MAX / Math.max(bm.width, bm.height));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(bm.width * k)); c.height = Math.max(1, Math.round(bm.height * k));
+      const cx = c.getContext('2d');
+      cx.imageSmoothingQuality = 'high';
+      cx.drawImage(bm, 0, 0, c.width, c.height);
+      bm.close && bm.close();
+      return [{ canvas: c, label: file.name || 'ảnh' }];
+    } catch (e) { console.warn('bitmap', e && e.message); }
+  }
+  const url = URL.createObjectURL(src);
   try {
     const img = new Image();
     img.src = url;

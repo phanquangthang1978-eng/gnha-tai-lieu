@@ -66,7 +66,7 @@ panel.innerHTML = [
 '<div class="sdpInfo" id="sdpInfo"></div>',
 '<div class="sdpGrid"><div><div class="hint" id="sdpSketchHint" style="margin:4px 0">Bấm lần lượt vào <b>các góc thửa</b> trên sơ đồ theo một chiều (thuận hoặc ngược kim đồng hồ). Mỗi cạnh nối 2 góc liên tiếp.</div>',
 '<div id="sdpPages"></div><div id="sdpSketchWrap"><canvas id="sdpSketch"></canvas></div>',
-'<div class="sdpRow"><button class="btn sm" id="sdpUndo">↶ Bỏ góc vừa bấm</button><button class="btn sm" id="sdpClear">Xóa các góc</button><span class="hint" id="sdpClickN" style="margin:0">Đã bấm 0 góc</span></div></div>',
+'<div class="sdpRow"><button class="btn sm" id="sdpUndo">↶ Hoàn tác góc</button><button class="btn sm" id="sdpClear">Xóa các góc</button><span class="hint" id="sdpClickN" style="margin:0">Đã bấm 0 góc</span></div></div>',
 '<div><b>Bảng chiều dài cạnh (m)</b> <span class="hint">sửa được nếu đọc sai</span><div id="sdpEdgeWrap"><table id="sdpEdges"><thead><tr><th>Cạnh</th><th>Chiều dài (m)</th><th title="Bỏ tick cạnh không thuộc thửa đang bấm">Dùng</th><th></th></tr></thead><tbody></tbody></table></div>',
 '<div class="sdpRow"><button class="btn sm" id="sdpAddEdge">+ Thêm cạnh</button></div>',
 '<div class="sdpRow"><label>Diện tích ghi trên sổ (m²): <input type="text" id="sdpAreaSo" style="width:100px;padding:2px 4px"></label></div>',
@@ -86,7 +86,7 @@ function progress(p, msg){
 }
 
 function setFiles(list){
-  const fs = Array.from(list || []).filter(f => f && (f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '') || (f.type || '').startsWith('image/')));
+  const fs = Array.from(list || []).filter(f => f && (f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '') || (f.type || '').startsWith('image/') || /\.(heic|heif|jpe?g|png|webp)$/i.test(f.name || '')));
   if (!fs.length) { $('#ocrInfo').textContent = 'Chỉ nhận file PDF hoặc ảnh (JPG, PNG…).'; return; }
   st.files = fs;
   $('#sdpFiles').textContent = 'Đã chọn ' + fs.length + ' file: ' + fs.map(f => f.name).join(', ');
