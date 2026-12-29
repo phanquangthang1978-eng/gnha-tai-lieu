@@ -230,7 +230,7 @@ function drawLocal(){
 
 const redoStack = [];
 const undoBtn = $('#sdpUndo'), clearBtn = $('#sdpClear');
-undoBtn.textContent = '↶ Hoàn tác';
+undoBtn.textContent = '↶ Hoàn tác góc';
 const redoBtn = document.createElement('button');
 redoBtn.className = 'btn sm'; redoBtn.id = 'sdpRedo'; redoBtn.textContent = '↷ Làm lại';
 undoBtn.after(redoBtn);
