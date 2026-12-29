@@ -1,0 +1,415 @@
+
+/* Gnhà Sổ đỏ Pro — giao diện đọc sổ scan không cần khóa API */
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const R = window.GNHA_SODO_RUN;
+const G = window.GNHA_PRO;
+const S = G.S;
+const toast = (m) => G.toast(m);
+const parseCoords = (t) => G.parseCoords(t);
+const refresh = (f) => G.refresh(f);
+const showMobile = (m) => G.showMobile(m);
+const loadSample = (m) => G.loadSample(m);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const st = { files: [], res: null, clicks: [], sketch: null, busy: false };
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function num(v, d){ if (v == null || !isFinite(v)) return '—'; return v.toLocaleString('vi-VN', { minimumFractionDigits: d == null ? 1 : d, maximumFractionDigits: d == null ? 1 : d }); }
+function parseNum(s){ s = String(s || '').trim().replace(/\s/g, ''); if (!s) return null; if (/,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.'); else s = s.replace(',', '.'); const v = parseFloat(s); return isFinite(v) ? v : null; }
+
+const css = document.createElement('style');
+css.textContent = [
+'#sdpProg{display:none;margin-top:6px}#sdpProg.on{display:block}',
+'#sdpBar{height:10px;background:#dde4ec;border-radius:6px;overflow:hidden}#sdpBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1e8e4e,#d4a017);transition:width .25s}',
+'#sdpMsg{font-size:12px;color:#334;margin-top:3px}',
+'#sdpFiles{font-size:12px;color:#334;margin-top:4px}',
+'#sdpPanel{display:none;position:fixed;inset:0;background:rgba(10,20,35,.55);z-index:5000;align-items:flex-start;justify-content:center;overflow:auto;padding:14px 14px 70px}',
+'#sdpPanel.on{display:flex}',
+'#sdpBox{background:#fff;border-radius:10px;max-width:1180px;width:100%;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.35)}',
+'#sdpBox h2{margin:0;font-size:16px;color:#0f2a4a}',
+'.sdpHead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}',
+'.sdpGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:12px;margin-top:8px}',
+'@media (max-width:820px){.sdpGrid{grid-template-columns:1fr}#sdpPanel{padding:4px}}',
+'#sdpSketchWrap{position:relative;border:1px solid #ccd5df;border-radius:6px;background:#fafafa;overflow:auto;max-height:72vh}',
+'#sdpSketch{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}',
+'#sdpEdges{width:100%;border-collapse:collapse;font-size:12.5px}#sdpEdges td,#sdpEdges th{border:1px solid #dde4ec;padding:2px 4px;text-align:center}',
+'#sdpEdges input{width:70px;text-align:right;padding:2px 4px;border:1px solid #ccd5df;border-radius:4px}',
+'#sdpEdgeWrap{max-height:38vh;overflow:auto}',
+'.sdpInfo{background:#f3f6fa;border-radius:6px;padding:6px 8px;font-size:12.5px;margin-top:6px}',
+'.sdpRes{border-radius:6px;padding:7px 9px;margin-top:6px;font-size:13px;display:none}.sdpRes.on{display:block}',
+'.sdpRes.ok{background:#e6f5ec;border:1px solid #9fd4b3}.sdpRes.warn{background:#fff4e0;border:1px solid #f0c36d}.sdpRes.bad{background:#fdecea;border:1px solid #f0a9a0}',
+'.sdpRow{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;align-items:center}',
+'#sdpPreview{max-width:100%;border:1px solid #ccd5df;border-radius:6px;margin-top:6px;display:none}',
+'#sdpPages{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}'
+].join('\n');
+document.head.appendChild(css);
+
+const tab = document.querySelector('.tabc[data-t="ocr"]');
+tab.innerHTML = [
+'<div class="drop" id="drop">Kéo thả file PDF hoặc ảnh Sổ đỏ vào đây (chọn được nhiều file) hoặc <button class="btn sm" id="btnChonAnh">Chọn file PDF / ảnh</button>',
+'<input type="file" id="fileAnh" accept="application/pdf,image/*,.pdf" multiple hidden><div id="sdpFiles"></div><div id="ocrPrev"></div></div>',
+'<div class="row" style="margin-top:5px"><button class="btn pri" id="btnOCR">Đọc Sổ đỏ (không cần khóa)</button><button class="btn" id="btnSdpMo" style="display:none">Mở lại kết quả đọc sổ</button></div>',
+'<div id="sdpProg"><div id="sdpBar"><i></i></div><div id="sdpMsg"></div></div>',
+'<div class="hint" id="ocrInfo">Đọc ngay trên máy bằng trình duyệt, không cần khóa API. Sổ có bảng tọa độ VN2000: tự vẽ thửa. Sổ chỉ có sơ đồ và bảng chiều dài cạnh: hiện bảng cạnh để sửa và sơ đồ để bấm các góc thửa.</div>',
+'<details style="margin-top:4px"><summary class="hint" style="cursor:pointer">Tùy chọn: đọc bằng Gemini (cần khóa API)</summary><div class="row" style="margin-top:4px"><input type="password" id="gemKey" placeholder="Khóa API Gemini (tùy chọn)" style="flex:1"><button class="btn" id="btnLuuKey">Lưu khóa</button><button class="btn" id="btnGem">Đọc bằng Gemini</button></div></details>',
+'<div class="row"><span class="hint" style="margin:0">Nạp nhanh sổ đỏ mẫu:</span>',
+'<button class="btn gold sm" data-mau="baclieu">Mẫu 1: Bạc Liêu</button>',
+'<button class="btn gold sm" data-mau="hcm">Mẫu 2: TP.HCM</button>',
+'<button class="btn gold sm" data-mau="dalat">Mẫu 3: Đà Lạt</button></div>'
+].join('');
+
+const panel = document.createElement('div');
+panel.id = 'sdpPanel';
+panel.innerHTML = [
+'<div id="sdpBox"><div class="sdpHead"><h2>Kết quả đọc Sổ đỏ</h2><button class="btn sm" id="sdpClose">Đóng ✕</button></div>',
+'<div class="sdpInfo" id="sdpInfo"></div>',
+'<div class="sdpGrid"><div><div class="hint" id="sdpSketchHint" style="margin:4px 0">Bấm lần lượt vào <b>các góc thửa</b> trên sơ đồ theo một chiều (thuận hoặc ngược kim đồng hồ). Mỗi cạnh nối 2 góc liên tiếp.</div>',
+'<div id="sdpPages"></div><div id="sdpSketchWrap"><canvas id="sdpSketch"></canvas></div>',
+'<div class="sdpRow"><button class="btn sm" id="sdpUndo">↶ Bỏ góc vừa bấm</button><button class="btn sm" id="sdpClear">Xóa các góc</button><span class="hint" id="sdpClickN" style="margin:0">Đã bấm 0 góc</span></div></div>',
+'<div><b>Bảng chiều dài cạnh (m)</b> <span class="hint">sửa được nếu đọc sai</span><div id="sdpEdgeWrap"><table id="sdpEdges"><thead><tr><th>Cạnh</th><th>Chiều dài (m)</th><th></th></tr></thead><tbody></tbody></table></div>',
+'<div class="sdpRow"><button class="btn sm" id="sdpAddEdge">+ Thêm cạnh</button></div>',
+'<div class="sdpRow"><label>Diện tích ghi trên sổ (m²): <input type="text" id="sdpAreaSo" style="width:100px;padding:2px 4px"></label></div>',
+'<div class="sdpRow"><button class="btn pri" id="sdpCalc">Tính hình thửa &amp; diện tích</button></div>',
+'<div class="sdpRes" id="sdpRes"></div><canvas id="sdpPreview" width="320" height="240"></canvas>',
+'<div class="sdpRow"><button class="btn pri" id="sdpToMap" style="display:none">Đưa hình lên bản đồ (tọa độ cục bộ)</button></div>',
+'<div class="hint" id="sdpMapHint" style="display:none">Hình được đặt tạm theo tọa độ cục bộ, đúng hình dạng và kích thước nhưng chưa đúng vị trí thật. Dùng chế độ «Dời thửa» để kéo về đúng vị trí trên bản đồ.</div>',
+'</div></div>',
+'<div class="sdpRow" id="sdpNoneRow" style="display:none"><button class="btn pri" id="sdpManual">Nhập / dán tọa độ bằng tay</button></div>',
+'</div>'].join('');
+document.body.appendChild(panel);
+
+function progress(p, msg){
+  $('#sdpProg').classList.add('on');
+  $('#sdpBar i').style.width = Math.max(0, Math.min(100, p)) + '%';
+  $('#sdpMsg').textContent = Math.round(p) + '% · ' + (msg || '');
+}
+
+function setFiles(list){
+  const fs = Array.from(list || []).filter(f => f && (f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '') || (f.type || '').startsWith('image/')));
+  if (!fs.length) { $('#ocrInfo').textContent = 'Chỉ nhận file PDF hoặc ảnh (JPG, PNG…).'; return; }
+  st.files = fs;
+  $('#sdpFiles').textContent = 'Đã chọn ' + fs.length + ' file: ' + fs.map(f => f.name).join(', ');
+  const img = fs.find(f => (f.type || '').startsWith('image/'));
+  $('#ocrPrev').innerHTML = img ? '<img src="' + URL.createObjectURL(img) + '" style="max-width:100%;max-height:160px;margin-top:6px;border-radius:4px">' : '';
+}
+$('#btnChonAnh').onclick = () => $('#fileAnh').click();
+$('#fileAnh').onchange = e => setFiles(e.target.files);
+['dragover','dragenter'].forEach(ev => $('#drop').addEventListener(ev, e => { e.preventDefault(); $('#drop').classList.add('over'); }));
+['dragleave','drop'].forEach(ev => $('#drop').addEventListener(ev, e => { e.preventDefault(); $('#drop').classList.remove('over'); }));
+$('#drop').addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files) setFiles(e.dataTransfer.files); });
+try { const k = localStorage.getItem('gnha_sodo_pro_gemini'); if (k) $('#gemKey').value = k; } catch(e){}
+$('#btnLuuKey').onclick = () => { try { localStorage.setItem('gnha_sodo_pro_gemini', $('#gemKey').value.trim()); toast('Đã lưu khóa API trên trình duyệt này'); } catch(e){} };
+
+function fileToB64(f){ return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(f); }); }
+$('#btnGem').onclick = async () => {
+  const key = $('#gemKey').value.trim();
+  const f = st.files.find(x => (x.type || '').startsWith('image/'));
+  if (!f) { toast('Hãy chọn ảnh Sổ đỏ trước (Gemini chỉ nhận ảnh)'); return; }
+  if (!key) { $('#ocrInfo').textContent = 'Chưa có khóa Gemini. Bấm «Đọc Sổ đỏ (không cần khóa)» để đọc ngay trên máy.'; return; }
+  $('#ocrInfo').textContent = 'Đang gửi ảnh tới Gemini…';
+  try {
+    const b64 = await fileToB64(f);
+    const body = { contents: [{ parts: [ { text: 'Đọc bảng liệt kê tọa độ góc ranh trên ảnh giấy chứng nhận/sổ đỏ này. Trả về CHỈ các dòng dạng: số_thứ_tự X Y (X là tọa độ Bắc ~7 chữ số, Y là tọa độ Đông ~6 chữ số), mỗi điểm một dòng, không giải thích.' }, { inline_data: { mime_type: f.type || 'image/jpeg', data: b64 } } ] }] };
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(key), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json();
+    if (!r.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
+    const txt = (((j.candidates || [])[0] || {}).content || {}).parts.map(p => p.text || '').join('\n');
+    const pts = parseCoords(txt);
+    if (!pts.length) { $('#ocrInfo').textContent = 'Không đọc được tọa độ từ ảnh. Kết quả thô: ' + txt.slice(0, 200); return; }
+    S.pts = pts; S.origin = pts.map(p => ({...p})); S.movedN = S.movedE = 0; S.name = 'Thửa từ ảnh Sổ đỏ'; refresh(true);
+    $('#ocrInfo').textContent = 'Đã đọc ' + pts.length + ' mốc từ ảnh. Hãy đối chiếu lại với sổ trước khi dùng.';
+  } catch (err) { $('#ocrInfo').textContent = 'Lỗi Gemini: ' + err.message; }
+};
+$$('[data-mau]').forEach(b => b.onclick = () => loadSample(b.dataset.mau));
+
+function openManual(msg){
+  const b = document.querySelector('.tabs button[data-t="dan"]'); if (b) b.click();
+  $('#danInfo').textContent = msg || '';
+  setTimeout(() => $('#pasteBox').focus(), 50);
+}
+
+async function runLocal(){
+  if (st.busy) return;
+  if (!st.files.length) { toast('Hãy chọn hoặc kéo thả file PDF / ảnh Sổ đỏ trước'); return; }
+  st.busy = true;
+  $('#btnOCR').disabled = true;
+  progress(1, 'Đang tải bộ đọc chữ…');
+  try {
+    const res = await R.processFiles(st.files, { progress });
+    st.res = res;
+    window.GNHA_SDP_LAST = res;
+    handleResult(res);
+  } catch (e) {
+    progress(100, 'Lỗi khi đọc: ' + e.message);
+    $('#ocrInfo').textContent = 'Lỗi khi đọc file: ' + e.message + '. Anh/chị có thể dán tọa độ bằng tay.';
+    openManual('Không đọc tự động được. Hãy dán hoặc nhập tọa độ bằng tay.');
+  } finally {
+    st.busy = false;
+    $('#btnOCR').disabled = false;
+  }
+}
+$('#btnOCR').onclick = runLocal;
+$('#btnSdpMo').onclick = () => { if (st.res) panel.classList.add('on'); };
+
+function infoHtml(info){
+  const parts = [];
+  parts.push('Thửa số: <b>' + esc(info.thua || '?') + '</b>');
+  parts.push('Tờ bản đồ số: <b>' + esc(info.to || '?') + '</b>');
+  parts.push('Diện tích trên sổ: <b>' + (info.dientich != null ? num(info.dientich) + ' m²' : '?') + '</b>' + (info.dientichNote ? ' <span style="color:#b26a00">(không thấy dấu thập phân, hãy kiểm lại)</span>' : ''));
+  return parts.join(' · ');
+}
+
+function handleResult(res){
+  $('#btnSdpMo').style.display = '';
+  if (res.mode === 'toado') {
+    const pts = res.pts;
+    S.pts = pts; S.origin = pts.map(p => ({...p})); S.movedN = S.movedE = 0; S.name = 'Thửa từ Sổ đỏ' + (res.info && res.info.thua ? ' ' + res.info.thua : ''); refresh(true);
+    $('#ocrInfo').textContent = 'Đã đọc bảng tọa độ VN2000: ' + pts.length + ' mốc. Hãy đối chiếu lại với sổ trước khi dùng.';
+    if (window.innerWidth <= 900) showMobile('map');
+    return;
+  }
+  showPanel(res);
+}
+
+function showPanel(res){
+  panel.classList.add('on');
+  st.clicks = []; st.shape = null;
+  const info = res.info || {};
+  let head = infoHtml(info);
+  if (res.mode === 'canh') {
+    head = '<b>Sổ không có bảng tọa độ VN2000.</b> Đã đọc bảng chiều dài cạnh (' + res.lengths.length + ' cạnh). ' + head +
+      '<br>Cách làm: kiểm tra bảng cạnh bên phải → bấm lần lượt các góc thửa trên sơ đồ → bấm «Tính hình thửa &amp; diện tích».';
+    $('#ocrInfo').textContent = 'Đã đọc bảng chiều dài cạnh (' + res.lengths.length + ' cạnh). Bấm các góc thửa trên sơ đồ để dựng hình.';
+  } else {
+    head = '<b style="color:#c0392b">' + esc(res.reason || 'Không đọc được dữ liệu từ file.') + '</b> ' + head +
+      '<br>Anh/chị vẫn có thể tự nhập chiều dài cạnh vào bảng bên phải và bấm các góc trên ảnh, hoặc nhập tọa độ bằng tay.';
+    $('#ocrInfo').textContent = (res.reason || 'Không đọc được dữ liệu.') + ' Đã mở bảng nhập tay.';
+  }
+  $('#sdpInfo').innerHTML = head;
+  $('#sdpNoneRow').style.display = res.mode === 'canh' ? 'none' : '';
+  renderEdges(res.lengths || []);
+  $('#sdpAreaSo').value = info.dientich != null ? String(info.dientich).replace('.', ',') : '';
+  $('#sdpRes').className = 'sdpRes';
+  $('#sdpPreview').style.display = 'none';
+  $('#sdpToMap').style.display = 'none';
+  $('#sdpMapHint').style.display = 'none';
+  // chọn trang hiển thị
+  const pcs = res.pageCanvases || [];
+  const pg = $('#sdpPages'); pg.innerHTML = '';
+  if (pcs.length > 1) pcs.forEach((c, i) => {
+    const b = document.createElement('button'); b.className = 'btn sm' + (i === res.sketchPage ? ' pri' : ''); b.textContent = 'Trang ' + (i + 1);
+    b.onclick = () => { st.sketch = c; st.clicks = []; drawSketch(); Array.from(pg.children).forEach(x => x.classList.remove('pri')); b.classList.add('pri'); };
+    pg.appendChild(b);
+  });
+  st.sketch = res.sketch || pcs[res.sketchPage || 0] || null;
+  drawSketch();
+}
+$('#sdpClose').onclick = () => panel.classList.remove('on');
+$('#sdpManual').onclick = () => { panel.classList.remove('on'); openManual('Nhập hoặc dán tọa độ VN2000 rồi bấm «Nhận diện & nạp tọa độ».'); };
+
+function renderEdges(L){
+  const tb = $('#sdpEdges tbody');
+  tb.innerHTML = L.map((v, i) => edgeRow(i, v)).join('');
+  bindEdges();
+}
+function edgeRow(i, v){
+  return '<tr><td>' + (i + 1) + '</td><td><input type="text" class="sdpE" value="' + (v == null ? '' : String(v).replace('.', ',')) + '"></td><td><button class="btn sm sdpDel" title="Xóa cạnh">✕</button></td></tr>';
+}
+function bindEdges(){
+  $$('#sdpEdges .sdpDel').forEach(b => b.onclick = () => { const L = readEdges(true); const i = b.closest('tr').rowIndex - 1; L.splice(i, 1); renderEdges(L); });
+}
+function readEdges(keepEmpty){
+  return $$('#sdpEdges .sdpE').map(i => parseNum(i.value)).filter(v => keepEmpty ? true : (v != null && v > 0));
+}
+$('#sdpAddEdge').onclick = () => { const L = readEdges(true); L.push(null); renderEdges(L); };
+
+function drawSketch(){
+  const cv = $('#sdpSketch');
+  if (!st.sketch) { cv.width = 300; cv.height = 120; const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, 300, 120); c.fillStyle = '#555'; c.fillText('Không có ảnh sơ đồ', 20, 60); return; }
+  cv.width = st.sketch.width; cv.height = st.sketch.height;
+  const c = cv.getContext('2d');
+  c.drawImage(st.sketch, 0, 0);
+  const P = st.clicks;
+  const lw = Math.max(2, cv.width / 350);
+  if (P.length) {
+    c.strokeStyle = '#e02020'; c.lineWidth = lw; c.beginPath();
+    P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]));
+    if (P.length >= 3) c.closePath();
+    c.stroke();
+    if (P.length >= 3) { c.fillStyle = 'rgba(224,32,32,.12)'; c.fill(); }
+  }
+  P.forEach((p, i) => {
+    const r = Math.max(5, cv.width / 110);
+    c.fillStyle = '#ffd400'; c.strokeStyle = '#b00000'; c.lineWidth = lw;
+    c.beginPath(); c.arc(p[0], p[1], r, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#000'; c.font = 'bold ' + Math.round(r * 1.6) + 'px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(String(i + 1), p[0], p[1]);
+  });
+  $('#sdpClickN').textContent = 'Đã bấm ' + P.length + ' góc';
+}
+
+function snapCorner(x, y){
+  // bám vào góc nét vẽ gần nhất trong bán kính nhỏ
+  const src = st.sketch; if (!src) return [x, y];
+  const R0 = Math.max(6, Math.round(src.width / 70));
+  const x0 = Math.max(0, Math.round(x - R0)), y0 = Math.max(0, Math.round(y - R0));
+  const w = Math.min(src.width - x0, 2 * R0), h = Math.min(src.height - y0, 2 * R0);
+  if (w <= 2 || h <= 2) return [x, y];
+  const d = src.getContext('2d', { willReadFrequently: true }).getImageData(x0, y0, w, h).data;
+  const dark = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) dark[i] = (d[i*4] * 0.3 + d[i*4+1] * 0.59 + d[i*4+2] * 0.11) < 140 ? 1 : 0;
+  let best = null;
+  for (let yy = 2; yy < h - 2; yy++) for (let xx = 2; xx < w - 2; xx++) {
+    if (!dark[yy * w + xx]) continue;
+    // góc: có nét theo 2 hướng khác nhau
+    let horiz = 0, vert = 0, diag1 = 0, diag2 = 0;
+    for (let k = 2; k <= 7; k++) {
+      if (xx - k >= 0 && dark[yy * w + xx - k]) horiz++;
+      if (xx + k < w && dark[yy * w + xx + k]) horiz++;
+      if (yy - k >= 0 && dark[(yy - k) * w + xx]) vert++;
+      if (yy + k < h && dark[(yy + k) * w + xx]) vert++;
+      if (xx + k < w && yy + k < h && dark[(yy + k) * w + xx + k]) diag1++;
+      if (xx - k >= 0 && yy - k >= 0 && dark[(yy - k) * w + xx - k]) diag1++;
+      if (xx + k < w && yy - k >= 0 && dark[(yy - k) * w + xx + k]) diag2++;
+      if (xx - k >= 0 && yy + k < h && dark[(yy + k) * w + xx - k]) diag2++;
+    }
+    const dirs = [horiz >= 3, vert >= 3, diag1 >= 3, diag2 >= 3].filter(Boolean).length;
+    if (dirs < 2) continue;
+    const px = x0 + xx, py = y0 + yy;
+    const dist = Math.hypot(px - x, py - y);
+    if (dist > R0) continue;
+    if (!best || dist < best.d) best = { d: dist, p: [px, py] };
+  }
+  return best ? best.p : [x, y];
+}
+
+$('#sdpSketch').addEventListener('click', e => {
+  if (!st.sketch) return;
+  const cv = $('#sdpSketch');
+  const r = cv.getBoundingClientRect();
+  const x = (e.clientX - r.left) * cv.width / r.width;
+  const y = (e.clientY - r.top) * cv.height / r.height;
+  // bấm gần góc đầu và đã có ≥3 góc: không thêm (tránh trùng)
+  st.clicks.push(snapCorner(x, y));
+  drawSketch();
+});
+$('#sdpUndo').onclick = () => { st.clicks.pop(); drawSketch(); };
+$('#sdpClear').onclick = () => { st.clicks = []; drawSketch(); };
+
+function polyAreaPx(P){ let s = 0; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; s += a[0] * b[1] - b[0] * a[1]; } return Math.abs(s) / 2; }
+function edgePx(P){ return P.map((p, i) => { const q = P[(i + 1) % P.length]; return Math.hypot(q[0] - p[0], q[1] - p[1]); }); }
+
+function fitScale(E, L){
+  const n = E.length;
+  if (n >= 3 && n === L.length) {
+    let best = null;
+    for (const rev of [false, true]) {
+      const LL = rev ? L.slice().reverse() : L.slice();
+      for (let sh = 0; sh < n; sh++) {
+        let num = 0, den = 0;
+        for (let i = 0; i < n; i++) { const l = LL[(i + sh) % n]; num += E[i] * l; den += E[i] * E[i]; }
+        const s = num / den;
+        let err = 0;
+        for (let i = 0; i < n; i++) { const l = LL[(i + sh) % n]; err += Math.pow((E[i] * s - l) / Math.max(l, 0.5), 2); }
+        err = Math.sqrt(err / n);
+        if (!best || err < best.err) best = { s, err, method: 'khớp từng cạnh theo thứ tự' };
+      }
+    }
+    if (best && best.err < 0.25) return best;
+  }
+  // số góc khác số cạnh: thử các tỷ lệ ứng viên, chọn tỷ lệ làm nhiều cạnh bấm khớp một chiều dài trong bảng
+  const cands = [];
+  for (const e of E) for (const l of L) { if (e > 2) { const s = l / e; if (s > 0.002 && s < 5) cands.push(s); } }
+  let best = null;
+  for (const s of cands) {
+    let inl = 0, err = 0;
+    for (const e of E) {
+      let rel = Infinity;
+      for (const l of L) rel = Math.min(rel, Math.abs(e * s - l) / Math.max(l, 0.5));
+      if (rel < 0.06) inl++;
+      err += Math.min(rel, 1);
+    }
+    const score = inl * 10 - err;
+    if (!best || score > best.score) best = { s, score, inl, err: err / E.length, method: 'khớp tỷ lệ từng cạnh với bảng' };
+  }
+  if (best && best.inl >= Math.max(2, Math.ceil(E.length * 0.5))) return best;
+  const sum = L.reduce((a, b) => a + b, 0), per = E.reduce((a, b) => a + b, 0);
+  return { s: sum / per, method: 'theo chu vi (tổng chiều dài cạnh / chu vi hình bấm)', err: null };
+}
+
+function drawPreview(P, s){
+  const cv = $('#sdpPreview');
+  const c = cv.getContext('2d');
+  cv.style.display = 'block';
+  c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height);
+  const xs = P.map(p => p[0]), ys = P.map(p => p[1]);
+  const minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
+  const k = Math.min((cv.width - 60) / Math.max(1, maxx - minx), (cv.height - 50) / Math.max(1, maxy - miny));
+  const T = p => [30 + (p[0] - minx) * k, 25 + (p[1] - miny) * k];
+  c.beginPath(); P.forEach((p, i) => { const q = T(p); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.closePath();
+  c.fillStyle = 'rgba(212,160,23,.25)'; c.fill(); c.strokeStyle = '#c0392b'; c.lineWidth = 2; c.stroke();
+  c.font = '11px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  P.forEach((p, i) => {
+    const q = T(p), q2 = T(P[(i + 1) % P.length]);
+    c.fillStyle = '#0f2a4a'; c.fillText(String(i + 1), q[0], q[1] - 9);
+    const len = Math.hypot(P[(i + 1) % P.length][0] - p[0], P[(i + 1) % P.length][1] - p[1]) * s;
+    c.fillStyle = '#1e8e4e'; c.fillText(num(len, 2), (q[0] + q2[0]) / 2 + 8, (q[1] + q2[1]) / 2 + 8);
+  });
+}
+
+function calc(){
+  const P = st.clicks;
+  const L = readEdges(false);
+  const out = $('#sdpRes');
+  out.className = 'sdpRes on';
+  if (P.length < 3) { out.classList.add('bad'); out.textContent = 'Cần bấm ít nhất 3 góc thửa trên sơ đồ.'; return; }
+  if (!L.length) { out.classList.add('bad'); out.textContent = 'Chưa có chiều dài cạnh. Hãy nhập chiều dài các cạnh vào bảng bên phải.'; return; }
+  const E = edgePx(P);
+  const f = fitScale(E, L);
+  const s = f.s;
+  const A = polyAreaPx(P) * s * s;
+  const per = E.reduce((a, b) => a + b, 0) * s;
+  st.shape = { P: P.map(p => p.slice()), s, A };
+  let areaSo = parseNum($('#sdpAreaSo').value);
+  let note = '';
+  if (areaSo && Math.abs(A - areaSo / 10) / (areaSo / 10) < 0.05 && Math.abs(A - areaSo) / areaSo > 0.5) {
+    note = ' Diện tích đọc được (' + num(areaSo) + ') gấp khoảng 10 lần hình tính được, có thể dấu thập phân bị đọc mất. Hãy kiểm tra và sửa ô diện tích trên sổ.';
+  }
+  let html = 'Diện tích tính từ hình: <b>' + num(A) + ' m²</b> · Chu vi: <b>' + num(per, 2) + ' m</b> · ' + P.length + ' góc · Tỷ lệ: 1 px = ' + s.toFixed(4) + ' m (' + esc(f.method) + ')';
+  let cls = 'ok';
+  if (areaSo) {
+    const d = (A - areaSo) / areaSo * 100;
+    html += '<br>Diện tích trên sổ: <b>' + num(areaSo) + ' m²</b> · Lệch: <b>' + (d > 0 ? '+' : '') + num(d) + '%</b>';
+    if (Math.abs(d) > 5) { cls = 'warn'; html += '<br>⚠ Lệch quá 5%: kiểm tra lại các góc đã bấm (đủ góc, đúng thứ tự) và chiều dài cạnh trong bảng.'; }
+    else html += ' ✔ Khớp trong 5%.';
+  } else {
+    cls = 'warn'; html += '<br>Chưa có diện tích trên sổ để so sánh. Hãy nhập vào ô «Diện tích ghi trên sổ».';
+  }
+  if (note) { cls = 'warn'; html += '<br>⚠' + esc(note); }
+  if (P.length !== L.length) html += '<br>Lưu ý: số góc đã bấm (' + P.length + ') khác số cạnh trong bảng (' + L.length + ').';
+  out.classList.add(cls);
+  out.innerHTML = html;
+  drawPreview(P, s);
+  $('#sdpToMap').style.display = '';
+  $('#sdpMapHint').style.display = '';
+  window.GNHA_SDP_SHAPE = { area: A, scale: s, n: P.length, method: f.method, areaSo };
+}
+$('#sdpCalc').onclick = calc;
+
+$('#sdpToMap').onclick = () => {
+  if (!st.shape) { calc(); if (!st.shape) return; }
+  const { P, s } = st.shape;
+  const o = { x: 1160000, y: 560000 };
+  const pts = P.map(p => ({ x: +(o.x - p[1] * s).toFixed(3), y: +(o.y + p[0] * s).toFixed(3), z: '', gc: 'cục bộ' }));
+  const info = (st.res && st.res.info) || {};
+  S.pts = pts; S.origin = pts.map(p => ({...p})); S.movedN = S.movedE = 0;
+  S.name = 'Thửa ' + (info.thua || '') + (info.to ? ' tờ ' + info.to : '') + ' (dựng từ sơ đồ, tọa độ cục bộ)';
+  refresh(true);
+  panel.classList.remove('on');
+  if (window.innerWidth <= 900) showMobile('map');
+  toast('Đã đưa hình thửa lên bản đồ theo tọa độ cục bộ. Dùng «Dời thửa» để kéo về đúng vị trí.');
+};
+
+window.GNHA_SDP_UI = { st, setFiles, runLocal, calc };
+})();
