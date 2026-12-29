@@ -67,7 +67,7 @@ panel.innerHTML = [
 '<div class="sdpGrid"><div><div class="hint" id="sdpSketchHint" style="margin:4px 0">Bấm lần lượt vào <b>các góc thửa</b> trên sơ đồ theo một chiều (thuận hoặc ngược kim đồng hồ). Mỗi cạnh nối 2 góc liên tiếp.</div>',
 '<div id="sdpPages"></div><div id="sdpSketchWrap"><canvas id="sdpSketch"></canvas></div>',
 '<div class="sdpRow"><button class="btn sm" id="sdpUndo">↶ Bỏ góc vừa bấm</button><button class="btn sm" id="sdpClear">Xóa các góc</button><span class="hint" id="sdpClickN" style="margin:0">Đã bấm 0 góc</span></div></div>',
-'<div><b>Bảng chiều dài cạnh (m)</b> <span class="hint">sửa được nếu đọc sai</span><div id="sdpEdgeWrap"><table id="sdpEdges"><thead><tr><th>Cạnh</th><th>Chiều dài (m)</th><th></th></tr></thead><tbody></tbody></table></div>',
+'<div><b>Bảng chiều dài cạnh (m)</b> <span class="hint">sửa được nếu đọc sai</span><div id="sdpEdgeWrap"><table id="sdpEdges"><thead><tr><th>Cạnh</th><th>Chiều dài (m)</th><th title="Bỏ tick cạnh không thuộc thửa đang bấm">Dùng</th><th></th></tr></thead><tbody></tbody></table></div>',
 '<div class="sdpRow"><button class="btn sm" id="sdpAddEdge">+ Thêm cạnh</button></div>',
 '<div class="sdpRow"><label>Diện tích ghi trên sổ (m²): <input type="text" id="sdpAreaSo" style="width:100px;padding:2px 4px"></label></div>',
 '<div class="sdpRow"><button class="btn pri" id="sdpCalc">Tính hình thửa &amp; diện tích</button></div>',
@@ -214,10 +214,22 @@ function renderEdges(L){
   bindEdges();
 }
 function edgeRow(i, v){
-  return '<tr><td>' + (i + 1) + '</td><td><input type="text" class="sdpE" value="' + (v == null ? '' : String(v).replace('.', ',')) + '"></td><td><button class="btn sm sdpDel" title="Xóa cạnh">✕</button></td></tr>';
+  return '<tr><td>' + (i + 1) + '</td><td><input type="text" class="sdpE" value="' + (v == null ? '' : String(v).replace('.', ',')) + '"></td><td><input type="checkbox" class="sdpUse" checked style="width:22px;height:22px" title="Dùng cạnh này cho thửa đang bấm"></td><td><button class="btn sm sdpDel" title="Xóa cạnh">✕</button></td></tr>';
 }
 function bindEdges(){
   $$('#sdpEdges .sdpDel').forEach(b => b.onclick = () => { const L = readEdges(true); const i = b.closest('tr').rowIndex - 1; L.splice(i, 1); renderEdges(L); });
+}
+function readUsed(){
+  const all = [], used = [];
+  $$('#sdpEdges tbody tr').forEach(tr => {
+    const inp = tr.querySelector('.sdpE'); if (!inp) return;
+    const v = parseNum(inp.value);
+    if (v == null || v <= 0) return;
+    all.push(v);
+    const cb = tr.querySelector('.sdpUse');
+    if (!cb || cb.checked) used.push(v);
+  });
+  return { all, used, subset: used.length > 0 && used.length < all.length };
 }
 function readEdges(keepEmpty){
   return $$('#sdpEdges .sdpE').map(i => parseNum(i.value)).filter(v => keepEmpty ? true : (v != null && v > 0));
@@ -250,38 +262,54 @@ function drawSketch(){
 }
 
 function snapCorner(x, y){
-  // bám vào góc nét vẽ gần nhất trong bán kính nhỏ
+  // Bám vào giao điểm của các đường ranh dài gần chỗ bấm. Chỉ xét điểm có ít nhất 2 hướng là nét dài,
+  // nên chữ số, chữ viết trên sơ đồ không bị nhận nhầm là góc. Bán kính tính theo cỡ ảnh, không theo cỡ màn hình.
   const src = st.sketch; if (!src) return [x, y];
-  const R0 = Math.max(6, Math.round(src.width / 70));
-  const x0 = Math.max(0, Math.round(x - R0)), y0 = Math.max(0, Math.round(y - R0));
-  const w = Math.min(src.width - x0, 2 * R0), h = Math.min(src.height - y0, 2 * R0);
-  if (w <= 2 || h <= 2) return [x, y];
+  const R0 = Math.max(8, Math.round(src.width / 55));
+  const M = 40;
+  const x0 = Math.max(0, Math.round(x - R0 - M)), y0 = Math.max(0, Math.round(y - R0 - M));
+  const w = Math.min(src.width - x0, 2 * (R0 + M)), h = Math.min(src.height - y0, 2 * (R0 + M));
+  if (w <= 4 || h <= 4) return [x, y];
   const d = src.getContext('2d', { willReadFrequently: true }).getImageData(x0, y0, w, h).data;
   const dark = new Uint8Array(w * h);
-  for (let i = 0; i < w * h; i++) dark[i] = (d[i*4] * 0.3 + d[i*4+1] * 0.59 + d[i*4+2] * 0.11) < 140 ? 1 : 0;
-  let best = null;
-  for (let yy = 2; yy < h - 2; yy++) for (let xx = 2; xx < w - 2; xx++) {
-    if (!dark[yy * w + xx]) continue;
-    // góc: có nét theo 2 hướng khác nhau
-    let horiz = 0, vert = 0, diag1 = 0, diag2 = 0;
-    for (let k = 2; k <= 7; k++) {
-      if (xx - k >= 0 && dark[yy * w + xx - k]) horiz++;
-      if (xx + k < w && dark[yy * w + xx + k]) horiz++;
-      if (yy - k >= 0 && dark[(yy - k) * w + xx]) vert++;
-      if (yy + k < h && dark[(yy + k) * w + xx]) vert++;
-      if (xx + k < w && yy + k < h && dark[(yy + k) * w + xx + k]) diag1++;
-      if (xx - k >= 0 && yy - k >= 0 && dark[(yy - k) * w + xx - k]) diag1++;
-      if (xx + k < w && yy - k >= 0 && dark[(yy - k) * w + xx + k]) diag2++;
-      if (xx - k >= 0 && yy + k < h && dark[(yy + k) * w + xx - k]) diag2++;
+  for (let i = 0; i < w * h; i++) dark[i] = (d[i*4] * 0.3 + d[i*4+1] * 0.59 + d[i*4+2] * 0.11) < 150 ? 1 : 0;
+  const dirs = [];
+  for (let k = 0; k < 16; k++) { const a = k * Math.PI / 16; dirs.push([Math.cos(a), Math.sin(a)]); }
+  function runLen(xx, yy, dx, dy){
+    let miss = 0, len = 0;
+    for (let t = 1; t <= M; t++) {
+      const px = Math.round(xx + dx * t), py = Math.round(yy + dy * t);
+      if (px < 0 || py < 0 || px >= w || py >= h) break;
+      // cho phép nét dày: kiểm tra pixel và 2 pixel bên cạnh vuông góc
+      const ok = dark[py * w + px] || (px + 1 < w && dark[py * w + px + 1]) || (px - 1 >= 0 && dark[py * w + px - 1]) || (py + 1 < h && dark[(py + 1) * w + px]) || (py - 1 >= 0 && dark[(py - 1) * w + px]);
+      if (ok) { len = t; miss = 0; } else { miss++; if (miss > 9) break; }
     }
-    const dirs = [horiz >= 3, vert >= 3, diag1 >= 3, diag2 >= 3].filter(Boolean).length;
-    if (dirs < 2) continue;
-    const px = x0 + xx, py = y0 + yy;
-    const dist = Math.hypot(px - x, py - y);
-    if (dist > R0) continue;
-    if (!best || dist < best.d) best = { d: dist, p: [px, py] };
+    return len;
   }
-  return best ? best.p : [x, y];
+  const cand = [];
+  const cx0 = Math.round(x - x0), cy0 = Math.round(y - y0);
+  for (let yy = Math.max(1, cy0 - R0); yy <= Math.min(h - 2, cy0 + R0); yy++) for (let xx = Math.max(1, cx0 - R0); xx <= Math.min(w - 2, cx0 + R0); xx++) {
+    const dist = Math.hypot(xx - cx0, yy - cy0);
+    if (dist > R0) continue;
+    let near = false;
+    for (let oy = -2; oy <= 2 && !near; oy++) for (let ox = -2; ox <= 2; ox++) { const px = xx + ox, py = yy + oy; if (px >= 0 && py >= 0 && px < w && py < h && dark[py * w + px]) { near = true; break; } }
+    if (!near) continue;
+    let longDirs = 0;
+    for (const [dx, dy] of dirs) {
+      const l1 = runLen(xx, yy, dx, dy), l2 = runLen(xx, yy, -dx, -dy);
+      if (Math.max(l1, l2) >= 22) longDirs++;
+    }
+    if (longDirs >= 2) cand.push({ x: xx, y: yy, dist, longDirs });
+  }
+  if (!cand.length) return [x, y];
+  // gom các điểm gần nhau thành một góc, lấy tâm cụm
+  cand.sort((a, b) => a.dist - b.dist);
+  const seed = cand[0];
+  const cluster = cand.filter(c => Math.hypot(c.x - seed.x, c.y - seed.y) <= 7);
+  // nếu có cụm khác gần hơn đáng kể thì đã chọn theo seed; lấy trọng tâm cụm
+  let sx = 0, sy = 0;
+  cluster.forEach(c => { sx += c.x; sy += c.y; });
+  return [Math.round(x0 + sx / cluster.length), Math.round(y0 + sy / cluster.length)];
 }
 
 $('#sdpSketch').addEventListener('click', e => {
@@ -299,6 +327,68 @@ $('#sdpClear').onclick = () => { st.clicks = []; drawSketch(); };
 
 function polyAreaPx(P){ let s = 0; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; s += a[0] * b[1] - b[0] * a[1]; } return Math.abs(s) / 2; }
 function edgePx(P){ return P.map((p, i) => { const q = P[(i + 1) % P.length]; return Math.hypot(q[0] - p[0], q[1] - p[1]); }); }
+
+
+function consecSums(L, kmax){
+  const n = L.length, out = [];
+  for (let i = 0; i < n; i++) {
+    let t = 0;
+    for (let k = 1; k <= Math.min(kmax, n); k++) { t += L[(i + k - 1) % n]; out.push(t); }
+  }
+  return out;
+}
+function scoreScale(E, sums, s){
+  let err = 0, W = 0;
+  for (const e of E) {
+    const m = e * s;
+    let rel = Infinity;
+    for (const l of sums) rel = Math.min(rel, Math.abs(m - l) / Math.max(l, 0.5));
+    err += e * Math.min(rel, 0.3); W += e;
+  }
+  return W ? err / W : 1;
+}
+function bestSumScale(E, L, kmax){
+  const sums = consecSums(L, kmax || 4);
+  let best = null;
+  for (const e of E) for (const l of sums) {
+    if (e < 3) continue;
+    const s = l / e;
+    if (!(s > 0.002 && s < 5)) continue;
+    const err = scoreScale(E, sums, s);
+    if (!best || err < best.err - 1e-9) best = { s, err, method: 'khớp tỷ lệ cạnh bấm với cạnh hoặc tổng cạnh liền nhau trong bảng' };
+  }
+  return best;
+}
+function fitScaleSmart(E, L){
+  if (E.length >= 3 && E.length === L.length) {
+    const f = fitScale(E, L);
+    if (f && f.err != null && f.err < 0.25 && f.method.indexOf('thứ tự') >= 0) return f;
+  }
+  if (E.length !== L.length) {
+    const per = E.reduce((a, b) => a + b, 0);
+    const sPer = L.reduce((a, b) => a + b, 0) / per;
+    // Bảng nhiều cạnh hơn hẳn số góc bấm: bảng gồm cạnh của nhiều thửa, không dùng chu vi cả bảng.
+    if (L.length >= 15 && L.length > 3 * E.length) {
+      const b = bestSumScale(E, L, 4);
+      if (b) return b;
+    }
+    return { s: sPer, err: null, method: 'theo chu vi (tổng chiều dài cạnh / chu vi hình bấm)' };
+  }
+  return fitScale(E, L);
+}
+function fitSubset(E, L){
+  // Người dùng đã bỏ tick các cạnh không thuộc thửa: các cạnh còn lại là ranh thửa này.
+  if (E.length === L.length) {
+    const f = fitScale(E, L);
+    if (f && f.err != null && f.err < 0.25) return f;
+  }
+  const per = E.reduce((a, b) => a + b, 0);
+  const sum = L.reduce((a, b) => a + b, 0);
+  const sPer = sum / per;
+  const b = bestSumScale(E, L, Math.min(L.length, 6));
+  if (b && b.err < 0.04 && Math.abs(b.s - sPer) / sPer < 0.08) return { s: b.s, err: b.err, method: 'khớp các cạnh đã tick' };
+  return { s: sPer, err: null, method: 'theo chu vi các cạnh đã tick' };
+}
 
 function fitScale(E, L){
   const n = E.length;
@@ -360,13 +450,14 @@ function drawPreview(P, s){
 
 function calc(){
   const P = st.clicks;
-  const L = readEdges(false);
+  const U = readUsed();
+  const L = U.used.length ? U.used : readEdges(false);
   const out = $('#sdpRes');
   out.className = 'sdpRes on';
   if (P.length < 3) { out.classList.add('bad'); out.textContent = 'Cần bấm ít nhất 3 góc thửa trên sơ đồ.'; return; }
   if (!L.length) { out.classList.add('bad'); out.textContent = 'Chưa có chiều dài cạnh. Hãy nhập chiều dài các cạnh vào bảng bên phải.'; return; }
   const E = edgePx(P);
-  const f = fitScale(E, L);
+  const f = U.subset ? fitSubset(E, L) : fitScaleSmart(E, L);
   const s = f.s;
   const A = polyAreaPx(P) * s * s;
   const per = E.reduce((a, b) => a + b, 0) * s;
@@ -386,7 +477,7 @@ function calc(){
   } else {
     cls = 'warn'; html += '<br>Chưa có diện tích trên sổ để so sánh. Hãy nhập vào ô «Diện tích ghi trên sổ».';
   }
-  if (note) { cls = 'warn'; html += '<br>⚠' + esc(note); }
+  if (note) { cls = 'warn'; html += '<br>⚠' + esc(note) + ' <button type="button" class="btn pri" id="sdpFixArea" style="font-size:1em;padding:8px 14px">Dùng ' + num(areaSo / 10) + ' m²</button>'; }
   if (P.length !== L.length) html += '<br>Lưu ý: số góc đã bấm (' + P.length + ') khác số cạnh trong bảng (' + L.length + ').';
   out.classList.add(cls);
   out.innerHTML = html;
@@ -394,6 +485,8 @@ function calc(){
   $('#sdpToMap').style.display = '';
   $('#sdpMapHint').style.display = '';
   window.GNHA_SDP_SHAPE = { area: A, scale: s, n: P.length, method: f.method, areaSo };
+  const fix = $('#sdpFixArea');
+  if (fix) fix.onclick = () => { $('#sdpAreaSo').value = String(Math.round(areaSo / 10 * 10) / 10).replace('.', ','); calc(); };
 }
 $('#sdpCalc').onclick = calc;
 

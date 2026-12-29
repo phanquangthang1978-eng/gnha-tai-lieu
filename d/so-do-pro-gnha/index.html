@@ -859,7 +859,7 @@ saveBasket();
 loadDEM();
 loadQH().then(() => { loadSample('baclieu'); if (window.innerWidth <= 900) showMobile('map'); });
 setMode('xem');
-window.GNHA_PRO = { S, parseCoords, area, perimeter, toWGS, fromWGS, buildDXF, geojsonObj, currentThua, loadSample, shift, demAt, map, get basket(){ return basket; }, toast, refresh, showMobile };
+window.GNHA_PRO = { setProvince, S, parseCoords, area, perimeter, toWGS, fromWGS, buildDXF, geojsonObj, currentThua, loadSample, shift, demAt, map, get basket(){ return basket; }, toast, refresh, showMobile };
 })();
 </script>
 <script src="lib/ocr/sodo-ocr.js"></script>

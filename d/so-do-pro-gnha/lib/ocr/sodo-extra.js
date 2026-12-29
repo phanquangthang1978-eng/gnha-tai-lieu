@@ -531,5 +531,75 @@ setTimeout(() => {
   if (!loadShared()) { home.classList.add('on'); setNext('chọn loại hồ sơ ở màn hình đầu, hoặc thả file sổ vào ô «thả file».'); }
 }, 400);
 
+
+// --- kinh tuyến trục theo tỉnh đọc trên sổ ---
+function sdpNorm(t){
+  return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/đ/g, 'd').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function pickMeridian(res){
+  if (!res || !res.info || !G.setProvince || !window.GNHA_DATA) return;
+  const text = sdpNorm((res.info.tinh || '') + ' ' + (res.info.diachi || ''));
+  if (!text) return;
+  const list = window.GNHA_DATA.kinh_tuyen.cu;
+  let best = null;
+  for (const r of list) {
+    const nm = sdpNorm(r[0].replace(/^TP\.\s*/, ''));
+    if (nm.length >= 4 && text.includes(nm) && (!best || nm.length > best.len)) best = { name: r[0], len: nm.length, cm: r[2] };
+  }
+  if (!best && /ho chi minh|tphcm|sai gon/.test(text)) best = { name: 'TP. Hồ Chí Minh', cm: "105°45'" };
+  if (!best) return;
+  G.setProvince('cu', best.name);
+  const note = document.getElementById('sdpKttNote') || (() => { const d = document.createElement('div'); d.id = 'sdpKttNote'; d.style.cssText = 'margin:6px 0;font-weight:600;color:#0f2a4a'; const host = document.getElementById('sdpInfo') || document.getElementById('ocrInfo'); if (host) host.after(d); return d; })();
+  note.textContent = 'Kinh tuyến trục tự chọn theo địa chỉ: ' + best.name + ' — ' + best.cm + '.';
+  window.GNHA_SDP_KTT = best;
+}
+const infoObs = document.getElementById('ocrInfo');
+if (infoObs) new MutationObserver(() => { const res = window.GNHA_SDP_LAST; if (res && res !== infoObs.__kttFor) { infoObs.__kttFor = res; setTimeout(() => pickMeridian(res), 50); } }).observe(infoObs, { childList: true, subtree: true, characterData: true });
+
+// --- khoanh tay trên ảnh vệ tinh: chỉnh tỷ lệ theo chiều dài cạnh ---
+(function(){
+  const anchor = document.getElementById('btnXongKhoanh');
+  if (!anchor) return;
+  const box = document.createElement('div');
+  box.id = 'sdpTraceBox';
+  box.style.cssText = 'margin-top:8px;padding:8px;border:1px solid #ccd5df;border-radius:8px;background:#fff';
+  box.innerHTML = '<label><b>Chiều dài cạnh đã biết (m)</b>, theo thứ tự các góc đã khoanh, cách nhau bằng dấu cách:<br><input id="sdpTraceEdges" type="text" placeholder="ví dụ: 20,5 12 21 11,8" style="width:100%;font-size:1em;padding:6px;margin-top:4px"></label><div style="margin-top:6px"><button type="button" class="btn pri sdpBig" id="sdpTraceFit">Chỉnh tỷ lệ theo chiều dài cạnh</button></div><div id="sdpTraceRes" style="margin-top:6px"></div>';
+  anchor.parentElement.after(box);
+  document.getElementById('sdpTraceFit').onclick = () => {
+    const out = document.getElementById('sdpTraceRes');
+    const pts = G.S.pts;
+    if (!pts || pts.length < 3) { out.textContent = 'Chưa có hình khoanh. Hãy khoanh thửa trên ảnh vệ tinh rồi bấm «Hoàn tất khoanh vùng».'; return; }
+    const L = (document.getElementById('sdpTraceEdges').value.match(/\d+(?:[.,]\d+)?/g) || []).map(v => parseFloat(v.replace(',', '.'))).filter(v => v > 0);
+    if (!L.length) { out.textContent = 'Hãy nhập chiều dài các cạnh, ví dụ: 20,5 12 21 11,8'; return; }
+    const n = pts.length;
+    const E = pts.map((p, i) => { const q = pts[(i + 1) % n]; return Math.hypot(q.x - p.x, q.y - p.y); });
+    let s;
+    if (L.length === n) {
+      let best = null;
+      for (const rev of [false, true]) {
+        const LL = rev ? L.slice().reverse() : L.slice();
+        for (let sh = 0; sh < n; sh++) {
+          let num = 0, den = 0;
+          for (let i = 0; i < n; i++) { const l = LL[(i + sh) % n]; num += E[i] * l; den += E[i] * E[i]; }
+          const ss = num / den;
+          let err = 0;
+          for (let i = 0; i < n; i++) { const l = LL[(i + sh) % n]; err += Math.pow(E[i] * ss - l, 2); }
+          if (!best || err < best.err) best = { s: ss, err };
+        }
+      }
+      s = best.s;
+    } else {
+      s = L.reduce((a, b) => a + b, 0) / E.reduce((a, b) => a + b, 0);
+    }
+    const cx = pts.reduce((a, p) => a + p.x, 0) / n, cy = pts.reduce((a, p) => a + p.y, 0) / n;
+    G.S.pts = pts.map(p => ({ ...p, x: +(cx + (p.x - cx) * s).toFixed(3), y: +(cy + (p.y - cy) * s).toFixed(3) }));
+    G.S.origin = G.S.pts.map(p => ({ ...p }));
+    G.refresh(true);
+    const A = G.area(G.S.pts);
+    out.innerHTML = 'Đã chỉnh tỷ lệ ×' + s.toFixed(3).replace('.', ',') + '. Diện tích sau chỉnh: <b>' + A.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' m²</b>. Độ tin cậy: VỪA.';
+    confidence('vua');
+  };
+})();
+
 window.GNHA_SDP_EXTRA = { startFiles, chooseMode, shapeCanvas, jpegPdf };
 })();
