@@ -448,7 +448,31 @@ function drawPreview(P, s){
   });
 }
 
+function segCross(a, b, c, d){
+  const o = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+  return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0;
+}
+function isTwisted(P){
+  const n = P.length; if (n < 4) return false;
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+    if (j === i + 1 || (i === 0 && j === n - 1)) continue;
+    if (segCross(P[i], P[(i + 1) % n], P[j], P[(j + 1) % n])) return true;
+  }
+  return false;
+}
+function untwistClicks(){
+  // Thửa 509: bấm các góc không theo vòng quanh thửa thì hình bị xoắn (cạnh cắt nhau) và diện tích sai.
+  // Nếu các cạnh cắt nhau, xếp lại các góc theo vòng quanh tâm thửa.
+  const P = st.clicks;
+  if (!isTwisted(P)) return false;
+  const cx = P.reduce((a, p) => a + p[0], 0) / P.length, cy = P.reduce((a, p) => a + p[1], 0) / P.length;
+  const Q = P.slice().sort((a, b) => Math.atan2(a[1] - cy, a[0] - cx) - Math.atan2(b[1] - cy, b[0] - cx));
+  if (isTwisted(Q)) return false;
+  st.clicks = Q; drawSketch();
+  return true;
+}
 function calc(){
+  const untwisted = untwistClicks();
   const P = st.clicks;
   const U = readUsed();
   const L = U.used.length ? U.used : readEdges(false);
@@ -458,7 +482,26 @@ function calc(){
   if (!L.length) { out.classList.add('bad'); out.textContent = 'Chưa có chiều dài cạnh. Hãy nhập chiều dài các cạnh vào bảng bên phải.'; return; }
   const E = edgePx(P);
   const f = U.subset ? fitSubset(E, L) : fitScaleSmart(E, L);
-  const s = f.s;
+  let s = f.s;
+  // Thửa 509: bảng cạnh gồm nhiều thửa vẽ chung, có nhiều tỷ lệ cùng khớp cạnh, nên máy tính và điện thoại
+  // (lệch 1 px khi bám góc) có thể chọn tỷ lệ khác nhau. Trong các tỷ lệ khớp cạnh tốt gần bằng nhau,
+  // chọn tỷ lệ cho diện tích gần diện tích ghi trên sổ nhất.
+  const areaRef = parseNum($('#sdpAreaSo').value);
+  if (!U.subset && areaRef > 0 && E.length !== L.length && L.length >= 15 && L.length > 3 * E.length) {
+    const A0 = polyAreaPx(P);
+    const refs = [areaRef, areaRef / 10];
+    const errOf = t => { let e0 = 0; for (const e of E) { let rel = Infinity; for (const l of L) rel = Math.min(rel, Math.abs(e * t - l) / Math.max(l, 0.5)); e0 += Math.min(rel, 0.3); } return e0 / E.length; };
+    const cands = [s];
+    for (const e of E) for (const l of L) { if (e > 3 && l >= 3) { const t = l / e; if (t > 0.002 && t < 5) cands.push(t); } }
+    const eBest = Math.min(...cands.map(errOf));
+    let pick = s, pickD = Math.min(...refs.map(a => Math.abs(A0 * s * s - a) / a));
+    for (const t of cands) {
+      if (errOf(t) > eBest + 0.015) continue;
+      const d = Math.min(...refs.map(a => Math.abs(A0 * t * t - a) / a));
+      if (d < pickD - 1e-6) { pickD = d; pick = t; }
+    }
+    s = pick;
+  }
   const A = polyAreaPx(P) * s * s;
   const per = E.reduce((a, b) => a + b, 0) * s;
   st.shape = { P: P.map(p => p.slice()), s, A };
@@ -482,9 +525,10 @@ function calc(){
     const ok = areaSo && Math.abs((A - areaSo) / areaSo) <= 0.05;
     html += ok
       ? '<br>ℹ Bảng trên sổ có ' + L.length + ' cạnh (gồm cả thửa bên cạnh vẽ chung sơ đồ), thửa này có ' + P.length + ' góc. Diện tích đã khớp nên kết quả dùng được.'
-      : '<br>Lưu ý: số góc đã bấm (' + P.length + ') khác số cạnh trong bảng (' + L.length + '). Nếu sơ đồ vẽ chung nhiều thửa, hãy bỏ tick «Dùng» ở các cạnh không thuộc thửa này.';
+      : '<br>Lưu ý: số góc đã bấm (' + P.length + ') khác số cạnh trong bảng (' + L.length + '). Nếu sơ đồ vẽ chung nhiều thửa, hãy bỏ tick «Dùng» ở các cạnh không thuộc thửa này trong bảng cạnh bên phải (chỉ giữ lại các cạnh của đúng thửa đang bấm), rồi bấm lại «Tính hình thửa & diện tích».';
   }
   out.classList.add(cls);
+  if (untwisted) html += '<br>ℹ Các góc đã bấm không theo vòng quanh thửa nên hình bị xoắn. Máy đã tự xếp lại các góc theo vòng quanh thửa.';
   out.innerHTML = html;
   drawPreview(P, s);
   $('#sdpToMap').style.display = '';

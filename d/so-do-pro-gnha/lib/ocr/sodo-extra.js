@@ -368,8 +368,8 @@ $('#sdpShare').onclick = async () => {
   if (!ensureOnMap()) return;
   const P = G.S.pts.filter(p => isFinite(p.x) && isFinite(p.y));
   const info = (st.res && st.res.info) || {};
-  const data = { p: P.map(p => [+p.x.toFixed(2), +p.y.toFixed(2)]), t: info.thua || '', to: info.to || '', c: $('#sdpConf').dataset.kind || 'vua', n: G.S.name || '' };
-  const url = location.origin + location.pathname + '#sdp=' + b64u(JSON.stringify(data));
+  const data = { p: P.map(p => [+p.x.toFixed(2), +p.y.toFixed(2)]), t: info.thua || '', to: info.to || '', c: $('#sdpConf').dataset.kind || 'vua', n: G.S.name || '', cm: G.S.cm, z: G.S.zone, he: G.S.he, dm: G.S.dm, ti: G.S.tinh, g: P.map(p => p.gc || '') };
+  const url = location.origin + location.pathname + '#sdp=' + b64u(JSON.stringify(data)) + (window.__v4Share3D ? '&xem=3d' : '');
   try { await navigator.clipboard.writeText(url); toast('Đã chép link chia sẻ. Dán vào Zalo hoặc tin nhắn để gửi.'); }
   catch (e) { prompt('Chép link này để chia sẻ:', url); }
   setNext('dán link vừa chép vào Zalo hoặc tin nhắn để gửi cho người khác.');
@@ -379,7 +379,9 @@ function loadShared(){
   if (!m) return false;
   try {
     const d = JSON.parse(unb64u(m[1]));
-    const pts = d.p.map(a => ({ x: a[0], y: a[1], z: '', gc: '' }));
+    if (d.cm) { try { G.setProvince(d.dm || 'cu', d.ti); } catch(e){} G.S.cm = d.cm; G.S.zone = d.z || 3; G.S.he = d.he || 'vn2000'; }
+    const pts = d.p.map((a, i) => ({ x: a[0], y: a[1], z: '', gc: (d.g && d.g[i]) || '' }));
+    if (/xem=3d/.test(location.hash)) setTimeout(() => { const b = document.querySelector('#v4Btn3D'); if (window.GNHA_V4 && GNHA_V4.open3D) GNHA_V4.open3D(); else if (b) b.click(); }, 2500);
     G.S.pts = pts; G.S.origin = pts.map(p => ({...p})); G.S.movedN = G.S.movedE = 0; G.S.name = d.n || ('Thửa ' + (d.t || '') + ' (từ link chia sẻ)');
     G.refresh(true);
     home.classList.remove('on');

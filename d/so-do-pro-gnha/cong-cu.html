@@ -220,7 +220,7 @@ footer b{color:#fff}
     <div class="maptop">
       <div class="card row" style="gap:4px"><span style="font-size:12px">Nền:</span><span class="seg" id="nenSeg"><button data-nen="vetinh" class="on">Vệ tinh</button><button data-nen="hybrid">Google hybrid</button><button data-nen="sang">Bản đồ sáng</button></span></div>
       <div class="card row" style="gap:4px"><span class="seg" id="mauSeg"><button data-mau-cd="tt16" class="on">Chuẩn Bộ Xây dựng (TT16/2025/TT-BXD)</button><button data-mau-cd="gnha">Tông Gnhà dịu mắt</button></span></div>
-      <div class="card row" style="gap:4px"><label style="font-size:12px"><input type="checkbox" id="qhBat" checked> Lớp QHPK mẫu</label><input type="range" id="qhMo" min="0" max="100" value="65" style="width:70px" title="Độ mờ"><label style="font-size:12px"><input type="checkbox" id="qhNhan" checked> Nhãn KH</label><button class="btn sm" id="btnNapBL">Nạp mẫu Bạc Liêu</button></div>
+      <div class="card row" style="gap:4px"><label style="font-size:12px"><input type="checkbox" id="qhBat" checked> Lớp quy hoạch QHPK</label><input type="range" id="qhMo" min="0" max="100" value="65" style="width:70px" title="Độ mờ"><label style="font-size:12px"><input type="checkbox" id="qhNhan" checked> Nhãn KH</label><button class="btn sm" id="btnNapBL">Về xã Long Điền</button></div>
     </div>
     <div class="modehint" id="modehint" style="display:none"></div>
     <div class="card legend" id="legend"><h4 id="legendTitle">Chú giải QHPK ▾</h4><div id="legendBody"></div></div>
@@ -368,9 +368,9 @@ function updateSummary(){
 }
 
 // ---------- Map ----------
-const map = L.map('map', { zoomControl: true, preferCanvas: false }).setView([16.2, 106.5], 6);
+const map = L.map('map', { zoomControl: true, preferCanvas: false, zoomAnimation: true, markerZoomAnimation: true, fadeAnimation: true, zoomAnimationThreshold: 4 }).setView([16.2, 106.5], 6);
 const bases = {
-  vetinh: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 21, maxNativeZoom: 19, attribution: 'Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics' }),
+  vetinh: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 21, maxNativeZoom: 18, keepBuffer: 6, updateWhenZooming: true, updateWhenIdle: false, attribution: 'Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics' }),
   hybrid: L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', { subdomains: ['0','1','2','3'], maxZoom: 21, attribution: 'Ảnh: Google' }),
   sang: L.layerGroup()
 };
@@ -615,10 +615,10 @@ function updateQHStat(){
         agg[key].a += a;
       });
       const rows = Object.entries(agg).sort((x, y) => y[1].a - x[1].a);
-      if (!rows.length) html += '<div class="hint">Thửa nằm ngoài vùng QHPK mẫu (chỉ có mẫu xã Long Điền, Bạc Liêu).</div>';
+      if (!rows.length) html += '<div class="hint">Khu vực này Gnhà đang cập nhật quy hoạch.</div>';
       else {
-        html += '<div style="margin-top:4px"><b>Giao cắt QHPK mẫu:</b></div><table><tbody>' + rows.map(([kh, v]) => '<tr><td><i style="display:inline-block;width:11px;height:11px;border:1px solid #555;background:' + colorOf(v.p) + '"></i> <b>' + esc(kh) + '</b> ' + esc(v.ten) + '</td><td style="text-align:right">' + fmt(v.a) + ' m²</td><td style="text-align:right">' + fmt(v.a / A * 100, 1) + '%</td></tr>').join('') +
-          (A - inside > 0.5 ? '<tr><td>Ngoài lớp QHPK mẫu</td><td style="text-align:right">' + fmt(A - inside) + ' m²</td><td style="text-align:right">' + fmt((A - inside) / A * 100, 1) + '%</td></tr>' : '') + '</tbody></table>';
+        html += '<div style="margin-top:4px"><b>Giao cắt quy hoạch:</b></div><table><tbody>' + rows.map(([kh, v]) => '<tr><td><i style="display:inline-block;width:11px;height:11px;border:1px solid #555;background:' + colorOf(v.p) + '"></i> <b>' + esc(kh) + '</b> ' + esc(v.ten) + '</td><td style="text-align:right">' + fmt(v.a) + ' m²</td><td style="text-align:right">' + fmt(v.a / A * 100, 1) + '%</td></tr>').join('') +
+          (A - inside > 0.5 ? '<tr><td>Ngoài lớp quy hoạch</td><td style="text-align:right">' + fmt(A - inside) + ' m²</td><td style="text-align:right">' + fmt((A - inside) / A * 100, 1) + '%</td></tr>' : '') + '</tbody></table>';
       }
     } catch (e) { html += '<div class="hint">Không tính được giao cắt: ' + esc(e.message) + '</div>'; }
   }
@@ -866,6 +866,8 @@ window.GNHA_PRO = { setProvince, S, parseCoords, area, perimeter, toWGS, fromWGS
 <script src="lib/ocr/sodo-run.js"></script>
 <script src="lib/ocr/sodo-ui.js"></script>
 <script src="lib/ocr/sodo-extra.js"></script>
+<link rel="stylesheet" href="lib/ocr/sodo-v4.css">
 <script src="lib/ocr/sodo-layout.js"></script>
+<script src="lib/ocr/sodo-v4.js"></script>
 </body>
 </html>

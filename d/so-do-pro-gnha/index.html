@@ -36,6 +36,7 @@ h2{color:#0f2a4a;font-size:28px;margin:34px 0 12px}
 footer{text-align:center;color:#5d6b7a;padding:20px;font-size:15px}
 @media (max-width:860px){.hero,.grid3,.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.hero h1{font-size:28px}.btn.big{font-size:22px;width:100%}}
 @media (max-width:480px){.grid4{grid-template-columns:1fr}}
+.ic{font-size:36px}.vals .card h3,.role h3{margin:4px 0}.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.role{display:block;text-decoration:none;color:inherit;border:2px solid #0f2a4a}.role:hover{background:#fff7df}.role p{margin:6px 0}
 </style>
 <script>
 (function(){
@@ -47,7 +48,7 @@ footer{text-align:center;color:#5d6b7a;padding:20px;font-size:15px}
 <body>
 <header>
   <div class="brand"><div class="logo">G</div><div><b>Gnhà Sổ đỏ Pro</b><small>Công ty Cổ phần Gnhà</small></div></div>
-  <a class="btn gold" href="cong-cu.html">Vào công cụ tra cứu →</a>
+  <a class="btn gold" href="cong-cu.html#tai-so">Vào công cụ tra cứu →</a>
 </header>
 <main>
   <section class="hero">
@@ -55,7 +56,7 @@ footer{text-align:center;color:#5d6b7a;padding:20px;font-size:15px}
       <h1>Đọc Sổ đỏ, dựng hình thửa và xem quy hoạch ngay trên trình duyệt</h1>
       <p><b>Gnhà Sổ đỏ Pro</b> giúp anh/chị tải lên Sổ đỏ (file PDF hoặc ảnh chụp), máy tự đọc thông tin, tính diện tích, vẽ hình thửa lên bản đồ và chồng lớp quy hoạch.</p>
       <p>Dùng để <b>kiểm tra sổ trước khi mua bán</b>, <b>kiểm tra diện tích</b> và <b>xem quy hoạch</b> của thửa đất. Không cần cài phần mềm, không cần khóa.</p>
-      <div style="margin-top:14px"><a class="btn gold big" href="cong-cu.html">Vào công cụ tra cứu →</a></div>
+      <div style="margin-top:14px"><a class="btn gold big" href="cong-cu.html#tai-so">Vào công cụ tra cứu →</a></div>
     </div>
     <div>
       <video src="video/mau_tong_hop.mp4" autoplay muted loop controls playsinline preload="metadata"></video>
@@ -63,48 +64,35 @@ footer{text-align:center;color:#5d6b7a;padding:20px;font-size:15px}
     </div>
   </section>
 
-  <h2>Ai dùng phần mềm này?</h2>
-  <div class="who"><span>Người mua đất</span><span>Người bán đất</span><span>Môi giới</span><span>Cán bộ địa chính</span><span>Công ty đo vẽ</span></div>
+  
+  <h2>Phần mềm giúp được gì cho anh/chị?</h2>
+  <div class="grid3 vals">
+    <div class="card"><div class="ic">📐</div><h3>Diện tích đúng hay lệch</h3>So diện tích tính từ hình với diện tích ghi trên sổ, lệch quá 5% là báo ngay.</div>
+    <div class="card"><div class="ic">🗺️</div><h3>Thửa nằm trên quy hoạch nào</h3>Chồng lớp quy hoạch lên thửa, ghi rõ từng loại đất bao nhiêu m² và bao nhiêu %.</div>
+    <div class="card"><div class="ic">📍</div><h3>Tọa độ VN2000 và GPS</h3>Bảng tọa độ từng góc theo VN2000 đúng kinh tuyến trục, kèm vĩ độ, kinh độ để mở Google Maps.</div>
+    <div class="card"><div class="ic">📄</div><h3>Xuất file dùng ngay</h3>Xuất DXF cho AutoCAD, KML cho Google Earth, CSV cho Excel, PDF để in hoặc gửi khách.</div>
+    <div class="card"><div class="ic">🌐</div><h3>Đăng tin 3D 360°</h3>Gắn ảnh thật vào mô hình 3D quay 360° trên đúng thửa, gửi link cho khách xem.</div>
+    <div class="card"><div class="ic">⛰️</div><h3>Cao độ và địa chỉ</h3>Xem cao độ mặt đất và địa chỉ theo xã mới 2 cấp lẫn xã cũ 3 cấp.</div>
+  </div>
+
+  <h2>Anh/chị là ai? Chọn để xem phần mềm giúp gì cho mình</h2>
+  <div class="roles">
+    <a class="card role" href="cong-cu.html?doi-tuong=nganhang#tai-so"><div class="ic">🏦</div><h3>Ngân hàng</h3><p><b>Nỗi lo:</b> tài sản thế chấp bị dính quy hoạch hoặc lệch diện tích mà không biết.</p><p><b>Giải quyết:</b> kiểm diện tích và quy hoạch tài sản thế chấp, phát hiện thửa dính quy hoạch hay lệch diện tích.</p><p><b>Nhận được:</b> phiếu PDF thẩm định có diện tích, độ lệch, loại đất quy hoạch và tọa độ để đưa vào hồ sơ.</p></a>
+    <a class="card role" href="cong-cu.html?doi-tuong=moigioi#tai-so"><div class="ic">🤝</div><h3>Môi giới</h3><p><b>Giá trị số 1: Đăng tin 3D 360°</b> – gắn ảnh thật vào mô hình 3D quay 360° trên đúng thửa, có quy hoạch, gửi link Zalo cho khách.</p><p><b>Nỗi lo:</b> nhận bán nhầm thửa dính quy hoạch, gửi khách thông tin khó hình dung.</p><p><b>Giải quyết:</b> kiểm sổ trước khi nhận bán.</p><p><b>Nhận được:</b> link chia sẻ thửa và tin 3D 360° để gửi khách.</p></a>
+    <a class="card role" href="cong-cu.html?doi-tuong=canbo#tai-so"><div class="ic">📐</div><h3>Cán bộ đo vẽ / cán bộ nhà nước</h3><p><b>Nỗi lo:</b> sai múi chiếu, sai kinh tuyến trục, mất thời gian kiểm lỗi.</p><p><b>Giải quyết:</b> tự chọn kinh tuyến trục theo tỉnh, kiểm tra diện tích và thứ tự góc.</p><p><b>Nhận được:</b> tọa độ VN2000 đúng múi chiếu, file DXF, cảnh báo khi lệch hoặc ranh tự cắt.</p></a>
+    <a class="card role" href="cong-cu.html?doi-tuong=congty#tai-so"><div class="ic">🏗️</div><h3>Công ty đo vẽ</h3><p><b>Nỗi lo:</b> sổ cũ không có tọa độ, dựng lại thủ công mất nhiều thời gian.</p><p><b>Giải quyết:</b> dựng nhanh hình thửa từ sổ cũ chỉ có chiều dài cạnh, chuyển đổi hệ tọa độ.</p><p><b>Nhận được:</b> hình thửa đúng kích thước, xuất DXF/KML/GeoJSON.</p></a>
+    <a class="card role" href="cong-cu.html?doi-tuong=muaban#tai-so"><div class="ic">🏠</div><h3>Người mua bán</h3><p><b>Nỗi lo:</b> đặt cọc rồi mới biết thửa thiếu diện tích hoặc dính quy hoạch.</p><p><b>Giải quyết:</b> kiểm tra trước khi đặt cọc.</p><p><b>Nhận được:</b> câu trả lời rõ thửa có đúng diện tích không, có dính quy hoạch không.</p></a>
+  </div>
 
   <h2>Các bước làm</h2>
   <div class="grid4">
-    <div class="card"><h3>Bước 1</h3>Chọn trường hợp: có tọa độ, sổ cũ chỉ có cạnh, không có sổ, hoặc sơ đồ vẽ tay.</div>
-    <div class="card"><h3>Bước 2</h3>Thả file sổ vào ô tải lên. Máy tự đọc thông tin trên sổ.</div>
-    <div class="card"><h3>Bước 3</h3>Nếu sổ không có tọa độ, bấm các góc thửa trên sơ đồ. Máy tính diện tích và so với sổ.</div>
-    <div class="card"><h3>Bước 4</h3>Đưa hình thửa lên bản đồ, xem quy hoạch, rồi xuất file hoặc chia sẻ link.</div>
+    <div class="card"><h3>Bước 1</h3>Thả file sổ vào ô tải lên. Máy tự đọc thông tin trên sổ.</div>
+    <div class="card"><h3>Bước 2</h3>Nếu sổ không có tọa độ, kiểm tra bảng cạnh rồi bấm các góc thửa trên sơ đồ.</div>
+    <div class="card"><h3>Bước 3</h3>Đặt thửa vào đúng vị trí thật trên bản đồ.</div>
+    <div class="card"><h3>Bước 4</h3>Xem quy hoạch, tọa độ, rồi xuất file hoặc chia sẻ link.</div>
   </div>
 
-  <h2>Khách nhận được gì &amp; tại sao cần dùng</h2>
-  <div class="grid2">
-    <div class="card"><h3>Khách nhận được gì</h3>
-      <ul>
-        <li>Diện tích thửa, so với diện tích ghi trên sổ</li>
-        <li>Hình thửa trên bản đồ</li>
-        <li>Quy hoạch chồng lên thửa</li>
-        <li>Cao độ mặt đất</li>
-        <li>File DXF, KML, PDF</li>
-        <li>Link chia sẻ thửa</li>
-        <li>Mức tin cậy của kết quả</li>
-      </ul></div>
-    <div class="card"><h3>Tại sao cần dùng</h3>
-      <ul>
-        <li>Kiểm tra sổ trước khi mua hoặc bán</li>
-        <li>Phát hiện diện tích bị lệch</li>
-        <li>Biết quy hoạch ngay tại thửa</li>
-        <li>Không cần cài phần mềm</li>
-        <li>Không cần khóa</li>
-      </ul></div>
-  </div>
-
-  <h2>Bốn trường hợp thường gặp</h2>
-  <div class="grid4">
-    <div class="card case"><h3><span class="n">1</span>Có sổ, có tọa độ</h3>Sổ có bảng tọa độ ở góc thửa. Tải file lên, máy tự vẽ thửa.</div>
-    <div class="card case"><h3><span class="n">2</span>Sổ cũ chỉ có cạnh</h3>Sổ chỉ có sơ đồ và bảng chiều dài cạnh. Tải lên, bấm các góc thửa trên sơ đồ.</div>
-    <div class="card case"><h3><span class="n">3</span>Không có sổ</h3>Tìm theo địa chỉ hoặc link bản đồ, rồi khoanh thửa trên ảnh vệ tinh.</div>
-    <div class="card case"><h3><span class="n">4</span>Sơ đồ vẽ tay / trích đo</h3>Chụp ảnh sơ đồ, bấm các góc và nhập chiều dài cạnh.</div>
-  </div>
-
-  <div class="cta"><a class="btn gold big" href="cong-cu.html">Vào công cụ tra cứu →</a></div>
+<div class="cta"><a class="btn gold big" href="cong-cu.html#tai-so">Vào công cụ tra cứu →</a></div>
 </main>
 <footer>Gnhà Sổ đỏ Pro · Công ty Cổ phần Gnhà</footer>
 </body>
