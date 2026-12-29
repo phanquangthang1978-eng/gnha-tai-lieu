@@ -103,9 +103,11 @@ function bigDrop(){
   d.classList.add('sdpBigDrop');
   const inp = d.querySelector('input[type=file]');
   const prev = d.querySelector('#ocrPrev');
+  const filesLbl = d.querySelector('#sdpFiles');
   d.innerHTML = '<div>📄 Thả file sổ vào đây hoặc bấm để chọn</div><small>PDF, ảnh chụp đều được. Chọn được nhiều file cùng lúc.</small><button type="button" class="btn pri" id="btnChonAnh">Chọn file sổ</button>';
   if (inp) d.appendChild(inp);
-  if (prev) d.appendChild(prev);
+  if (filesLbl) d.appendChild(filesLbl); else { const f = document.createElement('div'); f.id = 'sdpFiles'; d.appendChild(f); }
+  if (prev) d.appendChild(prev); else { const p = document.createElement('div'); p.id = 'ocrPrev'; d.appendChild(p); }
   const b = d.querySelector('#btnChonAnh');
   b.onclick = e => { e.stopPropagation(); if (inp) inp.click(); };
   d.onclick = e => { if (e.target.closest('#ocrPrev')) return; if (inp) inp.click(); };
@@ -233,6 +235,7 @@ fetch('data/huyen_ranh.geojson').then(r => r.json()).then(j => {
 }).catch(() => {});
 
 // thay nền sáng (bên thứ ba) bằng nền Gnhà tự dựng
+
 const sangBtn = document.querySelector('#nenSeg button[data-nen="sang"]');
 if (sangBtn) sangBtn.textContent = 'Bản đồ Gnhà';
 const seg = document.getElementById('nenSeg');

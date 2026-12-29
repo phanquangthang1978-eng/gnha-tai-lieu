@@ -372,7 +372,7 @@ const map = L.map('map', { zoomControl: true, preferCanvas: false }).setView([16
 const bases = {
   vetinh: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 21, maxNativeZoom: 19, attribution: 'Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics' }),
   hybrid: L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', { subdomains: ['0','1','2','3'], maxZoom: 21, attribution: 'Ảnh: Google' }),
-  sang: L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 21, maxNativeZoom: 20, attribution: '© OpenStreetMap, © CARTO' })
+  sang: L.layerGroup()
 };
 let curBase = bases.vetinh.addTo(map);
 $('#nenSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; map.removeLayer(curBase); curBase = bases[b.dataset.nen].addTo(map); curBase.bringToBack(); $$('#nenSeg button').forEach(x => x.classList.toggle('on', x === b)); };
