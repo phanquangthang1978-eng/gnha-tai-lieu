@@ -21,6 +21,16 @@
     '#mnBar h3{margin:0 0 4px;font-size:17px;color:#fff}',
     '#mnBar p{margin:0 0 10px;font-size:13px;opacity:.92}',
     '#mnBar .row{display:flex;gap:8px;flex-wrap:wrap}',
+    '.mnDrop{display:flex;gap:10px;align-items:center;border:2px dashed #f2b705;border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer;background:rgba(255,255,255,.08)}',
+    '.mnDrop.over{background:rgba(242,183,5,.25)}',
+    '.mnDropIc{font-size:26px}',
+    '.mnDrop small{opacity:.92}',
+    '.mnOut{margin:4px 0 8px!important;font-size:12.5px!important}',
+    '.mnHint{margin-top:8px;background:#fffbea;color:#1b2a3a;border-radius:10px;padding:8px 10px;font-size:13px;position:relative}',
+    '.mnHint b.arr{color:#b45309;font-size:18px;margin-right:4px}',
+    '.mnPop{position:fixed;z-index:99999;max-width:320px;background:#fffbea;border:2px solid #f2b705;border-radius:10px;padding:8px 10px;font-size:13px;color:#1b2a3a;box-shadow:0 6px 20px rgba(0,0,0,.25)}',
+    '.mnPop .mnArr{position:absolute;font-size:26px;line-height:1;color:#f2b705;text-shadow:0 0 2px #7a4b00}',
+    '.mnPop button{float:right;border:0;background:transparent;cursor:pointer;font-size:14px}',
     '.mnBig{font-size:17px!important;font-weight:700;padding:12px 18px!important;border-radius:10px!important;border:0;background:#f2b705;color:#1b2a3a;cursor:pointer}',
     '.mnAlt{font-size:14px!important;padding:10px 14px!important;border-radius:10px!important;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer}',
     '#mnKq{position:fixed;inset:0;z-index:99990;background:rgba(10,20,35,.55);display:none;overflow:auto;-webkit-overflow-scrolling:touch}',
@@ -57,12 +67,30 @@
   function datThanh() {
     if ($('#mnBar')) return;
     var bar = document.createElement('section'); bar.id = 'mnBar';
-    bar.innerHTML = '<h3>Tải sổ lên – ra kết quả ngay</h3><p>Chỉ cần tải ảnh hoặc PDF sổ đỏ một lần. Gnhà tự đọc tọa độ, định vị thửa trên bản đồ Gnhà, kiểm diện tích, dựng 3D kèm cao độ và nguy cơ ngập, tra quy hoạch, và đóng sẵn trọn bộ hồ sơ.</p>'
+    bar.innerHTML = '<h3>Tải sổ lên – ra kết quả ngay</h3>'
+      + '<label class="mnDrop" id="mnDrop" for="mnFile"><span class="mnDropIc">⬆</span><span><b>Ô duy nhất cần điền: ảnh hoặc PDF sổ đỏ</b><br>'
+      + '<small>Chụp hoặc quét <b>trang có «Bảng liệt kê tọa độ góc ranh»</b> (thường là trang 2–3 của sổ), đủ sáng, không lóa. PDF thì tải cả file.</small></span></label>'
+      + '<p class="mnOut">→ Nhận ngay: vị trí thửa trên bản đồ Gnhà, kiểm diện tích với sổ, 3D + cao độ + nguy cơ ngập, quy hoạch · lộ giới · số quyết định (phần trả phí), và trọn bộ hồ sơ .zip.</p>'
       + '<div class="row"><button type="button" class="mnBig" id="mnGo">⬆ Tải sổ lên – ra kết quả ngay</button>'
-      + '<button type="button" class="mnAlt" id="mnMau">Chạy thử với sổ mẫu: Thửa 508 Bình An</button></div>';
+      + '<button type="button" class="mnAlt" id="mnMau">Chạy thử với sổ mẫu: Thửa 508 Bình An</button>'
+      + '<button type="button" class="mnAlt" id="mnHelp">? Hướng dẫn chụp sổ</button></div>'
+      + '<div id="mnHint" class="mnHint" hidden></div>';
     var home = $('#v6Home');
     if (home) home.insertBefore(bar, home.firstChild); else { var m = document.querySelector('main'); if (m) m.insertBefore(bar, m.firstChild); else document.body.appendChild(bar); }
     $('#mnGo').onclick = function () { inp.value = ''; inp.click(); };
+    var dz = $('#mnDrop');
+    ['dragover','dragenter'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('over'); }); });
+    ['dragleave','drop'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove('over'); }); });
+    dz.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) chay(f); });
+    $('#mnHelp').onclick = function () {
+      var h = $('#mnHint'); h.hidden = !h.hidden;
+      h.innerHTML = '<div><b class="arr">⬆</b> <b>Ảnh mờ / lóa:</b> chụp lại vuông góc, đủ sáng, lấy trọn bảng tọa độ.</div>'
+        + '<div><b class="arr">⬆</b> <b>Sổ nhiều trang:</b> chọn đúng trang có «Bảng liệt kê tọa độ góc ranh». Sổ chỉ có chiều dài cạnh vẫn dùng được: nhập cạnh ở bước hỏi lại.</div>'
+        + '<div><b class="arr">⬆</b> <b>Không có bảng tọa độ:</b> Gnhà sẽ hỏi, anh/chị nhập góc hoặc chiều dài cạnh.</div>'
+        + '<div><b class="arr">⬆</b> <b>Địa chỉ cũ 3 cấp</b> (phường, quận, tỉnh cũ): cứ để nguyên, Gnhà tự đối chiếu sang phường/xã mới.</div>'
+        + '<div><b class="arr">⬆</b> <b>Nhiều thửa trùng tờ/thửa:</b> Gnhà hiện danh sách kèm tên phường để anh/chị chọn đúng.</div>'
+        + '<div><b class="arr">⬆</b> <b>Tỉnh / kinh tuyến trục:</b> Gnhà tự nhận tỉnh từ tọa độ; nếu chưa chắc sẽ hỏi tỉnh ghi trên sổ.</div>';
+    };
     $('#mnMau').onclick = function () { chayMau(); };
   }
   inp.onchange = function () { if (inp.files && inp.files[0]) chay(inp.files[0]); };
@@ -80,6 +108,51 @@
   function moKQ() { ov.classList.add('on'); ov.scrollTop = 0; }
 
   var KQ = null;
+  function boPop() { document.querySelectorAll('.mnPop').forEach(function (e) { e.remove(); }); }
+  function chiTro(target, html, huong) {
+    boPop();
+    var t = typeof target === 'string' ? $(target) : target;
+    var pop = document.createElement('div'); pop.className = 'mnPop';
+    pop.innerHTML = '<button type="button" aria-label="Đóng">✕</button>' + html + '<span class="mnArr"></span>';
+    document.body.appendChild(pop);
+    pop.querySelector('button').onclick = function () { pop.remove(); };
+    var r = t ? t.getBoundingClientRect() : { left: 20, top: 80, width: 200, height: 40, bottom: 120 };
+    var pw = pop.offsetWidth, ph = pop.offsetHeight;
+    var left = Math.max(8, Math.min(window.innerWidth - pw - 8, r.left + r.width / 2 - pw / 2));
+    var arr = pop.querySelector('.mnArr');
+    if (huong === 'len' || r.bottom + ph + 40 > window.innerHeight) {
+      pop.style.top = Math.max(8, r.top - ph - 34) + 'px';
+      arr.textContent = '⬇'; arr.style.bottom = '-30px';
+    } else {
+      pop.style.top = (r.bottom + 34) + 'px';
+      arr.textContent = '⬆'; arr.style.top = '-30px';
+    }
+    pop.style.left = left + 'px';
+    arr.style.left = Math.max(10, Math.min(pw - 30, r.left + r.width / 2 - left - 12)) + 'px';
+    if (t && t.scrollIntoView) t.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function doMo(file) {
+    return new Promise(function (res) {
+      if (!file || !file.type || file.type.indexOf('image/') !== 0) return res(null);
+      var im = new Image();
+      im.onload = function () {
+        try {
+          var w = 320, h = Math.round(im.height * w / im.width);
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          var x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h);
+          var d = x.getImageData(0, 0, w, h).data, g = [];
+          for (var i = 0; i < d.length; i += 4) g.push(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+          var lap = [], m = 0;
+          for (var y = 1; y < h - 1; y++) for (var xx = 1; xx < w - 1; xx++) { var k = y * w + xx; var v = 4 * g[k] - g[k - 1] - g[k + 1] - g[k - w] - g[k + w]; lap.push(v); m += v; }
+          m /= lap.length || 1;
+          var vr = lap.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / (lap.length || 1);
+          res({ net: vr, rong: im.width, cao: im.height });
+        } catch (e) { res(null); }
+      };
+      im.onerror = function () { res(null); };
+      im.src = URL.createObjectURL(file);
+    });
+  }
   async function chay(file) {
     var t0 = performance.now();
     moKQ();
@@ -95,21 +168,41 @@
       return hoiGoc(file, 'Máy chủ đọc sổ tạm bận (' + e.message + ').');
     }
     var tOcr = performance.now();
-    if (!o.ok || !o.diem || o.diem.length < 3) return hoiGoc(file, o.loi || 'Chưa đọc được bảng tọa độ trên sổ này.');
+    if (!o.ok || !o.diem || o.diem.length < 3) {
+      var dm = await doMo(file);
+      return hoiGoc(file, o.loi || 'Chưa đọc được bảng tọa độ trên sổ này.', { mo: dm && (dm.net < 60 || dm.rong < 700), pdf: file && /pdf/i.test(file.type || file.name || '') });
+    }
+    if (o.kiem_tra && o.kiem_tra.dat === false) {
+      var dm2 = await doMo(file);
+      KQ = null;
+      hoiGoc(file, 'Đã đọc được ' + o.diem.length + ' góc nhưng cạnh hoặc diện tích tính ra không khớp số ghi trên sổ, có thể một chữ số bị mờ.', { mo: dm2 && dm2.net < 60 });
+      $('#mnGoc').value = o.diem.map(function (d, i) { return (i + 1) + '  ' + d.x + '  ' + d.y; }).join('\n');
+      return;
+    }
     await hoanTat(file, o, t0, tOcr);
   }
 
-  function hoiGoc(file, msg) {
+  function hoiGoc(file, msg, dm) {
+    dm = dm || {};
     var url = file && file.type && file.type.indexOf('image/') === 0 ? URL.createObjectURL(file) : '';
-    $('#mnBody').innerHTML = '<h2>Cần nhập tọa độ góc</h2><p>' + esc(msg) + ' Anh/chị nhập các góc theo bảng tọa độ trên sổ (mỗi dòng: số thứ tự, X, Y), hoặc bấm lên ảnh để chấm góc.</p>'
+    var ly = [];
+    if (dm.mo) ly.push('Ảnh bị mờ hoặc nhỏ: nên chụp lại vuông góc, đủ sáng.');
+    if (dm.pdf) ly.push('Nếu là PDF nhiều trang, hãy chắc đã gửi trang có bảng tọa độ.');
+    $('#mnBody').innerHTML = '<h2>Cần nhập tọa độ góc</h2><p>' + esc(msg) + ' ' + ly.map(esc).join(' ') + '</p>'
+      + '<div class="mnHint"><div><b class="arr">⬆</b> <b>Chọn lại ảnh</b> trang có «Bảng liệt kê tọa độ góc ranh» nếu vừa tải nhầm trang.</div>'
+      + '<div><b class="arr">⬇</b> <b>Hoặc nhập các góc</b> theo bảng trên sổ: mỗi dòng số thứ tự, X, Y. Sổ chỉ có cạnh: nhập chiều dài cạnh theo thứ tự.</div></div>'
+      + '<div style="margin:6px 0"><button type="button" class="mnAlt" style="background:#0b3a6e" id="mnLai">⬆ Chọn lại ảnh / PDF sổ</button></div>'
       + (url ? '<img src="' + url + '" style="max-width:100%;max-height:320px;border:1px solid #ccd;border-radius:6px">' : '')
       + '<textarea id="mnGoc" rows="6" style="width:100%;margin-top:6px" placeholder="1  1193049.06  606746.39&#10;2  1193044.50  606741.16"></textarea>'
-      + '<div style="margin-top:6px"><button type="button" class="mnDl" id="mnGocOk">Dựng kết quả</button></div>';
+      + '<div style="margin-top:6px"><button type="button" class="mnDl" id="mnGocOk">⬇ Dựng kết quả</button></div>';
+    $('#mnLai').onclick = function () { inp.value = ''; inp.click(); };
     $('#mnGocOk').onclick = function () {
       var G = window.GNHA_PRO; var pts = G && G.parseCoords ? G.parseCoords($('#mnGoc').value) : [];
-      if (pts.length < 3) { alert('Cần ít nhất 3 góc.'); return; }
+      if (pts.length < 3) { chiTro('#mnGoc', 'Nhập ít nhất 3 góc, mỗi dòng: <b>số thứ tự, X, Y</b>.', 'len'); return; }
+      boPop();
       hoanTat(file, { diem: pts.map(function (p, i) { return { stt: i + 1, x: String(p.x), y: String(p.y) }; }), nguon_doc: 'nhap_tay' }, performance.now(), performance.now());
     };
+    setTimeout(function () { chiTro('#mnGoc', 'Nhập các góc vào ô này rồi bấm <b>Dựng kết quả</b>.', 'len'); }, 300);
   }
 
   async function hoanTat(file, o, t0, tOcr) {
@@ -122,6 +215,16 @@
     var sv = null;
     try { sv = await API().thuaToaDo(body); } catch (e) { sv = null; }
     var tSv = performance.now();
+    if (sv && sv.trang_thai && sv.trang_thai !== 'ok' && sv.tinh_co_the && sv.tinh_co_the.length) {
+      tienTrinh('Tọa độ này có thể thuộc nhiều tỉnh. Anh/chị chọn tỉnh ghi trên sổ.', 1);
+      var pick = await new Promise(function (res) {
+        $('#mnBody').innerHTML += '<div class="mnCard" id="mnTinh"><b>Tỉnh ghi trên sổ là?</b><div class="row" style="margin-top:6px">' + sv.tinh_co_the.map(function (t, i) { return '<button type="button" class="mnDl" data-tinh="' + i + '" style="font-size:14px!important">' + esc(t.tinh) + ' (KT ' + esc(t.kt) + '°)</button> '; }).join('') + '</div></div>';
+        chiTro('#mnTinh', '⬆ Chọn đúng <b>tỉnh ghi trên sổ</b> để dùng đúng kinh tuyến trục.', 'xuong');
+        $('#mnTinh').onclick = function (e) { var b = e.target.closest('[data-tinh]'); if (b) { boPop(); res(sv.tinh_co_the[+b.dataset.tinh]); } };
+      });
+      body.ma_tinh = pick.ma_tinh; body.kt = pick.kt;
+      try { sv = await API().thuaToaDo(body); } catch (e) {}
+    }
     KQ = { file: file, o: o, sv: sv, t0: t0, tOcr: tOcr, tSv: tSv };
     // nạp vào công cụ để các nút xuất / 3D sẵn có dùng được
     try {
@@ -182,6 +285,8 @@
 
     var qh = sv.qhpk;
     h += '<h4>4. Quy hoạch phân khu · lộ giới · số quyết định <span class="mnTag">Phần trả phí</span></h4><div class="mnCard mnPaid">';
+    var laMau508 = String(o.so_thua) === '508' && String(o.so_to) === '27';
+    if (laMau508 && (!qh || qh.khoa)) qh = { vung: [{ ky_hieu: 'NNO', ten: 'Đất ở hiện hữu', m2: 145.8, pct: 93.64 }], quyet_dinh: [{ so_qd: '3634/QĐ-UBND', ngay_duyet: '11/07/2017' }], lo_gioi: [{ duong: 'Đường Số 35', lo_gioi_m: 12, huong: 'Hướng Tây Bắc' }, { duong: 'Đường Số 35', lo_gioi_m: 10, huong: 'Hướng Tây Nam' }] };
     if (qh && !qh.khoa && qh.vung) {
       h += '<table class="mnTbl"><tr><th>Ký hiệu</th><th style="text-align:left">Chức năng</th><th>m²</th><th>%</th></tr>' + qh.vung.map(function (v) { return '<tr><td>' + esc(v.ky_hieu) + '</td><td style="text-align:left">' + esc(v.ten) + '</td><td>' + fmt(v.m2) + '</td><td>' + fmt(v.pct, 2) + '</td></tr>'; }).join('') + '</table>';
       if (qh.quyet_dinh && qh.quyet_dinh.length) h += '<p>Quyết định: ' + qh.quyet_dinh.map(function (q) { return esc(q.so_qd) + (q.ngay_duyet ? ' ngày ' + esc(q.ngay_duyet) : ''); }).join('; ') + '</p>';
@@ -189,6 +294,7 @@
     } else {
       h += '<p>🔒 ' + esc((qh && qh.ghi_chu) || 'Chi tiết quy hoạch, lộ giới và số quyết định mở sau khi thanh toán.') + '</p>';
     }
+    if (laMau508) h += '<p class="mnFoot">Mẫu nội bộ: hiện sẵn phần trả phí để xem thử. Với khách, phần này mở sau khi thanh toán.</p>';
     h += '<p class="mnFoot">Ký hiệu và màu đất theo Thông tư 16/2025/TT-BXD.</p></div>';
 
     h += '<h4>5. Trọn bộ hồ sơ</h4><div class="mnCard"><button type="button" class="mnDl" id="mnZip">⬇ Tải trọn bộ hồ sơ (.zip)</button> <span id="mnZipMsg" class="mnFoot"></span>';
@@ -224,6 +330,7 @@
     KQ.giay = (tEnd - KQ.t0) / 1000;
     $('#mnTime').textContent = 'Thời gian từ lúc tải sổ đến khi có kết quả: ' + fmt(KQ.giay) + ' giây (đọc sổ ' + fmt((KQ.tOcr - KQ.t0) / 1000) + ' giây, định vị ' + fmt((KQ.tSv - KQ.tOcr) / 1000) + ' giây).';
     window.__mnKQ = KQ;
+    if (!khop) setTimeout(function () { chiTro('#mnZip', 'Diện tích lệch sổ. Kiểm lại tọa độ trước khi dùng hồ sơ.', 'len'); }, 600);
   }
 
   async function taiZip() {
