@@ -1,0 +1,26 @@
+[
+ {
+  "id": "dongnai-buuhoa",
+  "tinh": "Đồng Nai",
+  "xa": "Phường Biên Hòa",
+  "to": 109,
+  "thua": 46,
+  "file": "dongnai-buuhoa.geojson"
+ },
+ {
+  "id": "thanhhoa-kytan",
+  "tinh": "Thanh Hóa",
+  "xa": "Kỳ Tân",
+  "to": null,
+  "thua": null,
+  "file": "thanhhoa-kytan.geojson"
+ },
+ {
+  "id": "camau-khanhbinh",
+  "tinh": "Cà Mau",
+  "xa": "Xã Khánh Bình",
+  "to": null,
+  "thua": null,
+  "file": "camau-khanhbinh.geojson"
+ }
+]
