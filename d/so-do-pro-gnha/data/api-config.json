@@ -1,4 +1,4 @@
 {
-  "base": "https://distribution-ericsson-republican-ons.trycloudflare.com",
-  "ghi_chu": "Địa chỉ tạm (quick tunnel), đổi khi máy chủ khởi động lại. Không để khoá ở đây: máy chủ nhận yêu cầu theo nguồn trang."
+  "base": "https://api.gnha.vn",
+  "ghi_chu": "Máy chủ Sổ đỏ Pro chính thức. Không để khoá ở đây: máy chủ nhận yêu cầu theo nguồn trang."
 }
