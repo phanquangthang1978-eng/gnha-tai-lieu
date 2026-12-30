@@ -33,6 +33,21 @@ function syncBase(){
     // chỉ giữ ghi nguồn của nhà cung cấp đang dùng, bỏ tiền tố Leaflet
     el.querySelectorAll('a[href*="leafletjs"], .leaflet-attribution-flag').forEach(a => a.remove());
   }
+  // điện thoại: thẻ «Thông tin thửa & công cụ» mở ra thì ẩn logo để không đè lên nút trong thẻ
+  const lg = document.querySelector('.v9logo');
+  if (lg) {
+    let hide = false;
+    if (window.innerWidth <= 900) {
+      const info = document.getElementById('info');
+      if (info && info.offsetParent) {
+        const prev = lg.style.visibility; lg.style.visibility = '';
+        const a = lg.getBoundingClientRect(); const b = info.getBoundingClientRect();
+        hide = a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+        if (!hide) lg.style.visibility = prev;
+      }
+    }
+    lg.style.visibility = hide ? 'hidden' : '';
+  }
 }
 // không nghe layeradd: lớp QHPK được vẽ lại liên tục, nghe sẽ làm treo trang
 setInterval(syncBase, 1000); syncBase();

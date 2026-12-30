@@ -20,3 +20,10 @@ body.v10freemium #legend{filter:blur(5px);pointer-events:none}
 .v10lockbox.v10compact{display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:13px;max-width:95%}
 .v10lockbox.v10compact .btn{margin-top:0;padding:5px 10px;font-size:13px}
 .v10payrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+
+.v10lockbox.v10compact span,.v10lockbox.v10compact .btn{white-space:nowrap}
+@media (max-width:900px){
+  #qhstat.v10locked{min-height:48px}
+  .v10lockbox.v10compact{gap:6px;padding:5px 8px;font-size:12.5px;max-width:100%}
+  .v10lockbox.v10compact .btn{padding:5px 9px;font-size:12.5px}
+}
