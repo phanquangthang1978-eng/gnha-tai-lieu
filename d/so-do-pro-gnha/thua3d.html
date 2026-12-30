@@ -21,40 +21,24 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}.kv span{color:var(--mut)}.tagr{font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:6px;background:#dcfce7;color:#166534}.tagw{background:#fef3c7;color:#92400e}
 #map{height:260px;border-radius:12px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;min-height:40px;color:var(--ink);text-decoration:none}.btn.pri{background:var(--g);color:#fff;border-color:var(--g)}
 .mut{color:var(--mut);font-size:12.5px}.leaflet-control-attribution{display:none!important}
-body.embed header{display:none}body.compact main>.card:not(#c3d){display:none}
+html,body{height:100%;overflow:hidden}#thua3d{position:fixed;inset:0}#pn{display:none}.leaflet-control-layers-toggle{background-image:none!important;width:36px!important;height:36px!important}.leaflet-control-layers-toggle:after{content:'🛰️';font-size:19px;line-height:36px;display:block;text-align:center}.pn{font-size:13.5px}.pn .stepimg{aspect-ratio:4/3}#map{height:300px}#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:60;background:rgba(15,23,42,.9);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:8px 14px;max-width:92vw;text-align:center}
 </style></head><body>
-<header><button class="hb" id="bBack" aria-label="Quay lại">‹</button><img src="mau3d/truongsa/logo.webp" alt="Gnhà"><h1 id="hTitle">Tin đăng 3D<small id="hSub">Đang tải thửa…</small></h1><button class="hb" id="bClose" aria-label="Đóng">✕</button></header>
-<main>
-  <section class="card" id="c3d"><h2><span class="n">3</span> 3D thửa đất · cao độ · ngập · ảnh thật <span class="mut" id="cheDo"></span></h2><div id="thua3d"></div></section>
-  <div class="two">
-    <section class="card t1"><h2>Tầng 1: Xem thực trạng thửa đất trên thực địa</h2>
-      <div class="btns">
-        <button type="button" data-t1="anh">🏘️ Xem hẻm &amp; nhà thật<small>Ảnh thật / 360 của đúng thửa</small></button>
-        <button type="button" data-t1="quay">🎥 Quay 3D ngay hẻm<small>Góc từ mặt đường vào cổng</small></button>
-        <button type="button" data-t1="gia">💰 Định giá trị Gnhà<small>Bộ giá trị · cần mở khoá</small></button>
-        <button type="button" data-t1="phaply">⚖️ Kiểm tra pháp lý<small>Quy hoạch · lộ giới · số QĐ</small></button>
-      </div>
-      <div id="t1out" class="mut" style="margin-top:10px"></div>
-      <h2 style="margin-top:14px">🗺️ Chọn thửa trên bản đồ Gnhà</h2><div id="map"></div>
-      <div class="mut" style="margin-top:6px">Bấm vào bản đồ để dựng 3D tại vị trí đó (ranh tạm 5 × 20 m nếu chưa có ranh thửa).</div>
-    </section>
-    <section class="card"><h2>Tầng 2: Hình ảnh thực tế từ đường lớn → tận BĐS</h2>
-      <div class="steps" id="steps"></div><figure class="stepimg" id="stepImg" style="margin:0"></figure>
-      <div class="ngap"><b>🌊 Nguy cơ ngập</b> · <span id="ngapTxt">ước tính tham khảo</span><div id="slotNgap"><span class="ph">Huy hiệu «Nguy cơ ngập» — chờ nối GnhaNgap</span></div><div class="mut" id="trieu"></div></div>
-    </section>
-  </div>
-  <section class="card" id="cQH"><h2><span class="n">1</span> Quy hoạch (tóm tắt QHPK) · lộ giới · số quyết định</h2><div id="qh"></div></section>
-  <section class="card" id="cVN"><h2><span class="n">2</span> Toạ độ VN2000</h2><div id="vn"></div></section>
-  <section class="card" id="cNgap"><h2><span class="n">4</span> Nguy cơ ngập · lún</h2><div id="ngapBox"></div></section>
-</main>
+<div id="thua3d"></div><div id="toast" hidden></div>
+<div id="pn">
+  <section class="pn" id="cDuong"><div class="steps" id="steps"></div><figure class="stepimg" id="stepImg" style="margin:0"></figure><div class="row" style="margin-top:10px"><a class="btn pri" id="chiDuong" target="_blank" rel="noopener">📍 Chỉ đường tới thửa</a></div></section>
+  <section class="pn" id="cQH"><div id="qh"></div></section>
+  <section class="pn" id="cVN"><div id="vn"></div></section>
+  <section class="pn" id="cChon"><div id="map"></div><div class="mut" style="margin-top:6px">Bấm vào bản đồ để dựng 3D tại điểm đó.</div></section>
+</div>
 <script src="lib/leaflet.js"></script><script src="lib/proj4.js"></script><script src="lib/gnha-thua3d.js"></script>
 <script>
 (function(){
 var Q=new URLSearchParams(location.search), $=function(s){return document.querySelector(s)};
 if(Q.get('embed'))document.body.classList.add('embed'); if(Q.get('compact'))document.body.classList.add('compact');
 var inFrame=window.parent!==window;
-$('#bBack').onclick=function(){ if(inFrame) parent.postMessage({gnhaThua3d:'back'},'*'); else if(history.length>1) history.back(); else location.href='cong-cu.html'; };
-$('#bClose').onclick=function(){ if(inFrame) parent.postMessage({gnhaThua3d:'close'},'*'); else location.href='cong-cu.html'; };
+function veLai(){ if(inFrame) parent.postMessage({gnhaThua3d:'back'},'*'); else if(history.length>1) history.back(); else location.href='cong-cu.html'; }
+function toast(t,ms){var e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(function(){e.hidden=true},ms||5000);}
+function chiaSe(){var u=location.href;if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){toast('Đã chép link thửa',2500)},function(){toast(u,6000)});else toast(u,6000);}
 var MAU={truongsa:{geojson:'mau3d/truongsa/thua.geojson',dem:'mau3d/truongsa/dem30.json',maTinh:'79',ktt:105.75,ten:'Thửa 69, tờ 11',maThua:'79-Q3-P12-to11-thua69',diaChi:'1046/17 Trường Sa (453KA/42 Lê Văn Sỹ), P.12, Q.3, TP.HCM',
   thongSo:{ngang:4.1,dai:11.95,tang:4,caoTang:3.4,hem:2.6,goc:315},
   anh:[{src:'mau3d/truongsa/nha_1046_mattien.jpg',label:'Mặt tiền 4 tầng'},{src:'mau3d/truongsa/nha_1046_hem_ngay.jpg',label:'Hẻm 2,6 m trước nhà'},{src:'mau3d/truongsa/nha_1046_phongkhach.jpg',label:'Phòng khách · tầng trệt'},{src:'mau3d/truongsa/tin_cauthang.jpg',label:'Cầu thang lên lầu'},{src:'mau3d/truongsa/nha_1046_bep.jpg',label:'Bếp & bàn ăn'},{src:'mau3d/truongsa/nha_1046_hem_toi.jpg',label:'Hẻm buổi tối'}],
@@ -96,10 +80,11 @@ function timTo(){ // tỉnh/xã/tờ/thửa: máy chủ Sổ đỏ Pro (lớp th
 }
 var A=null, CUR=null, map=null, lay=null;
 function start(cfg){
-  CUR=cfg; $('#hSub').textContent=(cfg.thongBao?cfg.thongBao+' ':'')+(cfg.ten||'')+(cfg.diaChi?' · '+cfg.diaChi:''); document.title='Gnhà 3D · '+(cfg.ten||'Thửa');
-  A=GnhaThua3D.mount('#thua3d',{geojson:cfg.geojson,dem:cfg.dem,maTinh:cfg.maTinh,ten:cfg.ten,maThua:cfg.maThua,diaChi:cfg.diaChi,thongSo:cfg.thongSo,anh:cfg.anh||[],compact:!!Q.get('compact'),slotNgap:$('#slotNgap'),api:Q.get('api')});
+  CUR=cfg; if(cfg.thongBao) toast(cfg.thongBao,7000); document.title='Gnhà 3D · '+(cfg.ten||'Thửa');
+  A=GnhaThua3D.mount('#thua3d',{geojson:cfg.geojson,dem:cfg.dem,maTinh:cfg.maTinh,ten:cfg.ten,maThua:cfg.maThua,diaChi:cfg.diaChi,thongSo:cfg.thongSo,anh:cfg.anh||[],fill:true,fs:false,nutVe:(Q.get('embed')&&!inFrame)?null:veLai,api:Q.get('api'),
+    menu:[{icon:'🛣️',ten:'Đường vào & chỉ đường',el:$('#cDuong')},{icon:'🔒',ten:'Quy hoạch · pháp lý · định giá',el:$('#cQH')},{icon:'📐',ten:'Toạ độ VN2000 · tải CSV',el:$('#cVN')},{icon:'🔗',ten:'Chia sẻ',onClick:chiaSe},{icon:'🗺️',ten:'Chọn thửa khác',el:$('#cChon'),onOpen:chonMap}]});
   window.__A=A;
-  A.ready.then(function(){ $('#cheDo').textContent='· '+(A.nhan||''); ve(); }).catch(function(e){console.error(e)});
+  A.ready.then(function(){ ve(); }).catch(function(e){console.error(e)});
 }
 function ve(){
   var st=A.M.st, f=function(v,d){return v==null||isNaN(v)?'—':Number(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d})};
@@ -112,10 +97,7 @@ function ve(){
     else if(typeof b[1]==='string'){ var im=new Image(); im.src=b[1]; im.alt=b[2]; fig.appendChild(im); } else { var cc=document.createElement('canvas'); cc.width=b[1].width; cc.height=b[1].height; cc.getContext('2d').drawImage(b[1],0,0); fig.appendChild(cc); }
     fig.insertAdjacentHTML('beforeend','<figcaption>'+(i+1)+' · '+b[2]+'</figcaption>'); }
   $('#steps').onclick=function(e){var b=e.target.closest('[data-s]'); if(b) step(+b.dataset.s)}; step(0);
-  // Ngập
-  $('#ngapTxt').textContent=A.M.ngapTxt?A.M.ngapTxt+' · Ước tính tham khảo':'đang cập nhật · chưa nối dữ liệu ngập';
-  $('#trieu').textContent='Cao độ nền '+f(st.nen,1)+' m so với mực nước biển (≈ mốc Hòn Dấu) · so với đường '+(st.nen-st.duong>=0?'+':'−')+f(Math.abs(st.nen-st.duong),1)+' m · nguồn '+st.src+'.';
-  $('#ngapBox').innerHTML='<div class="kv"><span>Cao độ nền</span><b>'+f(st.nen,1)+' m <span class="tagr">DEM thật</span></b><span>Trong thửa</span><b>'+f(st.min,1)+' – '+f(st.max,1)+' m</b><span>Vùng 150 m</span><b>'+f(st.nb.min,1)+' – '+f(st.nb.max,1)+' m (TB '+f(st.nb.tb,1)+')</b><span>Độ dốc</span><b>'+f(st.doc,1)+'°</b><span>Nguy cơ ngập</span><b>'+(A.M.ngapTxt?A.M.ngapTxt+' <span class="tagr tagw">Ước tính tham khảo</span>':'Đang cập nhật <span class="tagr tagw">chờ dữ liệu ngập</span>')+'</b><span>Lún</span><b>Đang cập nhật <span class="tagr tagw">chưa có nguồn dữ liệu</span></b></div><p class="mut">Cao độ SRTM là cao độ bề mặt (gồm cả mái nhà, cây), sai số vài mét ở đô thị; dùng để so sánh tương đối, không thay cho đo cốt nền.</p>';
+  $('#chiDuong').href='https://www.google.com/maps/dir/?api=1&destination='+A.G.lat.toFixed(6)+','+A.G.lon.toFixed(6);
   // VN2000
   var v=A.vn2000(CUR.ktt);
   if(v){ $('#vn').innerHTML='<div class="mut">Kinh tuyến trục '+v.ktt+'° · múi 3° · đổi từ ranh WGS84 ('+(A.props.nguonRanh||'ranh thửa')+')</div><table><tr><th>Mốc</th><th>X (m)</th><th>Y (m)</th></tr>'+v.pts.map(function(p){return '<tr><td>'+p.stt+'</td><td>'+f(p.x,3)+'</td><td>'+f(p.y,3)+'</td></tr>'}).join('')+'</table><div class="row" style="margin-top:8px"><button class="btn" id="dlCsv" type="button">⬇ Tải toạ độ (CSV)</button><button class="btn" id="dlTxt" type="button">⬇ Tải TXT</button></div>';
@@ -126,20 +108,16 @@ function ve(){
   } else $('#vn').innerHTML='<div class="mut">Chưa xác định được kinh tuyến trục của tỉnh cho thửa này.</div>';
   // Quy hoạch — khoá đến khi trả phí
   var qh=CUR.qh||A.props.qh, khoa=GnhaThua3D.config.khoaTraPhi;
-  var inner=qh&&qh.parts&&qh.parts.length?'<div class="kv">'+qh.parts.map(function(p){return '<span>'+(p.kh||'—')+'</span><b>'+(p.loai||'')+(p.pct!=null?' · '+f(p.pct,1)+'%':'')+'</b>'}).join('')+'<span>Lộ giới</span><b>'+(qh.loGioi||'Chưa có dữ liệu lộ giới')+'</b><span>Số quyết định</span><b>'+(qh.soQD||'Chưa có số QĐ trong kho')+'</b><span>Nguồn</span><b>'+(qh.nguon||A.props.nguonRanh||'kho Gnhà')+'</b></div>':'<div class="kv"><span>QHPK</span><b>Chưa có lớp quy hoạch cho thửa này</b><span>Lộ giới</span><b>Chưa có dữ liệu</b><span>Số QĐ</span><b>Chưa có</b></div>';
-  $('#qh').innerHTML=khoa?'<div class="lock"><div class="blur">'+inner+'</div><div class="cta"><b>🔒 Quy hoạch, lộ giới, số quyết định và tra cứu pháp lý đầy đủ</b><span class="mut">Xem trước miễn phí: 3D thửa, cao độ nền, ngập ước tính, ảnh thật.</span><a href="'+GnhaThua3D.config.moKhoaUrl+'" target="_blank" rel="noopener">Mở khoá</a></div></div>':inner;
-  // bản đồ
-  if(!map){ map=L.map('map',{attributionControl:false,zoomControl:true}); L.tileLayer(GnhaThua3D.config.tile.replace('{tinh}',(A.tinh&&A.tinh.ma_tinh)||'79'),{maxZoom:21,maxNativeZoom:19}).addTo(map);
-    map.on('click',function(e){ var ll=e.latlng, dx=2.5/(111320*Math.cos(ll.lat*Math.PI/180)), dy=10/110574; var gj={type:'Feature',properties:{ten:'Ranh tạm',nguonRanh:'ranh tạm 5 × 20 m tại điểm bấm'},geometry:{type:'Polygon',coordinates:[[[ll.lng-dx,ll.lat-dy],[ll.lng+dx,ll.lat-dy],[ll.lng+dx,ll.lat+dy],[ll.lng-dx,ll.lat+dy],[ll.lng-dx,ll.lat-dy]]]}}; A.destroy(); start({geojson:gj,ten:'Vị trí đã chọn (ranh tạm)',diaChi:ll.lat.toFixed(6)+', '+ll.lng.toFixed(6)}); window.scrollTo({top:0,behavior:'smooth'}); }); }
-  if(lay) map.removeLayer(lay); lay=L.geoJSON(A.gj,{style:{color:'#f59e0b',weight:3,fillOpacity:.3}}).addTo(map); map.fitBounds(lay.getBounds(),{maxZoom:19,padding:[40,40]});
+  var inner=qh&&qh.parts&&qh.parts.length?'<div class="kv">'+qh.parts.map(function(p){return '<span>'+(p.kh||'—')+'</span><b>'+(p.loai||'')+(p.pct!=null?' · '+f(p.pct,1)+'%':'')+'</b>'}).join('')+'<span>Định giá Gnhà</span><b>••• tỷ</b><span>Lộ giới</span><b>'+(qh.loGioi||'Chưa có dữ liệu lộ giới')+'</b><span>Số quyết định</span><b>'+(qh.soQD||'Chưa có số QĐ trong kho')+'</b><span>Nguồn</span><b>'+(qh.nguon||A.props.nguonRanh||'kho Gnhà')+'</b></div>':'<div class="kv"><span>QHPK</span><b>Chưa có lớp quy hoạch cho thửa này</b><span>Lộ giới</span><b>Chưa có dữ liệu</b><span>Số QĐ</span><b>Chưa có</b></div>';
+  $('#qh').innerHTML=khoa?'<div class="lock"><div class="blur">'+inner+'</div><div class="cta"><b>🔒 Quy hoạch · lộ giới · số QĐ · định giá</b><a href="'+GnhaThua3D.config.moKhoaUrl+'" target="_blank" rel="noopener">Mở khoá</a></div></div>':inner;
+  if(map) chonMap();
 }
-// Tầng 1
-document.querySelector('.t1 .btns').onclick=function(e){ var b=e.target.closest('[data-t1]'); if(!b||!A) return; [].forEach.call(document.querySelectorAll('[data-t1]'),function(x){x.classList.toggle('on',x===b)}); var t=b.dataset.t1, o=$('#t1out');
-  if(t==='anh'){ if(A.cheDo&&A.cheDo!=='khoi3d'){A.setMode('anh'); o.textContent=A.nhan+' — ảnh thật của đúng thửa.';} else { A.setMode('3d'); A.go('matDuong'); o.innerHTML='Thửa này chưa có ảnh thật. Bấm «⬆ Thêm ảnh» hoặc «📷 Chụp 360» ngay dưới khung 3D.'; } $('#c3d').scrollIntoView({behavior:'smooth'}); }
-  if(t==='quay'){ A.setMode('3d'); A.go('matDuong'); setTimeout(function(){A.go('quayVong')},3500); o.textContent='Đang xem từ mặt đường vào cổng, sau đó quay vòng 360°. Bấm «🎬 Quay video» để tải clip.'; $('#c3d').scrollIntoView({behavior:'smooth'}); }
-  if(t==='gia'){ o.innerHTML='<div class="lock"><div class="blur">Giá trị ước tính: ••• tỷ · Đơn giá: ••• triệu/m² · So sánh 5 giao dịch quanh 300 m</div><div class="cta"><b>🔒 Định giá trị Gnhà</b><a href="'+GnhaThua3D.config.moKhoaUrl+'" target="_blank" rel="noopener">Mở khoá</a></div></div>'; }
-  if(t==='phaply'){ o.textContent='Quy hoạch, lộ giới và số quyết định ở mục ① bên dưới (đang khoá đến khi thanh toán).'; $('#cQH').scrollIntoView({behavior:'smooth'}); }
-};
+function chonMap(){
+  if(!map){ map=L.map('map',{attributionControl:false,zoomControl:true,maxZoom:21}); map.getContainer().style.background='#eef2f6'; /* nền Gnhà cố định: ranh 34 tỉnh (luôn ở dưới, không tắt được) + ô bản đồ Gnhà (QHPK) */ map.createPane('nenGnha').style.zIndex=150; fetch('data/tinh_34.geojson').then(function(r){return r.json()}).then(function(g){L.geoJSON(g,{pane:'nenGnha',interactive:false,style:{color:'#94a3b8',weight:1.2,fillColor:'#f8fafc',fillOpacity:1}}).addTo(map)}).catch(function(){}); var gn=L.tileLayer(GnhaThua3D.config.tile.replace('{tinh}',(A.tinh&&A.tinh.ma_tinh)||'79'),{maxZoom:21,maxNativeZoom:19,zIndex:400}).addTo(map); var tuy={'🛰️ Ảnh vệ tinh':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:18,opacity:.85,zIndex:300})}; L.control.layers(null,tuy,{position:'topright',collapsed:true}).addTo(map);
+    map.on('click',function(e){ var ll=e.latlng, dx=2.5/(111320*Math.cos(ll.lat*Math.PI/180)), dy=10/110574; var gj={type:'Feature',properties:{ten:'Ranh tạm',nguonRanh:'ranh tạm 5 × 20 m tại điểm bấm'},geometry:{type:'Polygon',coordinates:[[[ll.lng-dx,ll.lat-dy],[ll.lng+dx,ll.lat-dy],[ll.lng+dx,ll.lat+dy],[ll.lng-dx,ll.lat+dy],[ll.lng-dx,ll.lat-dy]]]}}; A.destroy(); start({geojson:gj,ten:'Vị trí đã chọn (ranh tạm)',diaChi:ll.lat.toFixed(6)+', '+ll.lng.toFixed(6)}); }); }
+  if(lay) map.removeLayer(lay); lay=L.geoJSON(A.gj,{style:{color:'#f59e0b',weight:3,fillOpacity:.3}}).addTo(map); map.fitBounds(lay.getBounds(),{maxZoom:19,padding:[40,40]});
+  setTimeout(function(){map.invalidateSize();if(lay)map.fitBounds(lay.getBounds(),{maxZoom:19,padding:[40,40]})},60);
+}
 load().then(start);
 })();
 </script></body></html>
