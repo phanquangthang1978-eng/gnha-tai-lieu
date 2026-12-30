@@ -246,7 +246,9 @@ function openTool(id, fromNav){
     if (id === 'ban-do-tinh') { const s = $('#sdpTinhSeg'); if (s) s.scrollIntoView({ block: 'center' }); }
     setTimeout(() => { try { G.map.invalidateSize(); } catch(x){} }, 250);
   } else if (id === 'dang-tin-3d') {
-    if (hasParcel()) { if (V4.open3D) V4.open3D(); } else needParcel('Đăng tin 3D cần có thửa trước. Anh/chị đọc sổ hoặc chọn thửa mẫu.');
+    // không tự mở lớp phủ 3D khi vào công cụ: lớp phủ che kín màn hình làm các nút bên dưới không bấm được. Người dùng bấm «Mở 3D 360°».
+    if (!hasParcel()) needParcel('Đăng tin 3D cần có thửa trước. Anh/chị đọc sổ hoặc chọn thửa mẫu.');
+    mob('data');
   } else if (id === 'chia-se') {
     if (hasParcel()) { const b = $('#sdpShare'); if (b) b.click(); } else needParcel('Chia sẻ link cần có thửa trước.');
   } else if (id === 'pdf-tham-dinh' || id === 'xuat-file' || id === 'toa-do' || id === 'dinh-quy-hoach') {

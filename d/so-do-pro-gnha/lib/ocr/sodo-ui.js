@@ -423,9 +423,14 @@ function fitScale(E, L){
     const score = inl * 10 - err;
     if (!best || score > best.score) best = { s, score, inl, err: err / E.length, method: 'khớp tỷ lệ từng cạnh với bảng' };
   }
-  if (best && best.inl >= Math.max(2, Math.ceil(E.length * 0.5))) return best;
   const sum = L.reduce((a, b) => a + b, 0), per = E.reduce((a, b) => a + b, 0);
-  return { s: sum / per, method: 'theo chu vi (tổng chiều dài cạnh / chu vi hình bấm)', err: null };
+  const sPer = sum / per;
+  if (best && best.inl >= Math.max(2, Math.ceil(E.length * 0.5))) {
+    // Điện thoại: lệch 1–2 px khi bám góc làm vài cạnh ngắn "khớp" một tỷ lệ sai (thửa 446 tờ 69 ra 17 m² thay vì ~530 m²).
+    // Tỷ lệ khớp từng cạnh chỉ được dùng khi gần với tỷ lệ theo chu vi.
+    if (sPer > 0 && Math.abs(best.s - sPer) / sPer <= 0.15) return best;
+  }
+  return { s: sPer, method: 'theo chu vi (tổng chiều dài cạnh / chu vi hình bấm)', err: null };
 }
 
 function drawPreview(P, s){
