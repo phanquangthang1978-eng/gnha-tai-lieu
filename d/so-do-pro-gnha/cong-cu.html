@@ -693,7 +693,7 @@ function buildDXF(){
   });
   const cx = P.reduce((a,p)=>a+p.y,0)/P.length, cy = P.reduce((a,p)=>a+p.x,0)/P.length;
   w(0,'TEXT'); w(8,'GHI_CHU'); w(10,cx.toFixed(3)); w(20,cy.toFixed(3)); w(30,'0.0'); w(40,'1.2'); w(1,'S=' + area(P).toFixed(2) + ' m2');
-  if (refCoords()) { const asc = REF_NOTE.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d'); w(0,'TEXT'); w(8,'GHI_CHU'); w(10,cx.toFixed(3)); w(20,(cy - 3).toFixed(3)); w(30,'0.0'); w(40,'1.0'); w(1, asc); }
+  if (refCoords()) { const asc = REF_NOTE.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[\u2013\u2014]/g,'-'); w(0,'TEXT'); w(8,'GHI_CHU'); w(10,cx.toFixed(3)); w(20,(cy - 3).toFixed(3)); w(30,'0.0'); w(40,'1.0'); w(1, asc); }
   w(0,'ENDSEC'); w(0,'EOF');
   return o.join('\n') + '\n';
 }
