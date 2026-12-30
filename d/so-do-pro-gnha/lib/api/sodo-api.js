@@ -18,7 +18,7 @@
   async function call(method, path, body, opt) {
     const base = await cfg();
     if (!base) throw new Error('Chưa cấu hình máy chủ Sổ đỏ Pro');
-    const init = { method, headers: { 'X-API-Key': KEY } };
+    const init = { method, headers: KEY ? { 'X-API-Key': KEY } : {} };   // không có khoá: máy chủ nhận theo nguồn trang (gnha.vn / github.io)
     if (body instanceof FormData) init.body = body;
     else if (body != null) { init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(body); }
     const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), (opt && opt.timeout) || 60000); init.signal = ctl.signal;
@@ -47,7 +47,7 @@
     /** (d) khách xác nhận tờ/thửa → hàng chờ duyệt */
     xacNhan: body => call('POST', '/xac-nhan', body),
     anh360: p => call('GET', '/anh-360' + qs(p)),
-    anh360Url: (id, nho) => cfg().then(b => b + '/anh-360/' + id + '/anh?key=' + encodeURIComponent(KEY) + (nho ? '&nho=1' : '')),
+    anh360Url: (id, nho) => cfg().then(b => b + '/anh-360/' + id + '/anh' + (KEY ? '?key=' + encodeURIComponent(KEY) + (nho ? '&nho=1' : '') : (nho ? '?nho=1' : ''))),
     /** ghép ảnh điện thoại thành 360 (hoặc nhận ảnh 360/toàn cảnh có sẵn). files: File[], meta: {lat, lon, sai_so, land_id, so_to, so_thua} */
     ghep360(files, meta) { const f = new FormData(); files.forEach(x => f.append('files', x)); Object.entries(meta || {}).forEach(([k, v]) => v != null && f.append(k, v)); return call('POST', '/anh-360/ghep', f, { timeout: 300000 }); },
     /** Hồ sơ định vị: muc = danh sách mục; 1 mục tải thẳng, nhiều mục tải .zip */
