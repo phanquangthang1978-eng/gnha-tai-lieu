@@ -185,12 +185,12 @@
     R.hAt = function (x, y) { return GR ? hAt(x, y) : M.st.nen; };
     var V = null;
     function setup(W, H) {
-      var cam = R.cam, g = GR, relief = Math.max(g.mx - g.mn, 1), base = (M.gon && H > W * 1.2) ? Math.min(W * 1.5, H * 0.78) : Math.min(W, H * 1.9);
+      var cam = R.cam, g = GR, relief = Math.max(g.mx - g.mn, 1), doc = M.gon && H > W * 1.2, base = doc ? Math.min(W * 1.9, H * 0.95) : Math.min(W, H * 1.9);
       var S = base / (g.span * 1.25) * cam.zoom, yaw = cam.yaw * Math.PI / 180, p = cam.pitch * Math.PI / 180;
       // phóng đại độ nổi: địa hình dùng ex, nhà giữ tỉ lệ thật; vùng phẳng thì nâng nhẹ để thấy được
       var ve = R.toanVung ? Math.min(g.span * 0.3 / relief, 6) * cam.ex / 1.5 : cam.ex;
       var tx = cam.tx != null ? cam.tx : g.c[0], ty = cam.ty != null ? cam.ty : g.c[1];
-      V = { W: W, H: H, S: S, ca: Math.cos(yaw), sa: Math.sin(yaw), sp: Math.sin(p), cp: Math.cos(p), ve: ve, h0: M.st.nen, tx: tx, ty: ty, cx: W / 2, cy: H * (cam.pitch > 80 ? 0.5 : 0.56) };
+      V = { W: W, H: H, S: S, ca: Math.cos(yaw), sa: Math.sin(yaw), sp: Math.sin(p), cp: Math.cos(p), ve: ve, h0: M.st.nen, tx: tx, ty: ty, cx: W / 2, cy: H * (cam.pitch > 80 || doc ? 0.5 : 0.56) };
     }
     function P(x, y, h, real) { // real: chiều cao thật (nhà) — không nhân phóng đại
       var v = V, dx = x - v.tx, dy = y - v.ty, u = dx * v.ca - dy * v.sa, w = dx * v.sa + dy * v.ca, hz = real != null ? (hAtV(x, y) - v.h0) * v.ve + real : (h - v.h0) * v.ve;
@@ -626,7 +626,7 @@
         return timeout(p, 20000).then(function (k) {
           if (!k) return; A.ngap = k;
           var tr = k.ngap_trieu || {}, muc = o.ngapMuc != null ? o.ngapMuc : (tr.dinh_trieu_m != null ? tr.dinh_trieu_m : null);
-          if (muc != null) M.ngapMuc = muc; // mực nước tham chiếu (đỉnh triều) — vẽ đường nước trên 3D
+          if (muc != null && !/chưa đủ|chưa có/i.test(k.ket_luan || '')) M.ngapMuc = muc; // mực nước tham chiếu (đỉnh triều) — vẽ đường nước trên 3D
           M.ngapTxt = k.ket_luan || 'Có ước tính'; figs(); dirty = true;
           var slot = (L1 && $('.gt3-slotngap', root)) || o.slotNgap || (o.slotNgap === undefined ? document.getElementById('slotNgap') : null);
           if (slot && N.renderGon) { slot.innerHTML = ''; N.renderGon(slot, k); }
