@@ -1,0 +1,15 @@
+.v9logo{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.88);border-radius:10px;padding:2px 7px 2px 3px;font:600 11px/1.2 system-ui,sans-serif;color:#0d2b4e;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.v9logo .v9g{width:16px;height:16px;border-radius:5px;background:#e8a317;color:#0d2b4e;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center}
+body.v9third .v9logo{display:none}
+body.v9gnha .leaflet-control-attribution{display:none!important}
+body.v9third .leaflet-control-attribution{font-size:9px;line-height:12px;padding:0 4px;background:rgba(255,255,255,.6);opacity:.85}
+body.v9third .leaflet-control-attribution a{color:inherit}
+#v9DanMenu{position:fixed;z-index:100000;background:#fff;border:1px solid #cfd8e3;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:8px;display:flex;flex-direction:column;gap:6px;min-width:230px;max-width:92vw}
+#v9DanMenu .v9where{font-size:13px;color:#334;padding:2px 4px 4px}
+#v9DanMenu button{font-size:15px;padding:10px 12px;border-radius:9px;border:1px solid #cfd8e3;background:#f5f8fb;text-align:left;cursor:pointer}
+#v9DanMenu button[data-a=g]{background:#0d2b4e;color:#fff;border-color:#0d2b4e}
+#v9DanMenu button.v9x{text-align:center;font-size:13px;padding:6px}
+.v9toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0d2b4e;color:#fff;padding:10px 14px;border-radius:10px;z-index:100001;font-size:14px;max-width:90vw}
+/* thanh tab dưới của ứng dụng con che góc dưới phải trên máy tính → nâng logo / ghi nguồn lên trên thanh */
+body.v6mini .leaflet-bottom{bottom:92px}
+@media (max-width:900px){ body.v6mini .leaflet-bottom{bottom:118px} }
