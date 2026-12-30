@@ -472,12 +472,12 @@ function liveUpdate(){ renderTable(); updateSummary(); drawCAD(); updateQHStat()
 
 map.on('click', e => {
   if (S.mode === 'khoanh') { S.draw.push(e.latlng); renderDraw(); }
-  else if (S.mode === 'sua') { const v = fromWGS(e.latlng.lng, e.latlng.lat); S.pts.push({ x: v.x, y: v.y, z: '', gc: '' }); refresh(false); }
+  else if (S.mode === 'sua') { S.coordSrc = 'bando'; const v = fromWGS(e.latlng.lng, e.latlng.lat); S.pts.push({ x: v.x, y: v.y, z: '', gc: '' }); refresh(false); }
 });
 map.on('dblclick', e => { if (S.mode === 'khoanh') { L.DomEvent.stop(e); finishDraw(); } });
 let drawLayer = L.layerGroup().addTo(map);
 function renderDraw(){ drawLayer.clearLayers(); if (!S.draw.length) return; const lls = S.draw.map(p => [p.lat, p.lng]); if (lls.length >= 3) drawLayer.addLayer(L.polygon(lls, { color:'#ffd600', dashArray:'6 4', weight:2, fillOpacity:.15 })); else drawLayer.addLayer(L.polyline(lls, { color:'#ffd600', dashArray:'6 4', weight:2 })); S.draw.forEach((p,i) => drawLayer.addLayer(L.circleMarker([p.lat,p.lng], { radius: 5, color:'#ffd600', fillColor:'#fff', fillOpacity:1 }))); }
-function finishDraw(){ if (S.draw.length < 3) { toast('Cần ít nhất 3 điểm để tạo thửa'); return; } S.pts = S.draw.map(ll => { const v = fromWGS(ll.lng, ll.lat); return { x: v.x, y: v.y, z: '', gc: '' }; }); S.draw = []; drawLayer.clearLayers(); S.origin = S.pts.map(p => ({...p})); S.movedN = S.movedE = 0; S.name = 'Thửa khoanh vùng tay'; setMode('sua'); refresh(true); toast('Đã tạo thửa từ khoanh vùng — tọa độ VN2000 đã vào bảng'); }
+function finishDraw(){ if (S.draw.length < 3) { toast('Cần ít nhất 3 điểm để tạo thửa'); return; } S.coordSrc = 'bando'; S.pts = S.draw.map(ll => { const v = fromWGS(ll.lng, ll.lat); return { x: v.x, y: v.y, z: '', gc: '' }; }); S.draw = []; drawLayer.clearLayers(); S.origin = S.pts.map(p => ({...p})); S.movedN = S.movedE = 0; S.name = 'Thửa khoanh vùng tay'; setMode('sua'); refresh(true); toast('Đã tạo thửa từ khoanh vùng — tọa độ VN2000 đã vào bảng'); }
 $('#btnXongKhoanh').onclick = finishDraw;
 
 // ---------- Modes ----------
@@ -534,7 +534,7 @@ function parseCoords(text){
 function doPaste(append){
   const r = parseCoords($('#pasteBox').value);
   if (!r.length) { $('#danInfo').textContent = 'Không nhận diện được cặp tọa độ nào.'; return; }
-  S.pts = append ? S.pts.concat(r) : r; S.origin = S.pts.map(p => ({...p})); S.movedN = S.movedE = 0;
+  S.coordSrc = 'so'; S.pts = append ? S.pts.concat(r) : r; S.origin = S.pts.map(p => ({...p})); S.movedN = S.movedE = 0;
   $('#danInfo').textContent = 'Đã nhận diện ' + r.length + ' mốc.';
   refresh(true);
 }
@@ -545,7 +545,7 @@ $('#btnDanThem').onclick = () => doPaste(true);
 function loadSample(key){
   const m = D.mau_so_do[key]; if (!m) return;
   S.he = 'vn2000'; $('#heToaDo').value = 'vn2000'; S.zone = m.zone || 3; $('#muiChieu').value = String(S.zone);
-  S.pts = m.diem.map(d => ({ x: d.x, y: d.y, z: '', gc: '' }));
+  S.coordSrc = 'so'; S.pts = m.diem.map(d => ({ x: d.x, y: d.y, z: '', gc: '' }));
   S.origin = S.pts.map(p => ({...p})); S.movedN = S.movedE = 0; S.name = m.ten; S.media = [];
   setProvince('cu', m.tinh_cu);
   if (key === 'baclieu') { S.qhOn = true; $('#qhBat').checked = true; qhLayer.setStyle(qhStyle); syncLabels(); }
@@ -670,6 +670,8 @@ window.addEventListener('resize', () => { drawCAD(); map.invalidateSize(); });
 function dl(name, content, mime){ const blob = content instanceof Blob ? content : new Blob([content], { type: mime || 'application/octet-stream' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 60000); }
 function baseName(){ return 'GNha_SoDo_' + (S.tinh || 'thua').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^A-Za-z0-9]+/g, '_'); }
 function needPoly(){ if (validPts().length < 3) { toast('Cần ít nhất 3 mốc hợp lệ để xuất'); return false; } return true; }
+function refCoords(){ return S.coordSrc === 'bando' || S.pts.some(p => p.gc === 'cục bộ' || p.gc === 'đã đặt vị trí'); }
+const REF_NOTE = 'Tọa độ tham khảo, lấy từ bản đồ, sai số có thể tới vài chục cm–1 m; không thay bản đo của đơn vị đo đạc có chứng chỉ.';
 function buildDXF(){
   const P = validPts(); const o = [];
   const w = (c, v) => { o.push(String(c)); o.push(String(v)); };
@@ -691,6 +693,7 @@ function buildDXF(){
   });
   const cx = P.reduce((a,p)=>a+p.y,0)/P.length, cy = P.reduce((a,p)=>a+p.x,0)/P.length;
   w(0,'TEXT'); w(8,'GHI_CHU'); w(10,cx.toFixed(3)); w(20,cy.toFixed(3)); w(30,'0.0'); w(40,'1.2'); w(1,'S=' + area(P).toFixed(2) + ' m2');
+  if (refCoords()) { const asc = REF_NOTE.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d'); w(0,'TEXT'); w(8,'GHI_CHU'); w(10,cx.toFixed(3)); w(20,(cy - 3).toFixed(3)); w(30,'0.0'); w(40,'1.0'); w(1, asc); }
   w(0,'ENDSEC'); w(0,'EOF');
   return o.join('\n') + '\n';
 }
@@ -702,7 +705,7 @@ $('#exDxf').onclick = () => { if (!needPoly()) return; dl(baseName() + '.dxf', b
 $('#exGeo').onclick = () => { if (!needPoly()) return; dl(baseName() + '.geojson', JSON.stringify(geojsonObj([currentThua()]), null, 1), 'application/geo+json'); };
 $('#exKml').onclick = () => {
   if (!needPoly()) return; const t = currentThua(); const ring = t.pts.map(p => { const w = toWGS(p, t); return w[0].toFixed(8) + ',' + w[1].toFixed(8) + ',0'; }); ring.push(ring[0]);
-  const kml = '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>' + esc(t.name) + '</name><Style id="thua"><LineStyle><color>ff0000ff</color><width>2.5</width></LineStyle><PolyStyle><color>4d0000ff</color></PolyStyle></Style><Placemark><name>' + esc(t.name) + '</name><styleUrl>#thua</styleUrl><description>Diện tích ' + area(t.pts).toFixed(2) + ' m2, chu vi ' + perimeter(t.pts).toFixed(2) + ' m</description><Polygon><outerBoundaryIs><LinearRing><coordinates>' + ring.join(' ') + '</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark></Document></kml>\n';
+  const kml = '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>' + esc(t.name) + '</name><Style id="thua"><LineStyle><color>ff0000ff</color><width>2.5</width></LineStyle><PolyStyle><color>4d0000ff</color></PolyStyle></Style><Placemark><name>' + esc(t.name) + '</name><styleUrl>#thua</styleUrl><description>Diện tích ' + area(t.pts).toFixed(2) + ' m2, chu vi ' + perimeter(t.pts).toFixed(2) + ' m' + (refCoords() ? '. ' + REF_NOTE : '') + '</description><Polygon><outerBoundaryIs><LinearRing><coordinates>' + ring.join(' ') + '</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark></Document></kml>\n';
   dl(baseName() + '.kml', kml, 'application/vnd.google-earth.kml+xml');
 };
 $('#exCsv').onclick = () => {
@@ -710,6 +713,7 @@ $('#exCsv').onclick = () => {
   const rows = [['Diem','X_VN2000','Y_VN2000','Z','Ghi_chu','Lat_WGS84','Lng_WGS84','Canh_L_m']];
   P.forEach((p, i) => { const w = toWGS(p); const li = (P.length >= 3 || i === 0) ? L_[i] : ''; rows.push([i+1, p.x.toFixed(3), p.y.toFixed(3), p.z == null ? '' : p.z, p.gc || '', w[1].toFixed(8), w[0].toFixed(8), li === '' || li == null ? '' : li.toFixed(3)]); });
   rows.push([]); rows.push(['Dien_tich_m2', area(P).toFixed(2)]); rows.push(['Chu_vi_m', perimeter(P).toFixed(2)]); rows.push(['Kinh_tuyen_truc', S.cm, 'Mui_chieu', S.zone, 'He', S.he]);
+  if (refCoords()) rows.push(['Luu_y', REF_NOTE]);
   const csv = '\ufeff' + rows.map(r => r.map(v => { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',')).join('\r\n');
   dl(baseName() + '.csv', csv, 'text/csv;charset=utf-8');
 };
@@ -857,9 +861,9 @@ if (window.innerWidth <= 900) { $('#infoBody').style.display = 'none'; $('#infoT
 fillKTT('Bạc Liêu');
 saveBasket();
 loadDEM();
-loadQH().then(() => { loadSample('baclieu'); if (window.innerWidth <= 900) showMobile('map'); });
+loadQH().then(() => { if (!/sdp=/.test(location.hash) && !window.__gnhaShared) loadSample('baclieu'); if (window.innerWidth <= 900) showMobile('map'); });
 setMode('xem');
-window.GNHA_PRO = { setProvince, S, parseCoords, area, perimeter, toWGS, fromWGS, buildDXF, geojsonObj, currentThua, loadSample, shift, demAt, map, get basket(){ return basket; }, toast, refresh, showMobile };
+window.GNHA_PRO = { refCoords, REF_NOTE, setProvince, S, parseCoords, area, perimeter, toWGS, fromWGS, buildDXF, geojsonObj, currentThua, loadSample, shift, demAt, map, get basket(){ return basket; }, toast, refresh, showMobile };
 })();
 </script>
 <script src="lib/ocr/sodo-ocr.js"></script>
@@ -873,5 +877,6 @@ window.GNHA_PRO = { setProvince, S, parseCoords, area, perimeter, toWGS, fromWGS
 <script src="lib/ocr/sodo-v5.js"></script>
 <link rel="stylesheet" href="lib/ocr/sodo-v6.css">
 <script src="lib/ocr/sodo-v6.js"></script>
+<script src="lib/ocr/sodo-v8.js"></script>
 </body>
 </html>

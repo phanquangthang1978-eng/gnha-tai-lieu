@@ -223,7 +223,7 @@ const POP = {
   nhieu: ['Sơ đồ vẽ chung cả thửa bên cạnh', 'Hình vừa bấm có cả thửa bên cạnh nên diện tích lớn hơn sổ. Sơ đồ không có đường chia giữa hai thửa. Anh/chị bấm lại chỉ các góc của thửa này, gồm cả các góc nằm trên cạnh ngoài nơi ranh chung với thửa bên cạnh gặp cạnh ngoài. Hoặc bấm «Cắt theo diện tích sổ» để máy đề xuất hình cắt, rồi xem và xác nhận.', 'goc'],
   thapphan: ['Diện tích có thể bị mất dấu thập phân', 'Số diện tích đọc được có vẻ lớn gấp 10 lần. Anh/chị kiểm tra ô «Diện tích ghi trên sổ» và sửa nếu thiếu dấu phẩy.', 'canh'],
   vitri: ['Thửa chưa được đặt vào vị trí thật', 'Hình đang ở tọa độ tạm. Anh/chị tìm xã hoặc số thửa, rồi kéo hình vào đúng thửa trên ảnh vệ tinh.', 'vitri'],
-  qh: ['Khu vực này Gnhà đang cập nhật quy hoạch', 'Chỗ này chưa có dữ liệu quy hoạch. Kết quả diện tích và tọa độ vẫn dùng được.', 'qh'],
+  qh: ['Khu vực này chưa có dữ liệu quy hoạch', 'Chỗ này chưa có dữ liệu quy hoạch. Kết quả diện tích và tọa độ vẫn dùng được.', 'qh'],
   mang: ['Mất kết nối mạng', 'Máy đang mất mạng nên chưa tải được bản đồ hoặc dữ liệu. Anh/chị kiểm tra mạng rồi thử lại.', 'doc'],
   trinhduyet: ['Trình duyệt không hỗ trợ', 'Trình duyệt này thiếu tính năng cần thiết. Anh/chị mở trang bằng Chrome, Cốc Cốc hoặc Safari bản mới.', 'doc']
 };
@@ -866,7 +866,7 @@ async function renderResult(){
   const body = $('#v4QHbody');
   if (local) { body.innerHTML = '<div class="hint">Cần đặt thửa vào đúng vị trí trước khi xem quy hoạch.</div>'; return; }
   const d = await ensureQHFor(c);
-  if (!d) { body.innerHTML = '<div class="big unk">Khu vực này Gnhà đang cập nhật quy hoạch.</div>'; if (role !== 'muaban') {} return; }
+  if (!d) { body.innerHTML = '<div class="big unk">Khu vực này chưa có dữ liệu quy hoạch.</div>'; if (role !== 'muaban') {} return; }
   const tp = turf.polygon([ll.concat([ll[0]])]);
   const agg = {}; let inside = 0; const qds = new Set();
   d.qh.forEach(z => {
@@ -887,7 +887,7 @@ async function renderResult(){
   });
   const rows = Object.entries(agg).sort((x, y) => y[1].a - x[1].a);
   const Ap = turf.area(tp);
-  if (!rows.length) { body.innerHTML = '<div class="big unk">Khu vực này Gnhà đang cập nhật quy hoạch.</div>'; return; }
+  if (!rows.length) { body.innerHTML = '<div class="big unk">Khu vực này chưa có dữ liệu quy hoạch.</div>'; return; }
   const dinh = rows.filter(([k]) => !/^(DGT|SON|MNC|DTL)$/.test(k));
   let qh = '';
   if (role === 'muaban' || role === 'nganhang') {
@@ -963,7 +963,7 @@ function showExportHelp(){
 /* ================= 3D đăng tin ================= */
 let photos = [];
 const m3 = document.createElement('div'); m3.id = 'v4_3d';
-m3.innerHTML = '<div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;color:#0f2a4a">Đăng tin 3D 360° – Gnhà</h3><button type="button" class="btn" id="v4_3dClose">✕ Đóng</button></div><canvas id="v4_3dCv"></canvas><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><label class="btn">📷 Thêm ảnh thật<input type="file" id="v4_3dFiles" accept="image/*" multiple hidden></label><button type="button" class="btn" id="v4_3dSpin">Tạm dừng / Xoay</button><button type="button" class="btn pri" id="v4_3dShare">Chia sẻ link / Gửi Zalo khách</button><span id="v4_3dInfo" class="hint"></span></div><div id="v4_3dList" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"></div></div>';
+m3.innerHTML = '<div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;color:#0f2a4a">Đăng tin 3D 360° – Gnhà</h3><button type="button" class="btn" id="v4_3dClose">✕ Đóng</button></div><canvas id="v4_3dCv"></canvas><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><label class="btn">📷 Thêm ảnh thật<input type="file" id="v4_3dFiles" accept="image/*" multiple hidden></label><button type="button" class="btn" id="v4_3dSpin">Tạm dừng / Xoay</button><button type="button" class="btn" id="v4_3dRec">🎥 Quay video 360°</button><button type="button" class="btn pri" id="v4_3dShare">Chia sẻ link / Gửi Zalo khách</button><span id="v4_3dInfo" class="hint"></span></div><div id="v4_3dList" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"></div></div>';
 document.body.appendChild(m3);
 $('#v4_3dClose').onclick = () => { m3.classList.remove('on'); stop3(); };
 let R3 = null;
@@ -1063,6 +1063,26 @@ async function open3D(){
 }
 $('#v4_3dSpin').onclick = () => { if (R3) R3.spin = !R3.spin; };
 $('#v4_3dFiles').onchange = e => { photos = photos.concat(Array.from(e.target.files)); open3D(); };
+$('#v4_3dRec').onclick = () => {
+  const cv = $('#v4_3dCv'); const info = $('#v4_3dInfo');
+  if (!R3) return;
+  if (!cv.captureStream || !window.MediaRecorder) { info.textContent = 'Trình duyệt này không hỗ trợ ghi video.'; return; }
+  const mime = ['video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => { try { return MediaRecorder.isTypeSupported(m); } catch(e){ return false; } }) || '';
+  const stream = cv.captureStream(30); const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 4000000 } : undefined);
+  const chunks = []; rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  const start = R3.angle; const dur = 8000; const t0 = performance.now(); const btn = $('#v4_3dRec'); btn.disabled = true;
+  rec.onstop = () => {
+    const type = (mime || 'video/webm').split(';')[0];
+    const blob = new Blob(chunks, { type });
+    const name = 'Gnha_3D_360_' + String(G.S.name || 'thua').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^A-Za-z0-9]+/g, '_').slice(0, 30) + (type === 'video/mp4' ? '.mp4' : '.webm');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    btn.disabled = false; info.textContent = 'Đã quay xong video 360° (' + Math.round(blob.size / 1024) + ' KB). File đã tải về.';
+    if (R3) R3.spin = true;
+  };
+  rec.start(200);
+  const step = now => { const k = Math.min(1, (now - t0) / dur); if (R3) { R3.spin = false; R3.angle = start + k * Math.PI * 2; } info.textContent = 'Đang quay video… ' + Math.round(k * 100) + '%'; if (k < 1) requestAnimationFrame(step); else rec.stop(); };
+  requestAnimationFrame(step);
+};
 $('#v4_3dShare').onclick = () => { window.__v4Share3D = true; shareLink(); };
 
 /* ================= Bố cục ================= */

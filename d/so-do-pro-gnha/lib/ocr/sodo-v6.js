@@ -270,7 +270,7 @@ function showParcelOnMap(f){
   if (ring.length > 3 && ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1]) ring = ring.slice(0, -1);
   if (ring.length >= 3) {
     const pts = ring.map(ll => { const v = G.fromWGS(ll[1], ll[0]); return { x: v.x, y: v.y, z: '', gc: 'VN2000' }; });
-    G.S.pts = pts; G.S.origin = pts.map(q => ({ ...q })); G.S.movedN = G.S.movedE = 0;
+    G.S.coordSrc = 'bando'; G.S.pts = pts; G.S.origin = pts.map(q => ({ ...q })); G.S.movedN = G.S.movedE = 0;
     G.S.name = 'Thửa ' + p.thua + ' tờ ' + p.to + ' – ' + f.ten;
     G.refresh(false);
   }
@@ -483,7 +483,7 @@ all.addEventListener('scroll', () => {
   if (st.s === 'tool' && st.tool === 'chia-se' && shared) { $('#v6MiniTitle').textContent = 'Thửa được chia sẻ'; }
   stack = [{ s: 'home' }];
   history.replaceState({ v6: 0 }, '', location.pathname + location.search + (st.s === 'home' ? '#/' : location.hash));
-  if (st.s !== 'home') { stack.push(st); history.replaceState({ v6: 1 }, '', location.pathname + location.search + hashFor(st)); }
+  if (st.s !== 'home') { stack.push(st); history.replaceState({ v6: 1 }, '', location.pathname + location.search + (shared ? location.hash : hashFor(st))); }
   setTimeout(() => { show(st, 0); if (shared) { setMini(true, 'Thửa được chia sẻ'); renderMiniTabs('kq'); } }, 50);
   // chặn màn hình cũ bật lại
   setInterval(() => {

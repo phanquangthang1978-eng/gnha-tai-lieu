@@ -117,7 +117,7 @@ $('#btnGem').onclick = async () => {
     const txt = (((j.candidates || [])[0] || {}).content || {}).parts.map(p => p.text || '').join('\n');
     const pts = parseCoords(txt);
     if (!pts.length) { $('#ocrInfo').textContent = 'Không đọc được tọa độ từ ảnh. Kết quả thô: ' + txt.slice(0, 200); return; }
-    S.pts = pts; S.origin = pts.map(p => ({...p})); S.movedN = S.movedE = 0; S.name = 'Thửa từ ảnh Sổ đỏ'; refresh(true);
+    S.coordSrc = 'so'; S.pts = pts; S.origin = pts.map(p => ({...p})); S.movedN = S.movedE = 0; S.name = 'Thửa từ ảnh Sổ đỏ'; refresh(true);
     $('#ocrInfo').textContent = 'Đã đọc ' + pts.length + ' mốc từ ảnh. Hãy đối chiếu lại với sổ trước khi dùng.';
   } catch (err) { $('#ocrInfo').textContent = 'Lỗi Gemini: ' + err.message; }
 };
@@ -164,7 +164,7 @@ function handleResult(res){
   $('#btnSdpMo').style.display = '';
   if (res.mode === 'toado') {
     const pts = res.pts;
-    S.pts = pts; S.origin = pts.map(p => ({...p})); S.movedN = S.movedE = 0; S.name = 'Thửa từ Sổ đỏ' + (res.info && res.info.thua ? ' ' + res.info.thua : ''); refresh(true);
+    S.coordSrc = 'so'; S.pts = pts; S.origin = pts.map(p => ({...p})); S.movedN = S.movedE = 0; S.name = 'Thửa từ Sổ đỏ' + (res.info && res.info.thua ? ' ' + res.info.thua : ''); refresh(true);
     $('#ocrInfo').textContent = 'Đã đọc bảng tọa độ VN2000: ' + pts.length + ' mốc. Hãy đối chiếu lại với sổ trước khi dùng.';
     if (window.innerWidth <= 900) showMobile('map');
     return;
@@ -626,7 +626,7 @@ $('#sdpToMap').onclick = () => {
   const o = { x: 1160000, y: 560000 };
   const pts = P.map(p => ({ x: +(o.x - p[1] * s).toFixed(3), y: +(o.y + p[0] * s).toFixed(3), z: '', gc: 'cục bộ' }));
   const info = (st.res && st.res.info) || {};
-  S.pts = pts; S.origin = pts.map(p => ({...p})); S.movedN = S.movedE = 0;
+  S.coordSrc = 'bando'; S.pts = pts; S.origin = pts.map(p => ({...p})); S.movedN = S.movedE = 0;
   S.name = 'Thửa ' + (info.thua || '') + (info.to ? ' tờ ' + info.to : '') + ' (dựng từ sơ đồ, tọa độ cục bộ)';
   refresh(true);
   panel.classList.remove('on');

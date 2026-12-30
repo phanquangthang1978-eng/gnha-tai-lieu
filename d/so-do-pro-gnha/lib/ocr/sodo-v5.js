@@ -195,6 +195,7 @@ function rowsXY(){
 function csvXY(){
   let s = '\ufeffGóc,X_Bac_m,Y_Dong_m,Vi_do,Kinh_do,He_toa_do\n';
   rowsXY().forEach(r => { s += r.concat(['"VN2000 mui 3 do, kinh tuyen truc ' + (G.S.cm != null ? G.S.cm : '') + '"']).join(',') + '\n'; });
+  if (G.refCoords && G.refCoords()) s += '\n"' + G.REF_NOTE + '"\n';
   dl(base() + '_toa_do_VN2000.csv', s, 'text/csv;charset=utf-8');
 }
 // XLSX tối giản (zip không nén)
@@ -224,6 +225,7 @@ function colName(i){ return String.fromCharCode(65 + i); }
 function xlsxXY(){
   const rows = [['Góc', 'X - Bắc (m)', 'Y - Đông (m)', 'Vĩ độ', 'Kinh độ', 'Hệ tọa độ']].concat(rowsXY().map(r => r.concat(['VN2000, kinh tuyến trục ' + cmTxt()])));
   rows.push([]); rows.push(['Diện tích (m²)', +G.area(pts()).toFixed(2)]);
+  if (G.refCoords && G.refCoords()) { rows.push([]); rows.push(['Lưu ý', G.REF_NOTE]); }
   const sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>' +
     rows.map((r, i) => '<row r="' + (i + 1) + '">' + r.map((v, j) => typeof v === 'number' ? '<c r="' + colName(j) + (i + 1) + '"><v>' + v + '</v></c>' : '<c r="' + colName(j) + (i + 1) + '" t="inlineStr"><is><t>' + esc(v) + '</t></is></c>').join('') + '</row>').join('') +
     '</sheetData></worksheet>';
@@ -295,6 +297,7 @@ async function pdf(){
     box.innerHTML = '<h2 style="color:#0f2a4a;margin:0 0 10px">Gnhà Sổ đỏ Pro – Báo cáo thửa</h2>';
     clone.style.display = 'block';
     box.appendChild(clone);
+    if (G.refCoords && G.refCoords()) { const nt = document.createElement('div'); nt.style.cssText = 'margin-top:12px;padding:10px 12px;border:2px solid #b26a00;background:#fff6e0;color:#7a3e00;font-weight:700;font-size:15px'; nt.textContent = 'Lưu ý: ' + G.REF_NOTE; box.appendChild(nt); }
     const foot = document.createElement('div');
     foot.style.cssText = 'margin-top:12px;color:#5d6b7a;font-size:13px';
     foot.textContent = 'Ngày lập: ' + new Date().toLocaleDateString('vi-VN') + ' · Gnhà';
@@ -618,7 +621,7 @@ async function fixQH(){
     }
     body.dataset.v5sig = sig;
     if (!rows || !rows.length) {
-      body.innerHTML = '<div class="v5ans unk">Thửa có dính quy hoạch? <b>CHƯA RÕ</b></div><div class="big unk">Khu vực đang cập nhật quy hoạch</div><div class="hint">Gnhà chưa có dữ liệu quy hoạch phân khu cho vị trí này. Diện tích và tọa độ vẫn dùng được.</div>';
+      body.innerHTML = '<div class="v5ans unk">Thửa có dính quy hoạch? <b>CHƯA RÕ</b></div><div class="big unk">Khu vực này chưa có dữ liệu quy hoạch</div><div class="hint">Gnhà chưa có dữ liệu quy hoạch phân khu cho vị trí này. Diện tích và tọa độ vẫn dùng được.</div>';
       return;
     }
     rows = cleanRows(rows, Ap);

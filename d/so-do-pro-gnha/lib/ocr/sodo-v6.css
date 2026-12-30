@@ -83,3 +83,7 @@ body.v6mini #v6CrumbIn{display:flex}
 #v6MiniTabs button .b svg{stroke:#5d6b7a}
 #v6MiniTabs button.on .b svg{stroke:#0f2a4a;stroke-width:2.3}
 .v6hot{outline:3px solid #d4a017 !important;outline-offset:3px;border-radius:12px;box-shadow:0 0 0 6px rgba(212,160,23,.25) !important}
+
+/* v8: thẻ thông tin không bị thanh dưới che */
+body.v6mini #info{bottom:78px}
+body.v6mini #legend{max-height:40%}
