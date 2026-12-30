@@ -864,6 +864,121 @@ saveBasket();
 loadDEM();
 loadQH().then(() => { if (!/sdp=/.test(location.hash) && !window.__gnhaShared) loadSample('baclieu'); if (window.innerWidth <= 900) showMobile('map'); });
 setMode('xem');
+/* Kinh tuyến trục địa chính luôn theo TỈNH CŨ ghi trên sổ.
+   Khi người dùng chọn danh mục «34 tỉnh/thành mới»:
+   - tỉnh mới mà mọi tỉnh cũ thành phần cùng một kinh tuyến trục -> dùng luôn kinh tuyến đó (Lai Châu: 103°00' theo địa chính);
+   - tỉnh mới gồm các tỉnh cũ khác kinh tuyến trục -> suy ra tỉnh cũ từ vị trí thửa (nếu đã có tọa độ), nếu không được thì hỏi «Sổ cấp ở tỉnh cũ nào?»
+     bằng hộp gợi ý có mũi tên giống luồng một nút. */
+(function () {
+  if (typeof S === 'undefined' || typeof applyKTT !== 'function' || typeof D === 'undefined') return;
+  var norm = function (t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/đ/g, 'd').replace(/^(tp\.|thanh pho|tinh)\s*/, '').replace(/[^a-z0-9]/g, ''); };
+  var CU = D.kinh_tuyen.cu, cuBy = {};
+  CU.forEach(function (r) { cuBy[norm(r[0])] = r; });
+  function thanhPhan(r) { return String(r[3] || r[0]).split(',').map(function (s) { return cuBy[norm(s)]; }).filter(Boolean); }
+  function dms(v) { var d = Math.floor(v + 1e-9), m = Math.round((v - d) * 60); return d + '°' + (m < 10 ? '0' : '') + m + "'"; }
+  var T63 = null, T63p = null;
+  function loadT63() { if (!T63p) T63p = fetch('data/tinh_63.geojson').then(function (r) { return r.json(); }).then(function (j) { T63 = j; return j; }).catch(function () { return null; }); return T63p; }
+  function inRing(lon, lat, r) { var c = false; for (var i = 0, j = r.length - 1; i < r.length; j = i++) { var a = r[i], b = r[j]; if (((a[1] > lat) !== (b[1] > lat)) && (lon < (b[0] - a[0]) * (lat - a[1]) / (b[1] - a[1]) + a[0])) c = !c; } return c; }
+  function tinhTai(lon, lat) {
+    if (!T63) return null;
+    for (var i = 0; i < T63.features.length; i++) { var f = T63.features[i], g = f.geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates; for (var k = 0; k < polys.length; k++) if (inRing(lon, lat, polys[k][0])) return f.properties; }
+    return null;
+  }
+  // Suy tỉnh cũ từ tọa độ VN2000 đang có: thử kinh tuyến của từng tỉnh cũ thành phần, giữ tỉnh mà vị trí rơi đúng vào chính tỉnh đó.
+  function suyTuViTri(parts) {
+    var P = validPts(); if (!P.length || !T63) return null;
+    var cx = P.reduce(function (a, p) { return a + p.x; }, 0) / P.length, cy = P.reduce(function (a, p) { return a + p.y; }, 0) / P.length;
+    var hit = [];
+    parts.forEach(function (o) {
+      var w = toWGS({ x: cx, y: cy }, { cm: o[1], zone: S.zone, he: S.he });
+      var t = tinhTai(w[0], w[1]);
+      if (t && norm(t.ten_tinh) === norm(o[0])) hit.push(o);
+    });
+    var ks = {}; hit.forEach(function (o) { ks[o[1]] = 1; });
+    return hit.length && Object.keys(ks).length === 1 ? hit[0] : null;
+  }
+  var st = document.createElement('style');
+  st.textContent = '.kttCuPop{position:fixed;z-index:99999;max-width:330px;background:#fffbea;border:2px solid #f2b705;border-radius:10px;padding:8px 10px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25);color:#3a2a00}'
+    + '.kttCuPop .kttArr{position:absolute;font-size:26px;line-height:1;color:#f2b705;text-shadow:0 0 2px #7a4b00}'
+    + '.kttCuPop .kttX{float:right;border:0;background:transparent;cursor:pointer;font-size:14px}'
+    + '.kttCuPop button.kttChon{display:block;width:100%;margin-top:6px;padding:8px;border:1px solid #0f2a4a;border-radius:8px;background:#fff;color:#0f2a4a;font-size:15px;cursor:pointer;text-align:left}'
+    + '.kttCuPop button.kttChon:hover{background:#e6effc}';
+  document.head.appendChild(st);
+  function boPop() { document.querySelectorAll('.kttCuPop').forEach(function (e) { e.remove(); }); }
+  var dangHoi = null; // tên tỉnh mới đang chờ chọn
+  function hoiTinhCu(r, parts) {
+    boPop(); dangHoi = r[0];
+    var pop = document.createElement('div'); pop.className = 'kttCuPop'; pop.id = 'kttCuPop';
+    pop.innerHTML = '<button type="button" class="kttX" aria-label="Đóng">✕</button><b>Sổ cấp ở tỉnh cũ nào?</b><div style="margin-top:4px">' + r[0] + ' (mới) gồm các tỉnh cũ có kinh tuyến trục khác nhau. Kinh tuyến trục địa chính theo tỉnh cũ ghi trên sổ.</div>'
+      + parts.map(function (o, i) { return '<button type="button" class="kttChon" data-i="' + i + '">' + o[0] + ' — ' + o[2] + '</button>'; }).join('') + '<span class="kttArr"></span>';
+    document.body.appendChild(pop);
+    pop.querySelector('.kttX').onclick = function () { pop.remove(); };
+    pop.onclick = function (e) {
+      var b = e.target.closest('[data-i]'); if (!b) return;
+      var o = parts[+b.dataset.i]; S.kttCuChon = { moi: r[0], cu: o[0] }; dangHoi = null; pop.remove();
+      apDung(r, o, 'đã chọn');
+    };
+    var t = document.getElementById('ktt'); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'center' });
+    datViTri(pop, t);
+  }
+  function datViTri(pop, t) {
+    var rr = t ? t.getBoundingClientRect() : { left: 20, top: 80, width: 200, height: 40, bottom: 120 };
+    var pw = pop.offsetWidth, ph = pop.offsetHeight;
+    var left = Math.max(8, Math.min(window.innerWidth - pw - 8, rr.left + rr.width / 2 - pw / 2));
+    var arr = pop.querySelector('.kttArr');
+    if (rr.bottom + ph + 40 > window.innerHeight && rr.top - ph - 40 > 0) { pop.style.top = Math.max(8, rr.top - ph - 34) + 'px'; arr.textContent = '⬇'; arr.style.bottom = '-30px'; arr.style.top = ''; }
+    else { pop.style.top = (rr.bottom + 34) + 'px'; arr.textContent = '⬆'; arr.style.top = '-30px'; arr.style.bottom = ''; }
+    pop.style.left = left + 'px';
+    arr.style.left = Math.max(10, Math.min(pw - 30, rr.left + rr.width / 2 - left - 12)) + 'px';
+  }
+  window.addEventListener('resize', function () { var p = document.getElementById('kttCuPop'); if (p) datViTri(p, document.getElementById('ktt')); });
+  function apDung(r, o, cach) {
+    S.tinh = r[0]; S.cm = o[1]; S.kttTinhCu = o[0];
+    $('#kttInfo').textContent = 'λ₀ = ' + o[2] + ' theo tỉnh cũ ' + o[0] + ' (' + cach + ') · ' + r[0] + ' mới gồm ' + r[3];
+    updateStatusProj(); refresh(false);
+    window.GNHA_KTT_TINH_CU = { moi: r[0], cu: o[0], cm: o[1], cach: cach };
+  }
+  var goc = applyKTT;
+  applyKTT = function () {
+    var list = D.kinh_tuyen[S.dm]; var i = +$('#ktt').value; var r = list[i];
+    if (S.dm !== 'moi' || !r) { boPop(); dangHoi = null; S.kttTinhCu = null; return goc(); }
+    var parts = thanhPhan(r);
+    if (!parts.length) return goc();
+    var ks = {}; parts.forEach(function (o) { ks[o[1]] = 1; });
+    S.tinh = r[0];
+    if (Object.keys(ks).length === 1) { boPop(); dangHoi = null; apDung(r, parts[0], parts.length > 1 ? 'các tỉnh cũ cùng kinh tuyến' : 'tỉnh cũ'); return; }
+    if (S.kttCuChon && S.kttCuChon.moi === r[0]) { var o = parts.filter(function (p) { return p[0] === S.kttCuChon.cu; })[0]; if (o) { boPop(); apDung(r, o, 'đã chọn'); return; } }
+    var suy = suyTuViTri(parts);
+    if (suy) { boPop(); dangHoi = null; S.kttCuChon = { moi: r[0], cu: suy[0] }; apDung(r, suy, 'suy từ vị trí thửa'); return; }
+    // chưa biết tỉnh cũ: tạm dùng kinh tuyến của tỉnh cũ trùng tên tỉnh mới (hoặc tỉnh đầu), rồi hỏi
+    var tam = parts.filter(function (p) { return norm(p[0]) === norm(r[0]); })[0] || parts[0];
+    apDung(r, tam, 'tạm tính, chờ chọn tỉnh cũ');
+    if (!T63 && !validPts().length) { hoiTinhCu(r, parts); return; }
+    loadT63().then(function () {
+      if (S.dm !== 'moi' || S.tinh !== r[0]) return;
+      var s2 = suyTuViTri(parts);
+      if (s2) { S.kttCuChon = { moi: r[0], cu: s2[0] }; apDung(r, s2, 'suy từ vị trí thửa'); }
+      else hoiTinhCu(r, parts);
+    });
+  };
+  // khi nhập/đổi tọa độ sau đó mà vẫn chưa chọn tỉnh cũ: thử suy lại từ vị trí
+  var gocRefresh = refresh, lastKey = '';
+  refresh = function (fit) {
+    try {
+      if (S.dm === 'moi' && dangHoi && dangHoi === S.tinh && !(S.kttCuChon && S.kttCuChon.moi === S.tinh)) {
+        var r = D.kinh_tuyen.moi.filter(function (x) { return x[0] === S.tinh; })[0];
+        var key = validPts().map(function (p) { return p.x + ',' + p.y; }).join(';');
+        if (r && key && key !== lastKey) { lastKey = key; var s = suyTuViTri(thanhPhan(r)); if (s) { S.kttCuChon = { moi: r[0], cu: s[0] }; dangHoi = null; boPop(); setTimeout(function () { apDung(r, s, 'suy từ vị trí thửa'); }, 0); } }
+      }
+    } catch (e) {}
+    return gocRefresh(fit);
+  };
+  loadT63();
+  // áp dụng lại cho lựa chọn hiện tại nếu trang đã ở danh mục 34
+  $('#ktt').onchange = applyKTT;
+  if (S.dm === 'moi') applyKTT();
+})();
+
 window.GNHA_PRO = { refCoords, REF_NOTE, setProvince, S, parseCoords, area, perimeter, toWGS, fromWGS, buildDXF, geojsonObj, currentThua, loadSample, shift, demAt, map, get basket(){ return basket; }, toast, refresh, showMobile };
 })();
 </script>
