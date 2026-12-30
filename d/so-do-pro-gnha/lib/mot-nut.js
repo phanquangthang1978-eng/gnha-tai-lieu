@@ -307,11 +307,21 @@
     // bản đồ
     try {
       if (window.L && sv.geometry) {
-        var map = L.map('mnMap', { zoomControl: true, attributionControl: true });
+        var map = L.map('mnMap', { zoomControl: true, attributionControl: false });
         var gnha = window.GNHA_PRO && window.GNHA_PRO.map;
-        var added = false;
-        if (gnha) gnha.eachLayer(function (ly) { if (!added && ly instanceof L.TileLayer) { L.tileLayer(ly._url, Object.assign({}, ly.options)).addTo(map); added = true; } });
-        if (!added) L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+        if (gnha) gnha.eachLayer(function (ly) {
+          if (ly instanceof L.TileLayer && ly.options && ly.options.pane === 'vnnen' && ly._url) {
+            var o1 = Object.assign({}, ly.options); delete o1.pane; o1.attribution = '';
+            L.tileLayer(ly._url, o1).addTo(map);
+          }
+        });
+        ['89','77','24','27','74','52','70','60','96','92','48','66','75','87','31','56','68','80','54','51','72','34','46','82','79'].forEach(function (ma) {
+          L.tileLayer('https://tiles.gnha.vn/services/cover/tiles/' + ma + '/{z}/{x}/{y}.png', { minZoom: 9, maxZoom: 21, maxNativeZoom: 19, attribution: '',
+            errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' }).addTo(map);
+        });
+        var bd = L.control({ position: 'topright' });
+        bd.onAdd = function () { var d = L.DomUtil.create('div'); d.style.cssText = 'background:rgba(255,255,255,.92);border:1px solid #c9a227;border-radius:6px;padding:2px 6px;font-size:11px;color:#0b3a6e'; d.textContent = 'Chuẩn TT16/2025 Bộ Xây dựng'; return d; };
+        bd.addTo(map);
         var ll = ringLatLng(sv.geometry);
         var pg = L.polygon(ll, { color: '#e02020', weight: 3, fillOpacity: 0.25 }).addTo(map);
         o.diem.forEach(function (d, i) { if (ll[i]) L.marker(ll[i], { icon: L.divIcon({ className: '', html: '<div style="background:#fff;border:2px solid #e02020;border-radius:50%;width:18px;height:18px;line-height:15px;text-align:center;font-size:11px;font-weight:700">' + (i + 1) + '</div>', iconSize: [18, 18] }) }).addTo(map); });
