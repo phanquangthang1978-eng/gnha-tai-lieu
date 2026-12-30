@@ -316,8 +316,9 @@
     function hud(ctx, W, H) {
       var st = M.st, sc = clamp(W / 1280, 0.62, 1.4), c = M.G.c, top = M.house && M.house.cao ? M.house.cao : 0;
       var lv = [{ v: st.nen, t: 'Nền ' + fmt(st.nen, 1) + ' m', c: '#b45309' }, { v: st.duong, t: 'Đường ' + fmt(st.duong, 1) + ' m', c: '#475569' }];
-      if (M.ngapMuc != null) lv.push({ v: M.ngapMuc, t: 'Nước triều đỉnh ' + fmt(M.ngapMuc, 2) + ' m · Ước tính tham khảo', c: '#1d4ed8' });
-      var vals = lv.map(function (l) { return l.v; }).concat([0]), lo = Math.min.apply(0, vals), hi = Math.max.apply(0, vals); var pad = Math.max(1, (hi - lo) * 0.25); lo -= pad; hi += pad;
+      var thap = st.nen < 40; // vùng cao: không vẽ mực triều / mực biển (vô nghĩa, kéo giãn thước)
+      if (thap && M.ngapMuc != null && st.nen - M.ngapMuc < 15) lv.push({ v: M.ngapMuc, t: 'Nước triều đỉnh ' + fmt(M.ngapMuc, 2) + ' m · Ước tính tham khảo', c: '#1d4ed8' });
+      var vals = lv.map(function (l) { return l.v; }).concat(thap ? [0] : []), lo = Math.min.apply(0, vals), hi = Math.max.apply(0, vals); var pad = Math.max(1, (hi - lo) * 0.25); lo -= pad; hi += pad;
       var anchor = P(c[0], c[1], 0, top / 2), bx = clamp(anchor.x + 150 * sc, 60, W - 260 * sc), bh = 150 * sc, by0 = clamp(anchor.y + bh / 2, bh + 70 * sc, H - 60 * sc), Y = function (v) { return by0 - (v - lo) / (hi - lo) * bh; };
       ctx.save(); ctx.fillStyle = 'rgba(15,23,42,.72)'; ctx.beginPath(); var bw = 12 * sc; if (ctx.roundRect) ctx.roundRect(bx - bw / 2 - 4, by0 - bh - 8, bw + 8, bh + 16, 6); else ctx.rect(bx - bw / 2 - 4, by0 - bh - 8, bw + 8, bh + 16); ctx.fill();
       var grd = ctx.createLinearGradient(0, by0 - bh, 0, by0); grd.addColorStop(0, '#f1e7c0'); grd.addColorStop(0.5, '#7fb069'); grd.addColorStop(1, '#1e3a8a'); ctx.fillStyle = grd; ctx.fillRect(bx - bw / 2, by0 - bh, bw, bh);
@@ -325,7 +326,7 @@
       var step = (hi - lo) > 40 ? 10 : (hi - lo) > 12 ? 5 : (hi - lo) > 5 ? 2 : 1; for (var v = Math.ceil(lo / step) * step; v <= hi; v += step) { var yy = Y(v); ctx.fillRect(bx - bw / 2 - 8, yy, 5, 1); ctx.fillText(fmt(v, 0), bx - bw / 2 - 10, yy); }
       // mốc 0 m
       ctx.strokeStyle = '#93c5fd'; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(bx - bw, Y(0)); ctx.lineTo(bx + bw + 6, Y(0)); ctx.stroke(); ctx.setLineDash([]);
-      lv.concat([{ v: 0, t: '0 m · mực nước biển (≈ mốc Hòn Dấu)', c: '#0369a1' }]).sort(function (a, b) { return b.v - a.v; }).forEach(function (l, i, arr) {
+      lv.concat(thap ? [{ v: 0, t: '0 m · mực nước biển (≈ mốc Hòn Dấu)', c: '#0369a1' }] : []).sort(function (a, b) { return b.v - a.v; }).forEach(function (l, i, arr) {
         var yy = Y(l.v); ctx.fillStyle = l.c; ctx.fillRect(bx - bw / 2 - 2, yy - 1.5, bw + 4, 3);
         ctx.font = '700 ' + Math.round(11.5 * sc) + 'px system-ui'; var t = l.t, w = ctx.measureText(t).width + 10, ly = yy; // tránh chồng nhãn
         if (i > 0 && arr[i - 1]._y != null && ly - arr[i - 1]._y < 17 * sc) ly = arr[i - 1]._y + 17 * sc; l._y = ly;
