@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gnhà Sổ đỏ Pro – Thử lớp Nguy cơ ngập (TP.HCM)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+body{font-family:Inter,system-ui,sans-serif;margin:0;background:#F5F7FA;color:#1F2328}
+header{background:#fff;border-bottom:1px solid #E3E6EA;padding:12px 16px}
+header h1{font-size:18px;margin:0}header p{margin:4px 0 0;font-size:13px;color:#4B5563}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;max-width:1200px;margin:auto}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+#map{height:460px;border-radius:14px;border:1px solid #E3E6EA}
+.box{background:#fff;border:1px solid #E3E6EA;border-radius:14px;padding:12px}
+.mau{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.mau button{border:1px solid #C9D3DF;background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:600}
+pre{font-size:11px;white-space:pre-wrap;background:#F8F9FA;padding:8px;border-radius:8px;max-height:260px;overflow:auto}
+h3{font-size:14px;margin:14px 0 6px}
+</style></head><body>
+<header><h1>Sổ đỏ Pro – lớp «Nguy cơ ngập» (bản thử, TP.HCM)</h1>
+<p>Bấm vào một thửa/vị trí trên bản đồ, hoặc chọn thửa mẫu. <b>Ước tính tham khảo, độ ngập thực tế phụ thuộc cốt nền từng căn.</b></p></header>
+<main>
+<section class="box"><div id="map"></div>
+<div class="mau">
+<button data-k="ts">Mẫu 1: 1046/17 Trường Sa (tờ 11, thửa 69)</button>
+<button data-k="txs">Mẫu 2: Trần Xuân Soạn (Q.7 cũ)</button>
+<button data-k="td">Mẫu 3: Cư xá Thanh Đa (Bình Quới)</button>
+</div>
+<div id="legend" style="font-size:12px;color:#4B5563">Chấm: điểm ngập đã công bố — <span style="color:#1D6FD1">● mưa</span> · <span style="color:#7C3AED">● triều</span>. Đường màu là tuyến ngập đã công bố.</div>
+</section>
+<section>
+<div class="box"><b>Tin đăng 3D / hồ sơ đăng tin (huy hiệu gọn, chạm để mở)</b><div id="gon" style="margin-top:8px"></div></div>
+<h3>Thẻ đầy đủ (kết quả tra cứu, PDF báo cáo, hồ sơ ngân hàng)</h3>
+<div id="the"></div>
+<h3>Dữ liệu trả về của GnhaNgap.kiemTra()</h3>
+<pre id="json">Chọn một thửa…</pre>
+</section></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data/diem_ngap_tphcm.js"></script>
+<script src="lib/gnha-ngap.js"></script>
+<script>
+var MAU = {
+ ts: { ten: "1046/17 Trường Sa, P. Nhiêu Lộc (tờ 11, thửa 69)", lon: 106.6731182, lat: 10.7877486 },
+ txs: { ten: "Trần Xuân Soạn (đoạn Huỳnh Tấn Phát – Lâm Văn Bền), Q.7 cũ", lon: 106.7196, lat: 10.7532 },
+ td: { ten: "Cư xá Thanh Đa, P. Bình Quới", lon: 106.7285, lat: 10.8214 }
+};
+function oVuong(lon, lat, m) { var dx = m / 2 / (111320 * Math.cos(lat * Math.PI / 180)), dy = m / 2 / 110574;
+  return { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[lon - dx, lat - dy], [lon + dx, lat - dy], [lon + dx, lat + dy], [lon - dx, lat + dy], [lon - dx, lat - dy]]] } }; }
+var map = L.map("map").setView([10.79, 106.70], 12);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+var lop = L.layerGroup().addTo(map), chon = null;
+(window.GNHA_NGAP_DIEM.features || []).forEach(function (f) {
+  if (!f.geometry) return; var col = f.properties.loai === "mua" ? "#1D6FD1" : "#7C3AED";
+  var dash = f.properties.dinh_vi === "chua_kiem_duoc" ? "4 4" : null;
+  var l = f.geometry.type === "Point" ? L.circleMarker([f.geometry.coordinates[1], f.geometry.coordinates[0]], { radius: 5, color: col, fillOpacity: .8 })
+    : L.geoJSON(f, { style: { color: col, weight: 4, opacity: .7, dashArray: dash } });
+  l.bindPopup("<b>" + f.properties.ten + "</b><br>" + f.properties.muc_do + "<br><small>" + f.properties.nguon + "</small>");
+  lop.addLayer(l);
+});
+function xem(parcel, ten) {
+  if (chon) map.removeLayer(chon);
+  chon = L.geoJSON(parcel, { style: { color: "#F15A22", weight: 3, fillOpacity: .25 } }).addTo(map);
+  GnhaNgap.kiemTra(parcel).then(function (kq) {
+    kq.ten_thua = ten; window.KQ = kq;
+    GnhaNgap.renderThe(document.getElementById("the"), kq);
+    GnhaNgap.renderGon(document.getElementById("gon"), kq);
+    document.getElementById("json").textContent = JSON.stringify(kq, null, 1);
+  }).catch(function (e) { document.getElementById("json").textContent = "Lỗi: " + e.message; });
+}
+map.on("click", function (e) { xem(oVuong(e.latlng.lng, e.latlng.lat, 20), "Thửa giả định 20×20 m quanh điểm bấm"); });
+document.querySelectorAll(".mau button").forEach(function (b) { b.onclick = function () { var m = MAU[b.dataset.k]; map.setView([m.lat, m.lon], 16); xem(oVuong(m.lon, m.lat, 20), m.ten); }; });
+window.GNHA_NGAP_MAU = MAU; window.GNHA_NGAP_OVUONG = oVuong;
+</script></body></html>
