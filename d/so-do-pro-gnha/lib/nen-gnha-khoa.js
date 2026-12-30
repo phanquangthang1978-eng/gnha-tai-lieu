@@ -119,12 +119,27 @@
     tg.textContent = on ? 'Về chuẩn TT16/2025' : 'Tông Gnhà dịu mắt';
     badge.querySelector('b').textContent = on ? 'Tông Gnhà dịu mắt (tùy chọn)' : 'Chuẩn TT16/2025 Bộ Xây dựng';
   }
-  tg.onclick = function () {
+  // chạm thật: bản đồ Leaflet bắt pointer nên click không tới nút → xử lý ngay ở pointerdown
+  L.DomEvent.disableClickPropagation(badge);
+  L.DomEvent.disableScrollPropagation(badge);
+  var lanCuoi = 0;
+  function doiTong(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    var now = Date.now(); if (now - lanCuoi < 400) return; lanCuoi = now;
     var on = document.querySelector('#mauSeg button[data-mau-cd="gnha"].on');
     var b = document.querySelector('#mauSeg button[data-mau-cd="' + (on ? 'tt16' : 'gnha') + '"]');
     if (b) b.click();
-    setTimeout(dongBoToggle, 50);
-  };
+    apDungTong();
+  }
+  tg.addEventListener('pointerdown', doiTong);
+  tg.addEventListener('click', doiTong);
+  // ngói kho Gnhà là ảnh: tông Gnhà dịu mắt = giảm bão hòa, sáng nhẹ, chỉ khi người dùng chọn
+  function apDungTong() {
+    var on = !!document.querySelector('#mauSeg button[data-mau-cd="gnha"].on');
+    var pane = map.getPane('gnhaKho');
+    if (pane) pane.style.filter = on ? 'saturate(.55) brightness(1.08)' : '';
+    dongBoToggle();
+  }
 
   // khối dài: thu gọn như «Thông tin thửa & công cụ»
   function thuGon(titleEl, bodyEl, startClosed) {
@@ -156,7 +171,7 @@
     var foot = document.querySelector('#mnBody .mnFoot');
   }
 
-  setTimeout(function () { giuNen(); chuyenNenDuoi(); capNhatNut(); dongBoToggle(); apDungThuGon(); }, 1200);
+  setTimeout(function () { giuNen(); chuyenNenDuoi(); capNhatNut(); apDungTong(); apDungThuGon(); }, 1200);
   setTimeout(function () { giuNen(); chuyenNenDuoi(); capNhatNut(); }, 3500);
   map.on('zoomend moveend', function () { chuyenNenDuoi(); });
   setInterval(apDungThuGon, 1500);
