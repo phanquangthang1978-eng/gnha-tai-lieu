@@ -16,7 +16,7 @@
     pannellum: BASE + 'pannellum/', ngapJs: [BASE + '../ngap/lib/gnha-ngap.js'],
     moKhoaUrl: 'https://gnha.vn/dang-nhap', khoaTraPhi: !(window.GNHA_CONFIG && window.GNHA_CONFIG.freemium === false), api: null
   };
-  var KTT = { '89': 104.75, '77': 107.75, '95': 105, '24': 107, '06': 106.5, '27': 105.5, '83': 105.75, '74': 105.75, '52': 108.25, '70': 106.25, '60': 108.5, '96': 104.5, '04': 105.75, '92': 105, '48': 107.75, '66': 108.5, '67': 108.5, '11': 103, '75': 107.75, '87': 104.75, '64': 108.5, '02': 105.5, '35': 105, '01': 105, '42': 105.5, '30': 105.5, '31': 105.75, '93': 105, '17': 106, '33': 105.5, '56': 108.25, '91': 104.5, '62': 107.5, '12': 103, '68': 107.75, '20': 107.25, '10': 104.75, '80': 105.75, '36': 105.5, '40': 104.75, '37': 105, '58': 108.25, '25': 104.75, '54': 108.5, '44': 106, '49': 107.75, '51': 108, '22': 107.75, '45': 106.25, '94': 105.5, '14': 104, '72': 105.5, '34': 105.5, '19': 106.5, '38': 105, '46': 107, '82': 105.75, '79': 105.75, '84': 105.5, '08': 106, '86': 105.5, '26': 105, '15': 104.75 };
+  var KTT = { '89': 104.75, '77': 107.75, '95': 105, '24': 107, '06': 106.5, '27': 105.5, '83': 105.75, '74': 105.75, '52': 108.25, '70': 106.25, '60': 108.5, '96': 104.5, '04': 105.75, '92': 105, '48': 107.75, '66': 108.5, '67': 108.5, '11': 103, '75': 107.75, '87': 105, '64': 108.5, '02': 105.5, '35': 105, '01': 105, '42': 105.5, '30': 105.5, '31': 105.75, '93': 105, '17': 106, '33': 105.5, '56': 108.25, '91': 104.5, '62': 107.5, '12': 103, '68': 107.75, '20': 107.25, '10': 104.75, '80': 105.75, '36': 105.5, '40': 104.75, '37': 105, '58': 108.25, '25': 104.75, '54': 108.5, '44': 106, '49': 107.75, '51': 108, '22': 107.75, '45': 106.25, '94': 105.5, '14': 104, '72': 105.5, '34': 105.5, '19': 106.5, '38': 105, '46': 107, '82': 105.75, '79': 105.75, '84': 105.5, '08': 106, '86': 105.5, '26': 105, '15': 104.75 };
   var VN2000 = function (k) { return '+proj=tmerc +lat_0=0 +lon_0=' + k + ' +k=0.9999 +x_0=500000 +y_0=0 +ellps=WGS84 +towgs84=-191.90441429,-39.30318279,-111.45032835,-0.00928836,0.01975479,-0.00427372,0.252906278 +units=m +no_defs'; };
 
   /* ---------- tiện ích ---------- */
@@ -570,7 +570,7 @@
       if (shCur === k && !it) { shut(); return; } shut(); shCur = k; sheet.hidden = false; sheet.classList.remove('thu'); $('.gt3-shc', root).textContent = '▾'; $('.gt3-sh-h b', root).textContent = title || SHT[k] || '';
       [].forEach.call(root.querySelectorAll('[data-sec]'), function (s) { s.classList.toggle('on', s.dataset.sec === k); });
       [].forEach.call(root.querySelectorAll('.gt3-bar [data-sh]'), function (b) { b.classList.toggle('on', b.dataset.sh === k || (!!it && b.dataset.sh === 'them')); });
-      if (k === 'them') $('[data-sec="them"]', root).innerHTML = MENU.map(function (m, i) { return '<button type="button" class="gt3-mi" data-mi="' + i + '"><span>' + (m.icon || '') + '</span>' + esc(m.ten) + '</button>'; }).join('');
+      if (k === 'them') $('[data-sec="them"]', root).innerHTML = MENU.map(function (m, i) { return '<button type="button" class="gt3-mi" data-mi="' + i + '"><span>' + (m.icon || '') + '</span>' + esc(m.ten) + '</button>'; }).join('') + '<div class="gt3-osm" style="margin-top:8px;font-size:11px;color:#64748b;text-align:center">Tiện ích quanh thửa: © OpenStreetMap contributors</div>';
       if (it && it.el) { $('[data-sec="x"]', root).appendChild(it.el); }
       if (it && it.onOpen) setTimeout(function () { it.onOpen(A); }, 40);
     }
@@ -590,16 +590,34 @@
         '<button type="button" class="gt3-ng ' + cls + '" data-sh="cao">🌊 ' + esc(ng ? (/ngập/i.test(ng) ? ng : 'Ngập: ' + ng.toLowerCase()) : 'Ngập: đang cập nhật') + ' · Lún: ' + esc(lun) + '</button>';
     }
     function loadPoi() {
-      if (o.poi === false || !CFG.poi) return; var b = CFG.poi;
-      getJSON(b + 'index.json').then(function (ix) {
-        var ks = {}; [-0.006, 0, 0.006].forEach(function (ax) { [-0.005, 0, 0.005].forEach(function (ay) { var k = Math.floor((G.lon + ax) * 10) + '_' + Math.floor((G.lat + ay) * 10); if (ix.indexOf(k) >= 0) ks[k] = 1; }); });
-        return Promise.all(Object.keys(ks).map(function (k) { return getJSON(b + k + '.json').catch(function () { return []; }); }));
-      }).then(function (arrs) {
-        var all = [].concat.apply([], arrs || []).map(function (p) { var l = G.toL(p[0], p[1]); return { x: l[0], y: l[1], loai: p[2], ten: p[3], d: Math.hypot(l[0] - G.c[0], l[1] - G.c[1]) }; }).filter(function (q) { return q.d > 12 && q.d <= (o.poiBanKinh || 500); }).sort(function (a, b) { return a.d - b.d; });
-        var cnt = {}, out = [];
-        ['truong', 'yte', 'cho', 'kdc', 'hc', 'dd', 'cv', 'ton'].forEach(function (t) { all.forEach(function (q) { if (q.loai === t && (cnt[t] || 0) < 2 && out.length < 8) { cnt[t] = (cnt[t] || 0) + 1; out.push(q); } }); });
+      if (o.poi === false) return;
+      var R0 = o.poiBanKinh || 500, MA = /^\s*[A-Za-z]{0,3}\s*[-.]?\s*\d{1,3}\s*[A-Za-z]?\s*$/;
+      function pick(all) {
+        all = all.filter(function (q) { return q.ten && q.d > 12 && q.d <= R0 && !MA.test(q.ten); }).sort(function (a, b) { return a.d - b.d; });
+        var seen = {}, cnt = {}, out = [], cats = ['truong', 'yte', 'cho', 'kdc', 'hc', 'dd', 'cv', 'ton'];
+        all = all.filter(function (q) { var k = q.loai + '|' + q.ten.toLowerCase().trim(); if (seen[k]) return false; seen[k] = 1; return true; });
+        cats.forEach(function (t) { var q = all.filter(function (z) { return z.loai === t; })[0]; if (q && out.length < 8) { cnt[t] = 1; out.push(q); } });
+        cats.forEach(function (t) { all.forEach(function (q) { if (q.loai === t && out.indexOf(q) < 0 && (cnt[t] || 0) < 2 && out.length < 8) { cnt[t] = (cnt[t] || 0) + 1; out.push(q); } }); });
+        all.forEach(function (q) { if (out.indexOf(q) < 0 && out.length < 8 && q.loai !== 'kdc') out.push(q); });
+        out.sort(function (a, b) { return a.d - b.d; });
         M.poi = out; A.poi = out; dirty = true;
-      }).catch(function () {});
+      }
+      function fromStatic() {
+        var b = CFG.poi; if (!b) return Promise.resolve();
+        return getJSON(b + 'index.json').then(function (ix) {
+          var ks = {}; [-0.006, 0, 0.006].forEach(function (ax) { [-0.005, 0, 0.005].forEach(function (ay) { var k = Math.floor((G.lon + ax) * 10) + '_' + Math.floor((G.lat + ay) * 10); if (ix.indexOf(k) >= 0) ks[k] = 1; }); });
+          return Promise.all(Object.keys(ks).map(function (k) { return getJSON(b + k + '.json').catch(function () { return []; }); }));
+        }).then(function (arrs) {
+          pick([].concat.apply([], arrs || []).map(function (p) { var l = G.toL(p[0], p[1]); return { x: l[0], y: l[1], loai: p[2], ten: p[3], d: Math.hypot(l[0] - G.c[0], l[1] - G.c[1]) }; }));
+        }).catch(function () {});
+      }
+      var base = apiBase(o) || 'https://api.gnha.vn';
+      var clat = G.lat + G.c[1] / G.my, clon = G.lon + G.c[0] / G.mx;
+      timeout(fetch(base + '/poi?lat=' + clat.toFixed(6) + '&lon=' + clon.toFixed(6) + '&r=' + R0 + '&limit=100'), 6000).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+        if (!d || !Array.isArray(d.ket_qua)) throw new Error('poi');
+        A.poiNguon = 'api';
+        pick(d.ket_qua.map(function (p) { var l = G.toL(p.lon, p.lat); return { x: l[0], y: l[1], loai: p.loai, ten: String(p.ten || ''), d: Math.hypot(l[0] - G.c[0], l[1] - G.c[1]) }; }));
+      }).catch(function () { A.poiNguon = 'tinh'; fromStatic(); });
     }
     try { if (window.MediaRecorder && MediaRecorder.isTypeSupported('video/mp4')) $('[data-a="rec4"]', root).hidden = false; } catch (e) {}
     var A = { o: o, root: root, mode: '3d' }, R = null, M = null, tour = null, pano = null, pnl = null;
