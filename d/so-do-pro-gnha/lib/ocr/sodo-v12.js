@@ -79,6 +79,14 @@
     const jr = $('#v4Journey'); if (jr && b1 && jr.parentElement !== b1) b1.appendChild(jr);
     const cp = cadPanel(); if (cp && b2 && cp.parentElement !== b2) b2.appendChild(cp);
     const pl = $('#v4Place'); if (pl && b3 && pl.parentElement !== b3) b3.appendChild(pl);
+    // điện thoại, tab Bản đồ: khung «Đặt thửa đúng vị trí» hiện thành tấm nổi trên bản đồ (cột bước đang ẩn)
+    const plm = $('#v4Place');
+    if (plm) {
+      const mw = $('#mapwrap');
+      const wantFloat = window.innerWidth <= 900 && document.body.classList.contains('m-map') && plm.classList.contains('on');
+      if (wantFloat && plm.parentElement !== mw) { mw.appendChild(plm); plm.classList.add('v12float'); }
+      else if (!wantFloat && plm.classList.contains('v12float')) { plm.classList.remove('v12float'); const b3 = stepsBox.querySelector('.v12step[data-k="place"] .bd') || stepsBox.querySelector('.v12step .bd'); if (b3) b3.appendChild(plm); }
+    }
     const res = $('#v4Result');
     const lastBody = be || bq;
     if (res && lastBody && res.parentElement !== lastBody) lastBody.appendChild(res);

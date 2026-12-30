@@ -63,3 +63,7 @@ body.v12on #v12Steps .tabs button{font-size:13.5px;white-space:normal}
 @media (max-width:900px){ body.v12on .v9logo{left:8px!important;right:auto!important} }
 @media (max-width:900px){ body.v12on .leaflet-bottom.leaflet-right:has(.v9logo){left:0!important;right:auto!important} body.v12on .leaflet-bottom.leaflet-right:has(.v9logo) .leaflet-control{float:left!important;margin-left:8px!important;margin-right:0!important} }
 @media (max-width:900px){ body.v12on.m-map #left{display:none!important} }
+/* điện thoại: tấm «Đặt thửa đúng vị trí» nổi trên bản đồ */
+#v4Place.v12float{position:absolute;left:6px;right:56px;top:6px;z-index:1200;max-height:46%;overflow:auto;background:#fff;border:1px solid #d3dce8;border-radius:12px;box-shadow:0 3px 14px rgba(0,0,0,.22);padding:8px 10px;font-size:13.5px}
+#v4Place.v12float h3{font-size:15px;margin:0 0 4px}
+#v4Place.v12float .ctl{flex-wrap:wrap}
