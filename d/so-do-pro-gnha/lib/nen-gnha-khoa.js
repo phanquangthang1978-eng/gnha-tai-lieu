@@ -153,9 +153,15 @@
     titleEl.addEventListener('click', function () { dat(bodyEl.style.display !== 'none'); });
   }
   function apDungThuGon() {
+    // #legendTitle đã tự thu gọn bằng onclick sẵn có; không gắn thêm để khỏi bật/tắt hai lần
     var lt = document.getElementById('legendTitle');
-    thuGon(lt, document.getElementById('legendBody'), false);
-    if (lt && lt.__tg && /▾|▸/.test(lt.childNodes[0] && lt.childNodes[0].nodeValue || '')) lt.childNodes[0].nodeValue = lt.childNodes[0].nodeValue.replace(/\s*[▾▸]/, '');
+    if (lt && !lt.__tg) {
+      lt.__tg = true;
+      lt.style.cursor = 'pointer';
+      lt.addEventListener('click', function () {
+        setTimeout(function () { var bd = document.getElementById('legendBody'); lt.dataset.dong = bd && bd.style.display === 'none' ? '1' : ''; }, 0);
+      });
+    }
     var hint = document.getElementById('mnHint');
     // hướng dẫn chụp sổ: thu gọn được
     if (hint && !hint.__wrap) {
