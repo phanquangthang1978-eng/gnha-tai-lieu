@@ -7,7 +7,7 @@
     've-tay': { ten: 'Sơ đồ vẽ tay', c: '#1f5fbf', p: 'Dựng thửa từ sơ đồ vẽ tay hoặc bản trích đo.', r: 'hình thửa, vị trí trên bản đồ, file DXF/CSV.', steps: ['input', 'check', 'place', 'export'] },
     'khong-co-so': { ten: 'Không có sổ (tìm tờ/thửa)', c: '#1f5fbf', p: 'Tìm thửa trên bản đồ theo số tờ, số thửa hoặc địa chỉ.', r: 'thửa trên bản đồ, diện tích, quy hoạch, file tọa độ.', steps: ['input', 'check', 'export'] },
     'pdf-tham-dinh': { ten: 'Báo cáo PDF thẩm định', c: '#0f6f7a', p: 'Lập báo cáo thẩm định thửa cho ngân hàng hoặc người mua.', r: 'báo cáo PDF có diện tích, vị trí, tọa độ VN2000 và quy hoạch.', steps: ['input', 'check', 'place', 'qh', 'pdf'] },
-    'dinh-quy-hoach': { ten: 'Thửa có dính quy hoạch?', c: '#1d8a4e', p: 'Kiểm tra thửa có dính đường, lộ giới hay đất công cộng không.', r: 'câu trả lời CÓ / KHÔNG kèm m² và % từng loại đất.', steps: ['input', 'place', 'qh'] },
+    'dinh-quy-hoach': { ten: 'Thửa có dính QH?', c: '#1d8a4e', p: 'Kiểm tra thửa có dính đường, lộ giới hay đất công cộng không.', r: 'câu trả lời CÓ / KHÔNG kèm m² và % từng loại đất.', steps: ['input', 'place', 'qh'] },
     'xuat-file': { ten: 'Xuất DXF/CSV/KML/SHP', c: '#b5651d', p: 'Xuất hình thửa ra file CAD, bảng tọa độ, Google Earth hoặc GIS.', r: 'file DXF, CSV, XLSX, KML, SHP.', steps: ['input', 'check', 'export'] },
     'dang-tin-3d': { ten: 'Đăng tin 3D 360°', c: '#7a3fb5', p: 'Tạo tin đăng 3D quay quanh thửa để gửi khách qua Zalo.', r: 'mô hình 3D, ảnh thật và link chia sẻ.', steps: ['input', 'place', '3d'] }
   };
@@ -205,7 +205,7 @@
       const t = e.target.closest('button'); if (!t) return;
       if (t.dataset.nen2) { const o = $('#nenSeg button[data-nen="' + t.dataset.nen2 + '"]'); if (o) o.click(); }
       if (t.dataset.mau2) { const o = $('#mauSeg button[data-mau-cd="' + t.dataset.mau2 + '"]'); if (o) o.click(); }
-      if (t.dataset.tinh2) { const o = [...document.querySelectorAll('.maptop button, button')].find(x => x.offsetParent === null && x.closest('.maptop') && new RegExp(t.dataset.tinh2 === 'moi' ? '34' : '63').test(x.textContent)) || [...document.querySelectorAll('button')].find(x => x.closest('.maptop') && new RegExp(t.dataset.tinh2 === 'moi' ? '34' : '63').test(x.textContent)); if (o) o.click(); }
+      if (t.dataset.tinh2) { const o = document.querySelector('#sdpTinhSeg button[data-t="' + t.dataset.tinh2 + '"]'); if (o) o.click(); }
       setTimeout(syncPop, 200);
     };
     const qb = $('#v12QhBat'); if (qb) qb.onchange = () => { const c = $('#qhBat'); if (c && c.checked !== qb.checked) c.click(); };
@@ -228,6 +228,11 @@
     const map = window.GNHA_PRO && window.GNHA_PRO.map; if (!map || map.__v12) return;
     map.__v12 = true;
     map.on('click', e => { if (!measuring) return; mpts.push(e.latlng); drawM(); });
+    // chạm trên điện thoại: Leaflet không phải lúc nào cũng phát 'click', nên tự nhận cú chạm ngắn
+    const mc = map.getContainer(); let ts = null;
+    mc.addEventListener('touchstart', e => { ts = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY, Date.now()] : null; }, { passive: true });
+    mc.addEventListener('touchend', e => { if (!measuring || !ts) return; const t = e.changedTouches[0]; if (Math.hypot(t.clientX - ts[0], t.clientY - ts[1]) < 8 && Date.now() - ts[2] < 500) { mpts.push(map.mouseEventToLatLng(t)); drawM(); } ts = null; }, { passive: true });
+    map.__v12mpts = () => mpts.length;
   }
 
   setInterval(() => {

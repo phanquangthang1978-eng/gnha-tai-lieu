@@ -28,7 +28,7 @@ body.v12on #left .hint{font-size:13px}
 .v12step .bd > *{margin-top:8px}
 .v12step .bd section.panel{margin:8px 0 0;border:0;padding:0;box-shadow:none}
 .v12next{display:block;width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;background:var(--v12c,#1f5fbf);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;animation:v12pulse 2.2s ease-in-out infinite}
-@keyframes v12pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(31,95,191,.35)}50%{transform:scale(1.015);box-shadow:0 0 0 6px rgba(31,95,191,0)}}
+@keyframes v12pulse{0%,100%{box-shadow:0 0 0 0 rgba(31,95,191,.45)}50%{box-shadow:0 0 0 7px rgba(31,95,191,0)}}
 .v12step .bd button:hover,.v12step .bd .btn:hover{transform:scale(1.02)}
 #v12Adv{margin-top:8px}
 #v12Adv > summary{cursor:pointer;font-size:14px;font-weight:600;color:#33475b;padding:6px 0}
@@ -58,3 +58,8 @@ body.v12on .maptop{display:none!important}
 body.v12on #v12Steps .tabs{flex-wrap:wrap;gap:4px}
 body.v12on #v12Steps .tabs button{font-size:13.5px;white-space:normal}
 .v12step .hd .tt{flex:1;min-width:0}
+/* điện thoại: chừa chỗ bên phải cho thanh icon dọc, không để thanh đè lên thẻ thông tin thửa */
+@media (max-width:900px){ body.v12on #mapwrap #info{right:56px!important;max-width:calc(100% - 64px)!important} }
+@media (max-width:900px){ body.v12on .v9logo{left:8px!important;right:auto!important} }
+@media (max-width:900px){ body.v12on .leaflet-bottom.leaflet-right:has(.v9logo){left:0!important;right:auto!important} body.v12on .leaflet-bottom.leaflet-right:has(.v9logo) .leaflet-control{float:left!important;margin-left:8px!important;margin-right:0!important} }
+@media (max-width:900px){ body.v12on.m-map #left{display:none!important} }
