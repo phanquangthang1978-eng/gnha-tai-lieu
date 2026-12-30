@@ -69,15 +69,34 @@ function load(){
   if(Q.get('to')&&Q.get('thua')) return timTo();
   return Promise.resolve(MAU.truongsa);
 }
-function timTo(){ // tỉnh/xã/tờ/thửa: máy chủ Sổ đỏ Pro (nếu có) -> chỉ mục thửa mẫu
-  var api=Q.get('api')||window.GNHA_SODO_API, to=+Q.get('to'), th=+Q.get('thua'), xa=Q.get('xa')||'', tinh=Q.get('tinh')||'';
-  var p=api?fetch(api.replace(/\/$/,'')+'/thua/so?to='+to+'&thua='+th+(xa?'&ten_xa='+encodeURIComponent(xa):'')).then(function(r){return r.json()}).then(function(j){var k=j.ket_qua&&j.ket_qua[0];if(!k)throw 0;return {geojson:{type:'Feature',properties:{to:k.so_to,thua:k.so_thua,dienTich:k.dien_tich},geometry:k.geometry},ten:'Thửa '+k.so_thua+', tờ '+k.so_to,maThua:k.ma_thua_dat}}):Promise.reject(0);
-  return p.catch(function(){return fetch('mau3d/thua/index.json').then(function(r){return r.json()}).then(function(ix){var f=ix.find(function(x){return x.to==to&&x.thua==th&&(!xa||String(x.xa).toLowerCase().indexOf(xa.toLowerCase())>=0)});if(!f)throw new Error('khong');Q.set('mau',f.id);return load();})})
-   .catch(function(){alert('Chưa tìm thấy thửa tờ '+to+' thửa '+th+(xa?' ('+xa+')':'')+' trong dữ liệu đang nối. Đang mở thửa mẫu.');return MAU.truongsa;});
+function apiBase(){ // ?api= -> GNHA_SODO_API(_BASE) -> localStorage -> GnhaSodoAPI -> data/api-config.json
+  var b=Q.get('api')||window.GNHA_SODO_API_BASE||window.GNHA_SODO_API; try{b=b||localStorage.getItem('gnha_sodo_api_base')||localStorage.getItem('gnha_sodo_api')}catch(e){}
+  if(b) return Promise.resolve(b);
+  if(window.GnhaSodoAPI&&GnhaSodoAPI.base) return Promise.resolve(GnhaSodoAPI.base()).catch(function(){return ''});
+  return fetch('data/api-config.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).then(function(j){return (j&&j.base)||''}).catch(function(){return ''});
+}
+function khongDau(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().trim()}
+function timTo(){ // tỉnh/xã/tờ/thửa: máy chủ Sổ đỏ Pro (lớp thửa thật) -> chỉ mục thửa mẫu -> thửa mẫu kèm thông báo
+  var to=+Q.get('to'), th=+Q.get('thua'), xa=Q.get('xa')||'', tinh=Q.get('tinh')||'', maXa=Q.get('ma_xa')||'';
+  var p=apiBase().then(function(api){ if(!api) throw 0; window.GNHA_SODO_API=api;
+    var u=api.replace(/\/$/,'')+'/thua/so?to='+to+'&thua='+th+(maXa?'&ma_xa='+encodeURIComponent(maXa):xa?'&ten_xa='+encodeURIComponent(xa):'')+(/^\d+$/.test(tinh)?'&ma_tinh='+tinh:'');
+    var ctl=window.AbortController?new AbortController():null; var tm=setTimeout(function(){ctl&&ctl.abort()},20000);
+    return fetch(u,ctl?{signal:ctl.signal}:{}).then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.json()}).then(function(j){
+      var all=j.ket_qua||[], ks=all; if(tinh&&!/^\d+$/.test(tinh)){var tk=khongDau(tinh).replace(/^(tinh|thanh pho|tp)\s+/,''); ks=all.filter(function(k){var x=k.xa_63||k.xa_34||{};return !x.tinh||khongDau(x.tinh).indexOf(tk)>=0});}
+      var k=ks[0]||all[0]; if(!k) throw 0; var x=k.xa_34||k.xa_63||{};
+      return {geojson:{type:'Feature',properties:{to:k.so_to,thua:k.so_thua,dienTich:k.dien_tich,maThua:k.ma_thua_dat,nguon:'Máy chủ Sổ đỏ Pro'},geometry:k.geometry},
+        maTinh:(k.xa_63&&k.xa_63.ma_tinh)||undefined, ten:'Thửa '+k.so_thua+', tờ '+k.so_to, maThua:k.ma_thua_dat,
+        diaChi:[x.ten,x.tinh].filter(Boolean).join(', ')+' · '+k.dien_tich+' m²', nguon:'api'};
+    });
+  });
+  return p.catch(function(){return fetch('mau3d/thua/index.json').then(function(r){return r.json()}).then(function(ix){
+      var c=ix.filter(function(x){return x.to==to&&x.thua==th}); var f=c.find(function(x){return !xa||khongDau(x.xa).indexOf(khongDau(xa))>=0})||c[0];
+      if(!f)throw new Error('khong');Q.set('mau',f.id);return load();})})
+   .catch(function(){var c=Object.assign({},MAU.truongsa); c.thongBao='Chưa tìm thấy tờ '+to+' thửa '+th+(xa?' ('+xa+')':'')+' trong dữ liệu đang nối – đang mở thửa mẫu.'; return c;});
 }
 var A=null, CUR=null, map=null, lay=null;
 function start(cfg){
-  CUR=cfg; $('#hSub').textContent=(cfg.ten||'')+(cfg.diaChi?' · '+cfg.diaChi:''); document.title='Gnhà 3D · '+(cfg.ten||'Thửa');
+  CUR=cfg; $('#hSub').textContent=(cfg.thongBao?cfg.thongBao+' ':'')+(cfg.ten||'')+(cfg.diaChi?' · '+cfg.diaChi:''); document.title='Gnhà 3D · '+(cfg.ten||'Thửa');
   A=GnhaThua3D.mount('#thua3d',{geojson:cfg.geojson,dem:cfg.dem,maTinh:cfg.maTinh,ten:cfg.ten,maThua:cfg.maThua,diaChi:cfg.diaChi,thongSo:cfg.thongSo,anh:cfg.anh||[],compact:!!Q.get('compact'),slotNgap:$('#slotNgap'),api:Q.get('api')});
   window.__A=A;
   A.ready.then(function(){ $('#cheDo').textContent='· '+(A.nhan||''); ve(); }).catch(function(e){console.error(e)});
