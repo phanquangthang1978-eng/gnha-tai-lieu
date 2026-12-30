@@ -1,0 +1,2 @@
+Chuẩn áp dụng: Hệ tọa độ VN2000, kinh tuyến trục 105°45' (TP.HCM), múi chiếu 3°, hệ số điều chỉnh tỷ lệ k = 0,9999 (quy định của Bộ Tài nguyên và Môi trường, nay Bộ Nông nghiệp và Môi trường); lớp thửa đặt tên và trường thuộc tính theo tinh thần bản đồ địa chính (TT 25/2014/TT-BTNMT); ký hiệu và màu đất quy hoạch theo TT 16/2025/TT-BXD (Bộ Xây dựng).
+Tọa độ tham khảo, không thay bản đồ đo đạc có chứng chỉ. Thông tin tham khảo, không thay thế trích lục/trích đo của cơ quan có thẩm quyền.

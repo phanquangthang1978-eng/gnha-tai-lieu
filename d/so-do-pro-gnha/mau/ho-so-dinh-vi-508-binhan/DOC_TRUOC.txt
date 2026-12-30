@@ -1,0 +1,9 @@
+Bộ hồ sơ định vị tài sản chuẩn Gnhà (gnha.vn)
+VN2000 · KT trục 105.75° · múi 3°
+Độ tin cậy CAO · Tọa độ từ sổ
+Gồm: Bảng tọa độ VN2000, Bảng cắm mốc, Bản vẽ DXF, KML (Google Earth), Shapefile, Báo cáo PDF, Đoạn Word chèn hồ sơ, Bảng Excel, Quy hoạch phân khu và quyết định
+Thông tin tham khảo, không thay thế trích lục/trích đo của cơ quan có thẩm quyền.
+Chuẩn áp dụng: Hệ tọa độ VN2000, kinh tuyến trục 105°45' (TP.HCM), múi chiếu 3°, hệ số điều chỉnh tỷ lệ k = 0,9999 (quy định của Bộ Tài nguyên và Môi trường, nay Bộ Nông nghiệp và Môi trường); lớp thửa đặt tên và trường thuộc tính theo tinh thần bản đồ địa chính (TT 25/2014/TT-BTNMT); ký hiệu và màu đất quy hoạch theo TT 16/2025/TT-BXD (Bộ Xây dựng).
+Tọa độ tham khảo, không thay bản đồ đo đạc có chứng chỉ. Thông tin tham khảo, không thay thế trích lục/trích đo của cơ quan có thẩm quyền.
+Ghi chú đọc sổ: bảng tọa độ trên ảnh mờ; điểm 4 đọc được là Y 606743.56 nhưng cạnh 3-4 và 4-5 khi đó ra 10,14 m / 14,88 m, không khớp cạnh ghi trên sổ 13,00 m / 10,00 m. Giá trị Y điểm 4 = 606749.36 là giá trị duy nhất khớp đồng thời cả hai cạnh và diện tích 155,7 m². Các điểm còn lại đọc rõ.
+Đối chiếu lớp thửa Gnhà: tờ 27, thửa 87 (phường An Khánh), diện tích 155,7 m², trùng khớp 88%, cùng hình dạng và chiều dài cạnh. Số thửa trên lớp dữ liệu khác số 508 ghi trên sổ.
