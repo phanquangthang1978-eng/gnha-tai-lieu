@@ -411,10 +411,11 @@
     return M;
   }
   function veMoc(ctx, map, B, tien, pr, rects) {
-    var M = B.moc || []; if (!M.length) return; var cho = {};
+    var M = B.moc || []; if (!M.length) return; var cho = {}, xong = [];
     M.forEach(function (m) { if (tien < m.u - 1e-6) return; var s = map.project(m.p), x = s.x * pr, y = s.y * pr; if (x < 0 || y < 0 || x > ctx.canvas.width || y > ctx.canvas.height) return; var key = Math.round(x / 40) + ',' + Math.round(y / 40), k = cho[key] = (cho[key] || 0) + 1;
       var fs = 16 * pr; ctx.save(); ctx.font = '700 ' + fs + 'px system-ui,sans-serif'; var tw = ctx.measureText(m.t).width, w = tw + fs * 1.2, h = fs * 1.9, bx = x - w / 2, by = y - 18 * pr - k * (h + 6 * pr);
       var cw = ctx.canvas.width, chh = ctx.canvas.height; bx = Math.max(6 * pr, Math.min(cw - w - 6 * pr, bx)); by = Math.max(6 * pr, Math.min(chh - h - 6 * pr, by));
+      for (var g2 = 0; g2 < 6; g2++) { var dd = xong.filter(function (q) { return bx < q.x + q.w + 4 * pr && bx + w + 4 * pr > q.x && by < q.y + q.h + 4 * pr && by + h + 4 * pr > q.y; })[0]; if (!dd) break; by = dd.y - h - 6 * pr; if (by < 6 * pr) { by = dd.y + dd.h + 6 * pr; } } xong.push({ x: bx, y: by, w: w, h: h });
       ctx.strokeStyle = m.khoa ? '#64748B' : NAVY; ctx.lineWidth = 2 * pr; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(bx + w / 2, by + h); ctx.stroke(); ctx.fillStyle = m.khoa ? '#64748B' : NAVY; ctx.beginPath(); ctx.arc(x, y, 4.5 * pr, 0, 7); ctx.fill();
       ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 6 * pr; ctx.fillStyle = m.khoa ? '#F1F5F9' : NAVY; rr(ctx, bx, by, w, h, h / 2); ctx.fill(); ctx.shadowBlur = 0; ctx.lineWidth = 2 * pr; ctx.strokeStyle = CAM; ctx.stroke();
       ctx.fillStyle = m.khoa ? NAVY : '#fff'; ctx.fillText(m.t, bx + fs * 0.6, by + h * 0.68); ctx.restore(); if (rects) rects.push({ x: bx / pr, y: by / pr, w: w / pr, h: h / pr, m: m }); });
@@ -445,7 +446,7 @@
   }
   /** Quay video cho bộ dữ liệu B. o: { ti_le:'16:9'|'9:16', cao:1080|720, fps, giay, anh:[HTMLImageElement], tienTrinh(p) } → Promise<{blob, loai:'mp4'|'webm', ghiChu}> */
   function quayVideo(B, o) {
-    o = o || {}; var VQ = W.GK3_VQ || {}; var doc = o.ti_le === '9:16', fps = o.fps || VQ.fps || 24, T = o.giay || VQ.giay || 15, anh = o.anh || [], Ti = anh.length ? Math.min(4, Math.max(2.4, anh.length * 1.0)) : 0, kMap = o.kMap || VQ.kMap || 1, TK = { cho: 0, tCho: 0, tVe: 0, tNap: 0 };
+    o = o || {}; var VQ = W.GK3_VQ || {}; var doc = o.ti_le === '9:16', fps = o.fps || VQ.fps || 20, T = o.giay || VQ.giay || 15, anh = o.anh || [], Ti = anh.length ? Math.min(4, Math.max(2.4, anh.length * 1.0)) : 0, kMap = o.kMap || VQ.kMap || ((o.cao || 720) >= 1080 ? 1 : 0.6), TK = { cho: 0, tCho: 0, tVe: 0, tNap: 0 };
     var cao = o.cao || 720, pr = cao / 720, cssW = doc ? 720 * 9 / 16 * 16 / 9 / (16 / 9) * (9 / 16) * (16 / 9) : 1280, cssH = 720;
     if (doc) { cssW = 405; cssH = 720; } // 9:16 → 405×720 CSS, pr=1.5 → 608×1080 ... nâng pr để ra 1080×1920
     if (doc) { pr = (cao >= 1080 ? 1080 : 720) / 405; }
