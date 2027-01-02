@@ -5,7 +5,7 @@
 <script src="../so-do-pro-gnha/lib/proj4.js"></script>
 <script src="../so-do-pro-gnha/lib/api/sodo-api.js"></script>
 <script src="lib/mp4-muxer.min.js"></script>
-<script src="lib/gnha-tin3d.js?v=21"></script>
+<script src="lib/gnha-tin3d.js?v=22"></script>
 <style>
 :root{--cam:#F37021;--navy:#14213D;--kem:#FFF7EF;--xam:#64748b}
 *{box-sizing:border-box}html,body{margin:0;background:#fff;color:var(--navy);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -44,7 +44,8 @@ var K=window.K3=GnhaTin3D.mount(document.getElementById('k'),{center:[106.7009,1
  history.replaceState(null,'','?lat='+B.c[1].toFixed(6)+'&lon='+B.c[0].toFixed(6)+(g?'&gia='+g:'')+(q.get('gan')==='1'?'&gan=1':''));}});
 K.ready.then(function(){
  if(q.get('lat')&&q.get('lon')) K.chamThua(+q.get('lon'),+q.get('lat'));
- else if(q.get('to')&&q.get('thua')) GnhaTin3D.TimThua.soTo({to:q.get('to'),thua:q.get('thua'),ten_xa:q.get('xa')||'',ma_xa:q.get('ma_xa')||'',ma_tinh:q.get('tinh')||'',xa_cu:q.get('xa_cu')||'',dien_tich:+q.get('dt')||0}).then(K.dung,function(e){document.getElementById('td').textContent=e.message;});
+ else if(q.get('vn'))GnhaTin3D.TimThua.vn2000(q.get('vn').split(';').map(function(s){var v=s.split(',');return {x:v[0],y:v[1]}}),+q.get('kt')||undefined,q.get('tinh')||undefined).then(K.dung,function(e){document.getElementById('td').textContent=e.message;});
+  else if(q.get('to')&&q.get('thua')) GnhaTin3D.TimThua.soTo({to:q.get('to'),thua:q.get('thua'),ten_xa:q.get('xa')||'',ma_xa:q.get('ma_xa')||'',ma_tinh:q.get('tinh')||'',xa_cu:q.get('xa_cu')||'',dien_tich:+q.get('dt')||0}).then(K.dung,function(e){document.getElementById('td').textContent=e.message;});
  else GnhaTin3D.TimThua.vn2000([{x:'1193049.06',y:'606746.39'},{x:'1193044.50',y:'606741.16'},{x:'1193040.23',y:'606740.76'},{x:'1193030.48',y:'606749.36'},{x:'1193037.02',y:'606756.93'}],105.75,'79').then(K.dung);
 });
 document.querySelectorAll('[data-c]>h3').forEach(function(h){h.onclick=function(){var c=h.parentNode;c.classList.toggle('mo');h.querySelector('.ar').textContent=c.classList.contains('mo')?'▲':'▼';};});
