@@ -104,7 +104,7 @@
       for (var i = 1; i < w.g.length; i++) for (var v = 0; v < ring.length - 1; v++) { var r = projSeg(ring[v], w.g[i - 1], w.g[i]); var sc = r.d + phat; if (!best || sc < best.sc) best = { sc: sc, d: r.d, q: r.q, a: w.nodes[i - 1], b: w.nodes[i], w: w }; } });
     if (!best) return null;
     var canh = null; for (var v2 = 0; v2 < ring.length - 1; v2++) { var r2 = projSeg(best.q, ring[v2], ring[v2 + 1]); if (!canh || r2.d < canh.d) canh = r2; }
-    var res = { dau: null, duong: [], uoc: [best.q, canh.q], uocM: canh.d, tenDuong: '', matTien: false, hang: best.w.hang, truoc: { rong: best.w.rong || null, hw: best.w.hw }, cachM: 0, doan: [] };
+    var res = { dau: null, duong: [], uoc: [best.q, canh.q], uocM: canh.d, tenDuong: '', matTien: false, hang: best.w.hang, truoc: { rong: best.w.rong || null, hw: best.w.hw, ten: best.w.ten || '' }, cachM: 0, doan: [] };
     function doc(w, fromIdx, dir, maxM, start) { var out = [start], s = dM(start, P[w.nodes[fromIdx]]); for (var i = fromIdx; i >= 0 && i < w.nodes.length && s < maxM; i += dir) { out.push(P[w.nodes[i]]); var j = i + dir; if (j >= 0 && j < w.nodes.length) s += dM(P[w.nodes[i]], P[w.nodes[j]]); } return out; }
     if (best.w.hang <= 1) { // mặt tiền đường lớn
       res.matTien = true; res.tenDuong = best.w.ten || 'đường lớn';
@@ -128,7 +128,7 @@
     var j0 = w0.nodes.indexOf(chon), nb = w0.nodes[j0 - 1] && w0.nodes[j0 - 1] !== path[1] ? w0.nodes[j0 - 1] : w0.nodes[j0 + 1];
     if (nb && nb !== path[1]) { var A = P[chon], Bp = P[nb], L = dM(A, Bp), t = Math.min(1, 50 / (L || 1)); line.unshift([A[0] + (Bp[0] - A[0]) * t, A[1] + (Bp[1] - A[1]) * t]); }
     var pre = 0; if (line.length > path.length + 1) pre = dM(line[0], line[1]);
-    var acc = pre, tong = lineLen(line) || 1; for (var i2 = 0; i2 < path.length - 1; i2++) { var wa = EW[path[i2] + '|' + path[i2 + 1]], pa = P[path[i2]], pb = P[path[i2 + 1]], dd = dM(pa, pb); if (wa) res.doan.push({ hang: wa.hang, rong: wa.rong || null, ten: wa.ten, p: [(pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2], u: (acc + dd / 2) / tong }); acc += dd; }
+    var acc = pre, tong = lineLen(line) || 1; for (var i2 = 0; i2 < path.length - 1; i2++) { var wa = EW[path[i2] + '|' + path[i2 + 1]], pa = P[path[i2]], pb = P[path[i2 + 1]], dd = dM(pa, pb); if (wa) res.doan.push({ hang: wa.hang, hw: wa.hw, rong: wa.rong || null, ten: wa.ten, p: [(pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2], u: (acc + dd / 2) / tong }); acc += dd; }
     res.re = P[chon]; res.cachM = Math.round(D[chon] + canh.d);
     res.duong = line; return res;
   }
@@ -402,10 +402,11 @@
     var v = B.vao, M = []; if (!v) return M;
     if (v.matTien) M.push({ t: 'Mặt tiền ' + (v.tenDuong || 'đường lớn'), p: v.uoc[0], u: 0 });
     else if (v.cachM >= 5 && v.re) M.push({ t: 'Cách mặt tiền ' + (v.tenDuong ? v.tenDuong + ' ' : '') + fmt(v.cachM) + ' m', p: v.re, u: 0 });
-    var dr = v.doRong; if (dr && dr.nho) M.push({ t: 'Hẻm nhỏ nhất ≈ ' + fmt(dr.nho.w, 1) + ' m', p: dr.nho.p, u: dr.nho.u });
+    var laHem = function (hw, ten) { return /^(hẻm|hem|ngõ|ngách|kiệt|kiet)/i.test(ten || '') || (!ten && !/^(trunk|primary|secondary|tertiary)/.test(hw || '')) || /^(service|footway|path|living_street|alley|track)$/.test(hw || ''); };
+    var dr = v.doRong; if (dr && dr.nho) { var dn = (v.doan || []).reduce(function (x, y) { return !x || Math.abs(y.u - dr.nho.u) < Math.abs(x.u - dr.nho.u) ? y : x; }, null); M.push({ t: (dn && !laHem(dn.hw, dn.ten) ? 'Đường nhỏ nhất ≈ ' : 'Hẻm nhỏ nhất ≈ ') + fmt(dr.nho.w, 1) + ' m', p: dr.nho.p, u: dr.nho.u }); }
     var hem = dr && dr.nho ? [] : (v.doan || []).filter(function (d) { return d.rong && d.hang >= 2; }); if (hem.length) { var mn = hem.reduce(function (x, y) { return y.rong < x.rong ? y : x; }); if (!v.truoc || v.truoc.rong !== mn.rong || hem.length > 1) M.push({ t: 'Hẻm nhỏ nhất ' + fmt(mn.rong, 1) + ' m', p: mn.p, u: mn.u }); }
     if (B.loGioi && moKhoa) M.push({ t: 'Lộ giới ' + fmt(B.loGioi, 1) + ' m', p: v.uoc[0], u: 0.9 }); else M.push({ t: 'Lộ giới 🔒', p: (v.duong && v.duong.length > 1 && lineLen(v.duong) > 25) ? along(v.duong, Math.max(0.5, 1 - 18 / lineLen(v.duong))).p : v.uoc[0], u: 0.85, khoa: true });
-    if (dr && dr.truoc) M.push({ t: (v.matTien ? 'Đường trước nhà ≈ ' : 'Hẻm trước nhà hiện hữu ≈ ') + fmt(dr.truoc, 1) + ' m', p: v.uoc[0], u: 1 });
+    if (dr && dr.truoc) M.push({ t: (v.matTien || !laHem(v.truoc && v.truoc.hw, v.truoc && v.truoc.ten) ? 'Đường trước nhà ≈ ' : 'Hẻm trước nhà hiện hữu ≈ ') + fmt(dr.truoc, 1) + ' m', p: v.uoc[0], u: 1 });
     else if (v.truoc && v.truoc.rong) M.push({ t: (v.matTien ? 'Đường trước nhà ' : 'Hẻm trước nhà hiện hữu ') + fmt(v.truoc.rong, 1) + ' m', p: v.uoc[0], u: 1 });
     return M;
   }
