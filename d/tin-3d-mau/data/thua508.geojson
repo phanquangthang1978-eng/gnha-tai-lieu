@@ -1,0 +1,48 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "SO_TO": "27",
+    "SO_THUA": "508",
+    "DIEN_TICH": 155.71,
+    "DIA_CHI": "18/2 Đường 35, khu phố 2, Phường Bình An, Quận 2, TP.HCM (nay Phường An Khánh)",
+    "KT_TRUC": 105.75,
+    "MUI": 3,
+    "CHUAN": "Chuẩn áp dụng: Hệ tọa độ VN2000, kinh tuyến trục 105°45' (TP.HCM), múi chiếu 3°, hệ số điều chỉnh tỷ lệ k = 0,9999 (quy định của Bộ Tài nguyên và Môi trường, nay Bộ Nông nghiệp và Môi trường); lớp thửa đặt tên và trường thuộc tính theo tinh thần bản đồ địa chính (TT 25/2014/TT-BTNMT); ký hiệu và màu đất quy hoạch theo TT 16/2025/TT-BXD (Bộ Xây dựng)."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.7278915160958,
+       10.786819461708793
+      ],
+      [
+       106.72784356370859,
+       10.786778389883608
+      ],
+      [
+       106.72783978168732,
+       10.786739800195578
+      ],
+      [
+       106.72791812880195,
+       10.786651410820657
+      ],
+      [
+       106.72798753421219,
+       10.786710314451884
+      ],
+      [
+       106.7278915160958,
+       10.786819461708793
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

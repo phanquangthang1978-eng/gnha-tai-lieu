@@ -1,0 +1,28 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Khối 3D thửa · Gnhà</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="../so-do-pro-gnha/lib/proj4.js"></script>
+<script src="../so-do-pro-gnha/lib/api/sodo-api.js"></script>
+<script src="gnha-khoi-3d.js?v=2"></script>
+<script>
+window.GK3_508 = {
+  base: '', thua: 'data/thua508.geojson', duongVao: 'data/duong_vao.geojson', duongOsm: 'data/duong_osm.geojson',
+  poiApi: 'https://api.gnha.vn/poi?lat=10.78674&lon=106.72789&r=800&limit=100', poiTinh: 'data/poi508.json',
+  tieuDe: 'Thửa 508 · Tờ 27 · 155,71 m²', phuDe: 'Hẻm 18 Đường Số 35, P. An Khánh, TP.HCM', nhanThua: 'Thửa 508',
+  video: 'video/tin3d-508-binhan.mp4',
+  linkKiemTra: '../so-do-pro-gnha/cong-cu.html?motnut=binhan508',
+  thuaVN2000: { kt: 105.75, mui: 3, toa_do: [{x:1193049.06,y:606746.39},{x:1193044.50,y:606741.16},{x:1193040.23,y:606740.76},{x:1193030.48,y:606749.36},{x:1193037.02,y:606756.93}] },
+  info: {
+    caoDo1: '≈ 6 m · tham khảo (SRTM 30 m)',
+    caoDoHtml: '<table><tr><td>Cao độ tại thửa</td><td>≈ 6 m</td></tr><tr><td>Quanh thửa 300 m</td><td>0 – 6 m</td></tr><tr><td>Nguồn</td><td>SRTM GL1 30 m (USGS)</td></tr></table><p class="gk3-note">Số đo từ vệ tinh là cao độ bề mặt, có thể lẫn mái nhà, cây. Cần đo thực địa trước khi xây dựng.</p>',
+    ngap1: 'Điểm ngập triều gần nhất cách ≈ 1,15 km',
+    ngapHtml: '<table><tr><td>Đỉnh triều Phú An (06/11/2025)</td><td>1,78 m</td></tr><tr><td>Cao độ nền (tham khảo)</td><td>≈ 6 m</td></tr><tr><td>Điểm ngập triều gần nhất</td><td>≈ 1,15 km</td></tr></table><p class="gk3-note">Điểm gần nhất: Đường Mai Chí Thọ, trước chung cư New City (danh sách điểm ngập triều TP.HCM). Ước tính tham khảo, không thay khảo sát thực địa.</p>'
+  }
+};
+</script>
+<style>html,body{margin:0;height:100%;background:#FFF7EF}#k{height:100svh;max-height:100svh;padding:0}body.q #k{height:100vh}</style></head>
+<body><div id="k"></div><script>
+var q=new URLSearchParams(location.search).get('quay')==='1'; if(q) document.body.className='q';
+var o=Object.assign({},GK3_508,{quay:q}); window.GK3=GnhaKhoi3D.mount(document.getElementById('k'),o);
+</script></body></html>
