@@ -251,7 +251,7 @@
     map.addLayer({ id: 'gk3-thua-nen', type: 'fill', source: 'thua', paint: { 'fill-color': CAM, 'fill-opacity': 0.6 } });
     map.addLayer({ id: 'gk3-thua-sang', type: 'line', source: 'thua', paint: { 'line-color': '#FFB36B', 'line-width': 14, 'line-blur': 8, 'line-opacity': 0.9 } });
     map.addLayer({ id: 'gk3-thua-cham', type: 'circle', source: 'tam', maxzoom: 16.5, paint: { 'circle-radius': 14, 'circle-color': CAM, 'circle-opacity': 0.85, 'circle-stroke-color': '#fff', 'circle-stroke-width': 3, 'circle-blur': 0.1 } });
-    if (!map.__nhip) map.__nhip = setInterval(function () { try { if (!map.style || !map.getLayer('gk3-thua-sang')) return; } catch (e) { clearInterval(map.__nhip); return; } var t = (performance.now() % 1600) / 1600, k = 0.5 + 0.5 * Math.sin(t * 2 * Math.PI); map.setPaintProperty('gk3-thua-sang', 'line-width', 10 + 10 * k); map.setPaintProperty('gk3-thua-sang', 'line-opacity', 0.55 + 0.4 * k); map.setPaintProperty('gk3-thua-cham', 'circle-radius', 12 + 6 * k); }, 90);
+    if (!map.__nhip) map.__nhip = setInterval(function () { try { if (W.__gk3Quay && !map.__quay) return; if (!map.style || !map.getLayer('gk3-thua-sang')) return; } catch (e) { clearInterval(map.__nhip); return; } var t = (performance.now() % 1600) / 1600, k = 0.5 + 0.5 * Math.sin(t * 2 * Math.PI); map.setPaintProperty('gk3-thua-sang', 'line-width', 10 + 10 * k); map.setPaintProperty('gk3-thua-sang', 'line-opacity', 0.55 + 0.4 * k); map.setPaintProperty('gk3-thua-cham', 'circle-radius', 12 + 6 * k); }, 90);
     map.addLayer({ id: 'gk3-thua-3d', type: 'fill-extrusion', source: 'thua', paint: { 'fill-extrusion-color': CAM, 'fill-extrusion-height': 9, 'fill-extrusion-opacity': 0.88 } });
     map.addLayer({ id: 'gk3-thua-vien', type: 'line', source: 'thua', paint: { 'line-color': '#FFFFFF', 'line-width': 3 } });
     map.addLayer({ id: 'gk3-thua-vien2', type: 'line', source: 'thua', paint: { 'line-color': CAM, 'line-width': 2, 'line-dasharray': [2, 1] } });
@@ -271,27 +271,30 @@
   function camPlan(B, T) {
     var c = B.c, dv = (B.vao && B.vao.duong.length > 1) ? B.vao.duong.slice() : [c, c];
     var hasRoute = lineLen(dv) > 8, b0 = hasRoute ? bearing(dv[0], dv[dv.length - 1]) : 0, last = hasRoute ? along(dv, 1).b : 0;
-    var Lr = lineLen(dv), t1 = 3, t2 = hasRoute ? 3 + Math.max(4, Math.min(9, Lr / 45)) : 3, t3 = T - 3;
+    var Lr = lineLen(dv), t1 = T >= 20 ? 3 : 2, t2 = hasRoute ? t1 + (T >= 20 ? Math.max(4, Math.min(9, Lr / 45)) : Math.max(3, Math.min(5, Lr / 60))) : t1, t3 = T - (T >= 20 ? 3 : 2.5);
     return function (t) {
       if (t < t1) { var u = ease(t / t1), s = hasRoute ? dv[0] : c; return { center: [s[0] + (c[0] - s[0]) * (1 - u) * 0.5, s[1] + (c[1] - s[1]) * (1 - u) * 0.5], zoom: 16.2 + u * 2.3, pitch: 30 + u * 30, bearing: lerpAng(0, b0, u) }; }
       if (t < t2) { var a = along(dv, ease((t - t1) / (t2 - t1))); return { center: a.p, zoom: (Lr > 250 ? 17.9 : 18.5) + (t - t1) / (t2 - t1) * (Lr > 250 ? 1.0 : 0.4), pitch: 62, bearing: lerpAng(b0, a.b, 0.5) }; }
       if (t < t3) { var e = ease((t - t2) / (t3 - t2)); return { center: c, zoom: 18.9 - 1.5 * e, pitch: 60 - 8 * e, bearing: last + 360 * e }; }
-      var w = ease((t - t3) / 2.5); return { center: c, zoom: 17.4 - w * 1.1, pitch: 52 - w * 52, bearing: (last + 360) * (1 - w) };
+      var w = ease(Math.min(1, (t - t3) / (T >= 20 ? 2.5 : 2.2))); return { center: c, zoom: 17.4 - w * 1.1, pitch: 52 - w * 52, bearing: (last + 360) * (1 - w) };
     };
   }
   /** Vẽ ảnh thật lên cảnh: ≤7 ảnh → thẻ ảnh đứng trước thửa phía đường vào; ≥8 ảnh → vòng ảnh quanh thửa. */
-  function veAnh(ctx, map, B, anh, pr, rects) {
+  function veAnh(ctx, map, B, anh, pr, rects, CW, CH) {
     if (!anh || !anh.length) return;
     var z = map.getZoom(), sc = Math.pow(2, z - 18.6) * pr, n = anh.length, pts = [];
     if (n >= 8) { var R = 18; for (var i = 0; i < n; i++) { var a = i / n * 2 * Math.PI; pts.push([B.c[0] + Math.sin(a) * R / kx(B.c[1]), B.c[1] + Math.cos(a) * R / 110574]); } }
     else { var f = B.vao && B.vao.uoc ? B.vao.uoc[1] : B.c, dir = B.vao && B.vao.uoc ? bearing(B.vao.uoc[1], B.vao.uoc[0]) : 180, rr = (dir + 90) * Math.PI / 180;
       for (i = 0; i < n; i++) { var off = (i - (n - 1) / 2) * 7; pts.push([f[0] + Math.sin(rr) * off / kx(f[1]), f[1] + Math.cos(rr) * off / 110574]); } }
     var L = pts.map(function (p, i) { var s = map.project(p); return { x: s.x * pr, y: s.y * pr, im: anh[i] }; }).sort(function (a, b) { return a.y - b.y; });
-    var P = map.project(B.c); P = { x: P.x * pr, y: P.y * pr };
+    var P = map.project(B.c); P = { x: P.x * pr, y: P.y * pr }; var cvs = map.getCanvas(); CW = CW || cvs.clientWidth * pr; CH = CH || cvs.clientHeight * pr; var M = 10 * pr, xong = [];
     L.forEach(function (o) {
       var w = Math.max(56 * pr, Math.min(170 * pr, 110 * sc)), im = o.im, h = w * (im.height / im.width || 0.75);
       var vx = o.x - P.x, vy = o.y - P.y, vl = Math.hypot(vx, vy); if (vl < 4 * pr) { vx = 0; vy = 1; vl = 1; } vx /= vl; vy /= vl;
       var d = Math.max(w, h) * 0.75 + 24 * pr, cx = o.x + vx * d, cy = o.y + vy * d, x = cx - w / 2, y = cy - h / 2;
+      var kep = function () { x = Math.max(M, Math.min(CW - w - M, x)); y = Math.max(M, Math.min(CH - h - M, y)); };
+      kep(); for (var k = 0; k < 6; k++) { var dung = xong.filter(function (q) { return x < q.x + q.w + 8 * pr && x + w + 8 * pr > q.x && y < q.y + q.h + 8 * pr && y + h + 8 * pr > q.y; })[0]; if (!dung) break; y = (y + h / 2 < dung.y + dung.h / 2 && dung.y - h - 10 * pr > M) ? dung.y - h - 10 * pr : dung.y + dung.h + 10 * pr; if (y + h > CH - M) { y = dung.y; x = (x + w / 2 < CW / 2) ? dung.x + dung.w + 10 * pr : dung.x - w - 10 * pr; } kep(); }
+      xong.push({ x: x, y: y, w: w, h: h }); cx = x + w / 2; cy = y + h / 2;
       ctx.save(); ctx.strokeStyle = NAVY; ctx.lineWidth = 3 * pr; ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(cx, cy); ctx.stroke(); ctx.fillStyle = CAM; ctx.beginPath(); ctx.arc(o.x, o.y, 5 * pr, 0, 7); ctx.fill();
       ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 10 * pr; ctx.fillStyle = '#fff'; ctx.fillRect(x - 5 * pr, y - 5 * pr, w + 10 * pr, h + 10 * pr); ctx.shadowBlur = 0;
       ctx.drawImage(im, x, y, w, h);
@@ -325,7 +328,7 @@
   }
   /** Quay video cho bộ dữ liệu B. o: { ti_le:'16:9'|'9:16', cao:1080|720, fps, giay, anh:[HTMLImageElement], tienTrinh(p) } → Promise<{blob, loai:'mp4'|'webm', ghiChu}> */
   function quayVideo(B, o) {
-    o = o || {}; var doc = o.ti_le === '9:16', fps = o.fps || 24, T = o.giay || 24, anh = o.anh || [], Ti = anh.length ? Math.min(6, Math.max(3, anh.length * 1.2)) : 0;
+    o = o || {}; var VQ = W.GK3_VQ || {}; var doc = o.ti_le === '9:16', fps = o.fps || VQ.fps || 24, T = o.giay || VQ.giay || 15, anh = o.anh || [], Ti = anh.length ? Math.min(4, Math.max(2.4, anh.length * 1.0)) : 0, kMap = o.kMap || VQ.kMap || 1, TK = { cho: 0, tCho: 0, tVe: 0, tNap: 0 };
     var cao = o.cao || 720, pr = cao / 720, cssW = doc ? 720 * 9 / 16 * 16 / 9 / (16 / 9) * (9 / 16) * (16 / 9) : 1280, cssH = 720;
     if (doc) { cssW = 405; cssH = 720; } // 9:16 → 405×720 CSS, pr=1.5 → 608×1080 ... nâng pr để ra 1080×1920
     if (doc) { pr = (cao >= 1080 ? 1080 : 720) / 405; }
@@ -333,27 +336,28 @@
     var host = el('div'); host.style.cssText = 'position:fixed;left:-20000px;top:0;width:' + cssW + 'px;height:' + cssH + 'px;'; document.body.appendChild(host);
     var plan = camPlan(B, T);
     return gnhaStyle().then(function (style) {
-      var map = new maplibregl.Map({ container: host, style: style, center: B.c, zoom: 17, pitch: 50, interactive: false, attributionControl: false, preserveDrawingBuffer: true, fadeDuration: 0, pixelRatio: pr, antialias: true });
+      var map = new maplibregl.Map({ container: host, style: style, center: B.c, zoom: 17, pitch: 50, interactive: false, attributionControl: false, preserveDrawingBuffer: true, fadeDuration: 0, pixelRatio: pr * kMap, antialias: !!(VQ.aa), maxTileCacheSize: 400 });
       return new Promise(function (ok) { map.on('load', function () { themLop(map, B); if (o.hien) { var H = o.hien, L = { nha: ['gk3-nha'], ti: ['gk3-poi', 'gk3-poi-cum', 'gk3-poi-cum-so'], cao: ['gk3-info-cao'], ngap: ['gk3-info-ngap', 'gk3-info-ngap-l'], lun: ['gk3-info-lun'] }; Object.keys(L).forEach(function (k) { L[k].forEach(function (id) { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', H[k] ? 'visible' : 'none'); }); }); } ok(map); }); });
     }).then(function (map) {
       var cv = document.createElement('canvas'); cv.width = Wpx; cv.height = Hpx; var ctx = cv.getContext('2d');
       var nMap = Math.round(T * fps), nIntro = Math.round(Ti * fps), N = nIntro + nMap;
       function frameAt(i) {
         if (i < nIntro) { veIntro(ctx, Wpx, Hpx, pr, B, anh, i / fps, Ti); return Promise.resolve(); }
-        var t = (i - nIntro) / fps; map.jumpTo(plan(t)); map.redraw();
-        var ve = function () { ctx.drawImage(map.getCanvas(), 0, 0, Wpx, Hpx); veAnh(ctx, map, B, anh, Wpx / cssW); veKhung(ctx, Wpx, Hpx, Wpx / cssW, B, false); };
+        var t = (i - nIntro) / fps, q0 = performance.now(); map.jumpTo(plan(t)); map.redraw();
+        var ve = function () { TK.tVe += performance.now() - q0; ctx.drawImage(map.getCanvas(), 0, 0, Wpx, Hpx); veAnh(ctx, map, B, anh, Wpx / cssW, null, Wpx, Hpx); veKhung(ctx, Wpx, Hpx, Wpx / cssW, B, false); };
         if (map.areTilesLoaded()) { ve(); return Promise.resolve(); }
-        return new Promise(function (ok) { var done = false, fin = function () { if (done) return; done = true; map.redraw(); ve(); ok(); }; map.once('idle', fin); setTimeout(fin, 1500); });
+        TK.cho++; var c0 = performance.now();
+        return new Promise(function (ok) { var done = false, fin = function () { if (done) return; done = true; TK.tCho += performance.now() - c0; map.redraw(); ve(); ok(); }; map.once('idle', fin); setTimeout(fin, 700); });
       }
       // nạp trước ngói dọc đường bay (không chờ từng khung)
-      var mau = []; for (var s2 = 0; s2 <= T; s2 += 1.5) mau.push(s2);
-      var nap = mau.reduce(function (pp, s3) { return pp.then(function () { return new Promise(function (ok) { map.jumpTo(plan(s3)); var d = false, f = function () { if (!d) { d = true; ok(); } }; map.once('idle', f); setTimeout(f, 4000); }); }); }, Promise.resolve());
+      var mau = []; for (var s2 = 0; s2 <= T; s2 += 1.25) mau.push(s2); var n0 = performance.now(); W.__gk3Quay = (W.__gk3Quay || 0) + 1;
+      var nap = mau.reduce(function (pp, s3) { return pp.then(function () { return new Promise(function (ok) { map.jumpTo(plan(s3)); var d = false, f = function () { if (!d) { d = true; ok(); } }; map.once('idle', f); setTimeout(f, 3000); }); }); }, Promise.resolve()).then(function () { TK.tNap = performance.now() - n0; });
       var coMp4 = W.VideoEncoder && W.Mp4Muxer;
       var t0 = performance.now(); var thu = nap.then(function () { return coMp4 ? chonCodec(Wpx, Hpx, fps, o.bitrate) : null; });
       return thu.then(function (cfg) {
-        if (cfg) return maHoaMp4(cfg, N, fps, cv, frameAt, o.tienTrinh).then(function (blob) { return { blob: blob, loai: 'mp4', w: Wpx, h: Hpx, giay: Math.round((performance.now() - t0) / 100) / 10, hw: cfg.hardwareAcceleration, ghiChu: 'MP4 H.264 ' + Wpx + '×' + Hpx + ' · dựng ' + Math.round((performance.now() - t0) / 1000) + ' giây' }; });
+        if (cfg) return maHoaMp4(cfg, N, fps, cv, frameAt, o.tienTrinh).then(function (blob) { return { blob: blob, loai: 'mp4', w: Wpx, h: Hpx, giay: Math.round((performance.now() - t0) / 100) / 10, hw: cfg.hardwareAcceleration, codec: cfg.codec, soKhung: N, fps: fps, thoiLuong: Math.round(N / fps * 10) / 10, thongKe: { napNgoi: Math.round(TK.tNap / 100) / 10, veBanDo: Math.round(TK.tVe / 100) / 10, khungCho: TK.cho, choNgoi: Math.round(TK.tCho / 100) / 10 }, ghiChu: 'MP4 H.264 ' + Wpx + '×' + Hpx + ' · ' + Math.round(N / fps) + ' s · dựng ' + Math.round((performance.now() - t0) / 1000) + ' giây' }; });
         return maHoaWebm(N, fps, cv, frameAt, o.tienTrinh).then(function (blob) { return { blob: blob, loai: 'webm', w: Wpx, h: Hpx, ghiChu: 'Trình duyệt này không mã hoá được MP4 (H.264), nên xuất WebM. Mở bằng Chrome/Edge mới để có MP4.' }; });
-      }).then(function (r) { map.remove(); host.remove(); return r; }, function (e) { map.remove(); host.remove(); throw e; });
+      }).then(function (r) { W.__gk3Quay--; map.remove(); host.remove(); return r; }, function (e) { W.__gk3Quay--; map.remove(); host.remove(); throw e; });
     });
   }
   function chonCodec(w, h, fps, br) {
