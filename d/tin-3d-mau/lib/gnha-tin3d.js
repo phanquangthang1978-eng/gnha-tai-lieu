@@ -59,8 +59,12 @@
     soTo: function (p) {
       var q = new URLSearchParams(); ['to', 'thua', 'ma_xa', 'ten_xa', 'ma_tinh'].forEach(function (k) { if (p[k]) q.set(k, p[k]); });
       return getJSON(API + '/thua/so?' + q).then(function (j) {
-        if (j.ket_qua && j.ket_qua.length) return chuanThua(j.ket_qua[0], 'soto');
-        if (j.xa_tim && j.xa_tim.length) { var e = new Error('Chọn đúng xã/phường'); e.chonXa = j.xa_tim; throw e; }
+        var kq = j.ket_qua || [];
+        if (kq.length > 1 && p.xa_cu) { var xc = String(p.xa_cu).toLowerCase(); var l1 = kq.filter(function (k) { return k.xa_63 && String(k.xa_63.ten || '').toLowerCase().indexOf(xc) >= 0; }); if (l1.length) kq = l1; }
+        if (kq.length > 1 && p.dien_tich) { kq = kq.slice().sort(function (a, b) { return Math.abs(a.dien_tich - p.dien_tich) - Math.abs(b.dien_tich - p.dien_tich); }); kq = [kq[0]]; }
+        if (kq.length > 1) { var e2 = new Error('Có ' + kq.length + ' thửa cùng tờ ' + p.to + ' thửa ' + p.thua + ' (' + kq.map(function (k) { return (k.xa_63 && k.xa_63.ten) || '?'; }).join(', ') + '). Ghi thêm phường/xã cũ hoặc diện tích trên sổ.'); e2.chonThua = kq.map(function (k) { return chuanThua(k, 'soto'); }); throw e2; }
+        if (kq.length) return chuanThua(kq[0], 'soto');
+        if (j.xa_tim && j.xa_tim.length > 1 && !p.ma_xa) { var e = new Error('Chọn đúng xã/phường'); e.chonXa = j.xa_tim; throw e; }
         throw new Error('Không tìm thấy tờ ' + p.to + ' thửa ' + p.thua + (p.ten_xa ? ' ở ' + p.ten_xa : '') + ' trong lớp thửa Gnhà.');
       }, function (e) { throw new Error(e.message === 'Không tìm thấy xã' ? 'Không tìm thấy xã/phường «' + (p.ten_xa || '') + '». Ghi đủ «Phường …» hoặc «Xã …».' : e.message); });
     },
