@@ -195,7 +195,7 @@
   function tileAlpha(ma, x, y) {
     var k = ma + '/' + x + '/' + y; if (tileCache[k]) return tileCache[k];
     return (tileCache[k] = fetch('https://tiles.gnha.vn/services/cover/tiles/' + ma + '/' + TILE_Z + '/' + x + '/' + y + '.png').then(function (r) { if (!r.ok) return null; return r.blob(); }).then(function (b) { if (!b) return null; return createImageBitmap(b); }).then(function (bm) {
-      if (!bm) return null; var cv = document.createElement('canvas'); cv.width = 256; cv.height = 256; var g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(bm, 0, 0); var d = g.getImageData(0, 0, 256, 256).data, a = new Uint8Array(65536); for (var i = 0; i < 65536; i++) a[i] = d[i * 4 + 3]; return a; }).catch(function () { return null; }));
+      if (!bm) return null; var cv = document.createElement('canvas'); cv.width = 256; cv.height = 256; var g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(bm, 0, 0); var d = g.getImageData(0, 0, 256, 256).data, a = new Uint8Array(65536); for (var i = 0; i < 65536; i++) { var R = d[i * 4], G = d[i * 4 + 1], Bb = d[i * 4 + 2], mx = Math.max(R, G, Bb), mn = Math.min(R, G, Bb); a[i] = (d[i * 4 + 3] >= 150 && mx - mn >= 40) ? 255 : 0; } return a; }).catch(function () { return null; }));
   }
   function wpx(p) { var n = 256 * Math.pow(2, TILE_Z), s = Math.sin(p[1] * Math.PI / 180); return [(p[0] + 180) / 360 * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n]; }
   function doRongHem(B) {
