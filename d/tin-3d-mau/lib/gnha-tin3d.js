@@ -563,5 +563,5 @@
     function showVideo(u) { vbox.innerHTML = '<video src="' + u + '" autoplay muted playsinline controls loop></video><button class="gk3-btn n" type="button">Xem 3D tương tác</button>'; vbox.classList.add('mo'); vbox.querySelector('button').onclick = function () { vbox.classList.remove('mo'); vbox.innerHTML = ''; }; }
     return { ready: ready, dung: dung, chamThua: chamThua, themAnh: themAnh, taoVideo: taoVideo, showVideo: showVideo, state: S };
   }
-  W.GnhaTin3D = { TimThua: TimThua, tuDong: tuDong, tinhDuongVao: tinhDuongVao, quayVideo: quayVideo, mount: mount, camPlan: camPlan };
+  W.GnhaTin3D = { TimThua: TimThua, tuDong: tuDong, duongTuNgoi: duongTuNgoi, tinhDuongVao: tinhDuongVao, quayVideo: quayVideo, mount: mount, camPlan: camPlan };
 })(window);
