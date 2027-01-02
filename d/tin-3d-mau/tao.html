@@ -1,0 +1,18 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tạo tin 3D tự động · Gnhà</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="../so-do-pro-gnha/lib/proj4.js"></script>
+<script src="../so-do-pro-gnha/lib/api/sodo-api.js"></script>
+<script src="lib/mp4-muxer.min.js"></script>
+<script src="lib/gnha-tin3d.js?v=1"></script>
+<style>html,body{margin:0;height:100%;background:#FFF7EF}#k{height:100svh;padding:0}</style></head>
+<body><div id="k"></div><script>
+var q=new URLSearchParams(location.search);
+var K=window.K3=GnhaTin3D.mount(document.getElementById('k'),{center:[+(q.get('lon')||106.7009),+(q.get('lat')||10.7769)],zoom:q.get('lat')?18:15});
+K.ready.then(function(){
+  if(q.get('lat')&&q.get('lon')) K.chamThua(+q.get('lon'),+q.get('lat'));
+  else if(q.get('to')&&q.get('thua')) GnhaTin3D.TimThua.soTo({to:q.get('to'),thua:q.get('thua'),ten_xa:q.get('xa')||'',ma_xa:q.get('ma_xa')||'',ma_tinh:q.get('tinh')||''}).then(K.dung,function(e){alert(e.message)});
+  else if(q.get('vn')) GnhaTin3D.TimThua.vn2000(q.get('vn').split(';').map(function(s){var a=s.split(',');return{x:a[0],y:a[1]};}),q.get('kt')?+q.get('kt'):null).then(K.dung);
+});
+</script></body></html>
