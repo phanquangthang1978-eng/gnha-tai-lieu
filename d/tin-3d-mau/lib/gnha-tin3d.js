@@ -80,14 +80,14 @@
   };
 
   // ================= 2. DỮ LIỆU TỰ ĐỘNG QUANH THỬA =================
-  var OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+  var OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://lz4.overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://z.overpass-api.de/api/interpreter'];
   function duongOSM(c) {
     var d = 0.0055, bb = [c[1] - d, c[0] - d * 1.02, c[1] + d, c[0] + d * 1.02].map(function (v) { return v.toFixed(4); }).join(',');
     var key = 'gk3osm2:' + bb; try { var h = sessionStorage.getItem(key); if (h) return Promise.resolve(JSON.parse(h)); } catch (e) {}
     var q = '[out:json][timeout:25];way["highway"]["highway"!~"^(motorway|proposed|construction|elevator|bus_stop|platform)$"](' + bb + ');out geom tags;';
     function tryAt(i) {
       if (i >= OVERPASS.length) return Promise.reject(new Error('Không tải được đường OSM'));
-      var ac = new AbortController(), tm = setTimeout(function () { ac.abort(); }, 25000); return fetch(OVERPASS[i], { method: 'POST', signal: ac.signal, body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }).then(function (r) { clearTimeout(tm); return r; }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return tryAt(i + 1); });
+      var ac = new AbortController(), tm = setTimeout(function () { ac.abort(); }, i === 0 ? 12000 : 25000); return fetch(OVERPASS[i], { method: 'POST', signal: ac.signal, body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }).then(function (r) { clearTimeout(tm); return r; }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return tryAt(i + 1); });
     }
     return tryAt(0).then(function (j) { var w = (j.elements || []).filter(function (e) { return e.type === 'way' && e.geometry; }).map(function (e) { var rw = parseFloat(String(e.tags.width || e.tags.est_width || '').replace(',', '.')); return { id: e.id, hw: e.tags.highway, ten: e.tags.name || '', rong: rw > 0.8 && rw < 60 ? rw : null, g: e.geometry.map(function (p) { return [p.lon, p.lat]; }) }; }); try { sessionStorage.setItem(key, JSON.stringify(w)); } catch (e) {} return w; });
   }
@@ -138,7 +138,7 @@
     return new Promise(function (ok) { map.jumpTo({ center: c, zoom: 15.5, pitch: 0 }); var done = false, fin = function () { if (done) return; done = true; ok(); }; map.once('idle', fin); setTimeout(fin, 8000); }).then(function () {
       var tr = map.querySourceFeatures('openmaptiles', { sourceLayer: 'transportation' }), tn = map.querySourceFeatures('openmaptiles', { sourceLayer: 'transportation_name' });
       var names = []; tn.forEach(function (f) { var n = f.properties.name; if (!n) return; var g = f.geometry; (g.type === 'MultiLineString' ? g.coordinates : [g.coordinates]).forEach(function (l) { names.push({ n: n, l: l }); }); });
-      function tenGan(p) { var b = null; names.forEach(function (x) { for (var i = 1; i < x.l.length; i++) { var r = projSeg(p, x.l[i - 1], x.l[i]); if (r.d < 4 && (!b || r.d < b.d)) b = { d: r.d, n: x.n }; } }); return b ? b.n : ''; }
+      function tenGan(p) { var b = null; names.forEach(function (x) { for (var i = 1; i < x.l.length; i++) { var r = projSeg(p, x.l[i - 1], x.l[i]); if (r.d < 9 && (!b || r.d < b.d)) b = { d: r.d, n: x.n }; } }); return b ? b.n : ''; }
       var out = [], seen = {};
       tr.forEach(function (f) { var hw = HW[f.properties.class]; if (!hw || f.properties.brunnel === 'tunnel') return; var g = f.geometry; (g.type === 'MultiLineString' ? g.coordinates : g.type === 'LineString' ? [g.coordinates] : []).forEach(function (l) {
         var r6 = l.map(function (p) { return [+p[0].toFixed(6), +p[1].toFixed(6)]; }); var k = r6.join(';'); if (seen[k] || r6.length < 2) return; seen[k] = 1;
@@ -184,7 +184,43 @@
       B.ways = R[0]; B.poi = R[1]; B.cao = R[2];
       B.vao = R[0] ? tinhDuongVao(R[0], ring) : null; B.moc = mocDuong(B, false); (function () { var xs = ring.map(function (q) { return q[0]; }), ys = ring.map(function (q) { return q[1]; }), dg = dM([Math.min.apply(0, xs), Math.min.apply(0, ys)], [Math.max.apply(0, xs), Math.max.apply(0, ys)]); B.dz = Math.max(-5, Math.min(0.4, -Math.log2(Math.max(dg, 8) / 26))); CAO_KHOI_B(B, dg); })();
       B.poi && B.poi.forEach(function (p) { p.d = dM([p.lon, p.lat], c); }); B.poi && B.poi.sort(function (a, b) { return a.d - b.d; });
-      return ngap(c, thua.ma_tinh, B.cao).then(function (n) { B.ngap = n; return B; });
+      var doR = Promise.race([doRongHem(B).catch(function () { return null; }), new Promise(function (ok) { setTimeout(function () { ok(null); }, 9000); })]).then(function (r) { if (B.vao) B.vao.doRong = r; B.moc = mocDuong(B, false); });
+      return Promise.all([ngap(c, thua.ma_tinh, B.cao), doR]).then(function (x) { B.ngap = x[0]; return B; });
+    });
+  }
+
+
+  /** Đo bề rộng hẻm từ lớp thửa Gnhà: khoảng trống giữa các thửa hai bên tim đường (ngói cover z19, ~0,3 m/điểm ảnh). Chỉ trả số khi đo chắc. */
+  var TILE_Z = 19, tileCache = {};
+  function tileAlpha(ma, x, y) {
+    var k = ma + '/' + x + '/' + y; if (tileCache[k]) return tileCache[k];
+    return (tileCache[k] = fetch('https://tiles.gnha.vn/services/cover/tiles/' + ma + '/' + TILE_Z + '/' + x + '/' + y + '.png').then(function (r) { if (!r.ok) return null; return r.blob(); }).then(function (b) { if (!b) return null; return createImageBitmap(b); }).then(function (bm) {
+      if (!bm) return null; var cv = document.createElement('canvas'); cv.width = 256; cv.height = 256; var g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(bm, 0, 0); var d = g.getImageData(0, 0, 256, 256).data, a = new Uint8Array(65536); for (var i = 0; i < 65536; i++) a[i] = d[i * 4 + 3]; return a; }).catch(function () { return null; }));
+  }
+  function wpx(p) { var n = 256 * Math.pow(2, TILE_Z), s = Math.sin(p[1] * Math.PI / 180); return [(p[0] + 180) / 360 * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n]; }
+  function doRongHem(B) {
+    var v = B.vao, ma = B.thua && B.thua.ma_tinh_cu; if (!v || !ma || !v.duong || v.duong.length < 2) return Promise.resolve(null);
+    var L = v.duong, i0 = 0; if (v.re && !v.matTien) { var bd = 1e9; L.forEach(function (p, i) { var d = dM(p, v.re); if (d < bd) { bd = d; i0 = i; } }); }
+    var tong = lineLen(L) || 1, acc0 = lineLen(L.slice(0, i0 + 1)), S = [];
+    for (var i = i0 + 1; i < L.length; i++) { var a = L[i - 1], b = L[i], len = dM(a, b), k = kx(a[1]), ux = (b[0] - a[0]) * k / (len || 1), uy = (b[1] - a[1]) * 110574 / (len || 1);
+      for (var s = (S.length ? 5 - ((acc0) % 5) : 2.5); s < len; s += 5) S.push({ p: [a[0] + (b[0] - a[0]) * s / len, a[1] + (b[1] - a[1]) * s / len], nx: -uy, ny: ux, u: (acc0 + s) / tong, den: dM([a[0] + (b[0] - a[0]) * s / len, a[1] + (b[1] - a[1]) * s / len], L[L.length - 1]) });
+      acc0 += len; }
+    if (v.matTien) S = S.filter(function (q) { return q.den < 25; });
+    if (!S.length) return Promise.resolve(null);
+    var STEP = 0.3, MAXD = 18, pts = [];
+    S.forEach(function (q) { var k2 = kx(q.p[1]); q.off = function (side, t) { return [q.p[0] + side * q.nx * t / k2, q.p[1] + side * q.ny * t / 110574]; }; [0, 1, -1].forEach(function (sd) { for (var t = 0; t <= MAXD; t += sd ? STEP : 99) pts.push(wpx(q.off(sd || 1, t))); }); });
+    var need = {}; pts.forEach(function (w) { need[Math.floor(w[0] / 256) + ',' + Math.floor(w[1] / 256)] = 1; });
+    var keys = Object.keys(need); if (keys.length > 80) return Promise.resolve(null);
+    var T = {}; return Promise.all(keys.map(function (kk) { var xy = kk.split(','); return tileAlpha(ma, +xy[0], +xy[1]).then(function (a) { T[kk] = a; }); })).then(function () {
+      function al(p) { var w = wpx(p), tx = Math.floor(w[0] / 256), ty = Math.floor(w[1] / 256), a = T[tx + ',' + ty]; if (a === undefined) return -1; if (!a) return 0; return a[Math.floor(w[1] - ty * 256) * 256 + Math.floor(w[0] - tx * 256)]; }
+      var ok = S.map(function (q) { if (al(q.p) > 100) return null; var d = [0, 0]; [1, -1].forEach(function (sd, j) { for (var t = STEP; t <= MAXD; t += STEP) { if (al(q.off(sd, t)) > 100) { d[j] = t; break; } } });
+        if (!d[0] || !d[1]) return null; var w = d[0] + d[1]; return w >= 1.2 && w <= 30 ? { w: w, p: q.p, u: q.u, den: q.den } : null; });
+      var hl = ok.filter(Boolean), res = { mau: S.length, hopLe: hl.length };
+      var hem = hl.filter(function (q) { return q.den > 10 || v.matTien; });
+      if (!v.matTien && hem.length >= 3 && hem.length >= S.length * 0.4) { var so = hem.slice().sort(function (x, y) { return x.w - y.w; }), m = so[so.length >= 4 ? 1 : 0]; res.nho = { w: Math.round(m.w * 10) / 10, p: m.p, u: m.u }; }
+      var tr = hl.filter(function (q) { return q.den <= 20; }).map(function (q) { return q.w; }).sort(function (x, y) { return x - y; });
+      if (tr.length >= 2) res.truoc = Math.round(tr[Math.floor(tr.length / 2)] * 10) / 10;
+      return res;
     });
   }
 
@@ -313,11 +349,13 @@
   /** Ảnh thật dán thẳng lên khối thửa: ảnh 1 lên mặt tiền (cạnh nhìn ra đường vào), ảnh 2–4 lên các mặt còn lại; nhìn từ trên xuống thì ảnh 1 phủ mái. */
   var CAO_KHOI = 9; function CAO_KHOI_B(B, dg) { B.caoKhoi = dg > 80 ? Math.min(30, 9 * dg / 80) : 9; }
   function matKhoi(B) { // các cạnh của thửa, mặt tiền trước
-    var r = B.ring, n = r.length - 1, c = B.c, f = B.vao && B.vao.uoc ? B.vao.uoc[1] : null, E = [];
+    var r0 = B.ring, c = B.c, f = B.vao && B.vao.uoc ? B.vao.uoc[1] : null, E = [], r = [r0[0]];
+    for (var z = 1; z < r0.length - 1; z++) { var pa = r[r.length - 1], pb = r0[z], pc = r0[z + 1]; if (dM(pa, pb) < 0.5) continue; var d1 = Math.abs(((bearing(pa, pb) - bearing(pb, pc)) + 540) % 360 - 180); if (d1 > 20 || dM(pb, pc) < 0.5) r.push(pb); }
+    r.push(r0[r0.length - 1]); var n = r.length - 1;
     for (var i = 0; i < n; i++) { var a = r[i], b = r[i + 1], L = dM(a, b); if (L < 1.5) continue; var m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], k = kx(m[1]);
       var ex = (b[0] - a[0]) * k, ey = (b[1] - a[1]) * 110574, nx = ey / (L || 1), ny = -ex / (L || 1); if (nx * (m[0] - c[0]) * k + ny * (m[1] - c[1]) * 110574 < 0) { nx = -nx; ny = -ny; }
       E.push({ a: a, b: b, L: L, m: m, nx: nx, ny: ny, d: f ? projSeg(f, a, b).d : -L }); }
-    E.sort(function (x, y) { return x.d - y.d; }); var out = E.slice(0, 1), rest = E.slice(1).sort(function (x, y) { return y.L - x.L; }); return out.concat(rest.slice(0, 3));
+    E.sort(function (x, y) { return x.d - y.d; }); var out = E.slice(0, 1), rest = E.slice(1).sort(function (x, y) { return y.L - x.L; }); return out.concat(rest);
   }
   function ppmTai(map, p) { var b = map.getBearing() * Math.PI / 180, k = kx(p[1]), q = [p[0] + Math.cos(b) * 1 / k, p[1] - Math.sin(b) * 1 / 110574], s1 = map.project(p), s2 = map.project(q); return Math.hypot(s2.x - s1.x, s2.y - s1.y); }
   function tamGiac(ctx, im, s0, s1, s2, d0, d1, d2) { // ánh xạ affine 1 tam giác ảnh → màn hình
@@ -350,7 +388,8 @@
       ctx.save(); ctx.strokeStyle = CAM; ctx.lineWidth = 3 * pr; ctx.beginPath(); R.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.stroke(); ctx.restore();
       var q0 = [[x0, y0 + h], [x0 + w, y0 + h], [x0 + w, y0], [x0, y0]]; nhan(im, q0); hop(q0, im); return;
     }
-    var ve = M.map(function (e, i) { return { e: e, im: anh[i % anh.length], i: i, vis: (e.nx * vx + e.ny * vy) < -0.08 }; }).filter(function (o) { return o.vis && o.i < anh.length; });
+    var ve = M.map(function (e, i) { var s1 = map.project(e.a), s2 = map.project(e.b); return { e: e, i: i, vis: (e.nx * vx + e.ny * vy) < -0.08, sw: Math.abs(s2.x - s1.x) }; }).filter(function (o) { return o.vis && o.sw > 14; });
+    ve.sort(function (x, y) { return (x.i === 0 ? -1e6 : -x.sw) - (y.i === 0 ? -1e6 : -y.sw); }); ve = ve.slice(0, Math.min(anh.length, 3)); ve.forEach(function (o, j) { o.im = anh[j]; });
     ve.forEach(function (o) { var e = o.e, a = e.a, b = e.b; // hướng trái→phải khi nhìn vào mặt
       var Q = [P(a, 0), P(b, 0), P(b, B.caoKhoi || CAO_KHOI), P(a, B.caoKhoi || CAO_KHOI)]; if (Q[1][0] < Q[0][0]) Q = [Q[1], Q[0], Q[3], Q[2]];
       if (Math.abs(Q[1][0] - Q[0][0]) < 8 * pr) return;
@@ -363,9 +402,11 @@
     var v = B.vao, M = []; if (!v) return M;
     if (v.matTien) M.push({ t: 'Mặt tiền ' + (v.tenDuong || 'đường lớn'), p: v.uoc[0], u: 0 });
     else if (v.cachM >= 5 && v.re) M.push({ t: 'Cách mặt tiền ' + (v.tenDuong ? v.tenDuong + ' ' : '') + fmt(v.cachM) + ' m', p: v.re, u: 0 });
-    var hem = (v.doan || []).filter(function (d) { return d.rong && d.hang >= 2; }); if (hem.length) { var mn = hem.reduce(function (x, y) { return y.rong < x.rong ? y : x; }); if (!v.truoc || v.truoc.rong !== mn.rong || hem.length > 1) M.push({ t: 'Hẻm nhỏ nhất ' + fmt(mn.rong, 1) + ' m', p: mn.p, u: mn.u }); }
+    var dr = v.doRong; if (dr && dr.nho) M.push({ t: 'Hẻm nhỏ nhất ≈ ' + fmt(dr.nho.w, 1) + ' m', p: dr.nho.p, u: dr.nho.u });
+    var hem = dr && dr.nho ? [] : (v.doan || []).filter(function (d) { return d.rong && d.hang >= 2; }); if (hem.length) { var mn = hem.reduce(function (x, y) { return y.rong < x.rong ? y : x; }); if (!v.truoc || v.truoc.rong !== mn.rong || hem.length > 1) M.push({ t: 'Hẻm nhỏ nhất ' + fmt(mn.rong, 1) + ' m', p: mn.p, u: mn.u }); }
     if (B.loGioi && moKhoa) M.push({ t: 'Lộ giới ' + fmt(B.loGioi, 1) + ' m', p: v.uoc[0], u: 0.9 }); else M.push({ t: 'Lộ giới 🔒', p: (v.duong && v.duong.length > 1 && lineLen(v.duong) > 25) ? along(v.duong, Math.max(0.5, 1 - 18 / lineLen(v.duong))).p : v.uoc[0], u: 0.85, khoa: true });
-    if (v.truoc && v.truoc.rong) M.push({ t: (v.matTien ? 'Đường trước nhà ' : 'Hẻm trước nhà hiện hữu ') + fmt(v.truoc.rong, 1) + ' m', p: v.uoc[0], u: 1 });
+    if (dr && dr.truoc) M.push({ t: (v.matTien ? 'Đường trước nhà ≈ ' : 'Hẻm trước nhà hiện hữu ≈ ') + fmt(dr.truoc, 1) + ' m', p: v.uoc[0], u: 1 });
+    else if (v.truoc && v.truoc.rong) M.push({ t: (v.matTien ? 'Đường trước nhà ' : 'Hẻm trước nhà hiện hữu ') + fmt(v.truoc.rong, 1) + ' m', p: v.uoc[0], u: 1 });
     return M;
   }
   function veMoc(ctx, map, B, tien, pr, rects) {
@@ -715,5 +756,5 @@
     function showVideo(u) { vbox.innerHTML = '<video src="' + u + '" autoplay muted playsinline controls loop></video><button class="gk3-btn n" type="button">Xem 3D tương tác</button>'; vbox.classList.add('mo'); vbox.querySelector('button').onclick = function () { vbox.classList.remove('mo'); vbox.innerHTML = ''; }; }
     return { ready: ready, dung: dung, chamThua: chamThua, themAnh: themAnh, taoVideo: taoVideo, showVideo: showVideo, state: S };
   }
-  W.GnhaTin3D = { TimThua: TimThua, tuDong: tuDong, duongTuNgoi: duongTuNgoi, tinhDuongVao: tinhDuongVao, quayVideo: quayVideo, mount: mount, camPlan: camPlan };
+  W.GnhaTin3D = { doRongHem: doRongHem, TimThua: TimThua, tuDong: tuDong, duongTuNgoi: duongTuNgoi, tinhDuongVao: tinhDuongVao, quayVideo: quayVideo, mount: mount, camPlan: camPlan };
 })(window);
