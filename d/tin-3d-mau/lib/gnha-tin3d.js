@@ -287,9 +287,12 @@
     else { var f = B.vao && B.vao.uoc ? B.vao.uoc[1] : B.c, dir = B.vao && B.vao.uoc ? bearing(B.vao.uoc[1], B.vao.uoc[0]) : 180, rr = (dir + 90) * Math.PI / 180;
       for (i = 0; i < n; i++) { var off = (i - (n - 1) / 2) * 7; pts.push([f[0] + Math.sin(rr) * off / kx(f[1]), f[1] + Math.cos(rr) * off / 110574]); } }
     var L = pts.map(function (p, i) { var s = map.project(p); return { x: s.x * pr, y: s.y * pr, im: anh[i] }; }).sort(function (a, b) { return a.y - b.y; });
+    var P = map.project(B.c); P = { x: P.x * pr, y: P.y * pr };
     L.forEach(function (o) {
-      var w = Math.max(60 * pr, Math.min(260 * pr, 150 * sc)), im = o.im, h = w * (im.height / im.width || 0.75), x = o.x - w / 2, y = o.y - h - 26 * sc;
-      ctx.save(); ctx.strokeStyle = NAVY; ctx.lineWidth = 3 * pr; ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(o.x, y + h); ctx.stroke();
+      var w = Math.max(56 * pr, Math.min(170 * pr, 110 * sc)), im = o.im, h = w * (im.height / im.width || 0.75);
+      var vx = o.x - P.x, vy = o.y - P.y, vl = Math.hypot(vx, vy); if (vl < 4 * pr) { vx = 0; vy = 1; vl = 1; } vx /= vl; vy /= vl;
+      var d = Math.max(w, h) * 0.75 + 24 * pr, cx = o.x + vx * d, cy = o.y + vy * d, x = cx - w / 2, y = cy - h / 2;
+      ctx.save(); ctx.strokeStyle = NAVY; ctx.lineWidth = 3 * pr; ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(cx, cy); ctx.stroke(); ctx.fillStyle = CAM; ctx.beginPath(); ctx.arc(o.x, o.y, 5 * pr, 0, 7); ctx.fill();
       ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 10 * pr; ctx.fillStyle = '#fff'; ctx.fillRect(x - 5 * pr, y - 5 * pr, w + 10 * pr, h + 10 * pr); ctx.shadowBlur = 0;
       ctx.drawImage(im, x, y, w, h);
       if (im.__thu) { var fs = Math.max(14 * pr, w / 9); ctx.font = '700 ' + fs + 'px system-ui,sans-serif'; var tw = ctx.measureText('Ảnh thử').width; ctx.fillStyle = 'rgba(243,112,33,.92)'; ctx.fillRect(x, y, tw + fs * 0.8, fs * 1.5); ctx.fillStyle = '#fff'; ctx.fillText('Ảnh thử', x + fs * 0.4, y + fs * 1.1); }
