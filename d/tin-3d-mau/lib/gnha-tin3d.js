@@ -80,14 +80,14 @@
   };
 
   // ================= 2. DỮ LIỆU TỰ ĐỘNG QUANH THỬA =================
-  var OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+  var OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
   function duongOSM(c) {
     var d = 0.0055, bb = [c[1] - d, c[0] - d * 1.02, c[1] + d, c[0] + d * 1.02].map(function (v) { return v.toFixed(4); }).join(',');
     var key = 'gk3osm:' + bb; try { var h = sessionStorage.getItem(key); if (h) return Promise.resolve(JSON.parse(h)); } catch (e) {}
     var q = '[out:json][timeout:25];way["highway"]["highway"!~"^(motorway|proposed|construction|elevator|bus_stop|platform)$"](' + bb + ');out geom tags;';
     function tryAt(i) {
       if (i >= OVERPASS.length) return Promise.reject(new Error('Không tải được đường OSM'));
-      var ac = new AbortController(), tm = setTimeout(function () { ac.abort(); }, 12000); return fetch(OVERPASS[i], { method: 'POST', signal: ac.signal, body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }).then(function (r) { clearTimeout(tm); return r; }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return tryAt(i + 1); });
+      var ac = new AbortController(), tm = setTimeout(function () { ac.abort(); }, 25000); return fetch(OVERPASS[i], { method: 'POST', signal: ac.signal, body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }).then(function (r) { clearTimeout(tm); return r; }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return tryAt(i + 1); });
     }
     return tryAt(0).then(function (j) { var w = (j.elements || []).filter(function (e) { return e.type === 'way' && e.geometry; }).map(function (e) { return { id: e.id, hw: e.tags.highway, ten: e.tags.name || '', g: e.geometry.map(function (p) { return [p.lon, p.lat]; }) }; }); try { sessionStorage.setItem(key, JSON.stringify(w)); } catch (e) {} return w; });
   }
@@ -96,7 +96,7 @@
   function hang(w) { if (/^(trunk|primary|secondary)(_link)?$/.test(w.hw)) return 0; if (/^tertiary(_link)?$/.test(w.hw)) return 1; if (w.ten && /^(unclassified|residential|living_street|road)$/.test(w.hw)) return 2; return 9; }
   var TRAN = [1200, 900, 700]; // quãng đường tối đa chấp nhận cho từng hạng (m)
   function tinhDuongVao(ways, ring) {
-    var key = function (p) { return p[0].toFixed(6) + ',' + p[1].toFixed(6); };
+    var key = function (p) { return p[0].toFixed(5) + ',' + p[1].toFixed(5); };
     var P = {}, G = {}, wayOf = {};
     ways.forEach(function (w) { w.hang = hang(w); w.nodes = w.g.map(key); w.g.forEach(function (p, i) { var k = w.nodes[i]; P[k] = p; if (!wayOf[k] || w.hang < wayOf[k].hang) wayOf[k] = w; if (i) { var a = w.nodes[i - 1], d = dM(w.g[i - 1], p); (G[a] = G[a] || []).push([k, d]); (G[k] = G[k] || []).push([a, d]); } }); });
     var best = null;
