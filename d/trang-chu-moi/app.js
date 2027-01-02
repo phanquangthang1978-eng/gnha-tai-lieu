@@ -185,7 +185,7 @@ function home(){
  product("free","MIỄN PHÍ","3D thửa đất","Mô hình 3D của chính thửa đất, có ranh thửa và công trình xung quanh. Kéo để xoay.","parcel/lvs","Xem thử thửa mẫu")+
  product("free","MIỄN PHÍ","Cao độ nền & ngập","Cao độ nền theo dữ liệu địa hình. Mức ngập là ước tính tham khảo; độ lún đang cập nhật.","search","Xem cao độ nền")+
  product("navy","Hồ sơ tài sản","Sổ đỏ Pro","Định vị thửa từ sổ đỏ, tọa độ VN2000 và ảnh hiện trạng cho ngân hàng, thẩm định và đo vẽ.","sodo","Mở Sổ đỏ Pro")+
- product("navy","Bộ tài liệu theo thửa","Bộ 3 quyết định, QHPK và bảng giá","Tập hợp quyết định quy hoạch, quy hoạch phân khu và bảng giá để đối chiếu cùng một thửa.","bundle","Xem bộ giá trị")+
+ product("free","MIỄN PHÍ","Bộ giá trị Gnhà","Quyết định quy hoạch, bản đồ quy hoạch phân khu (QHPK), bảng giá đất, bản đồ quy hoạch 63 tỉnh và tra cứu hành chính.","free","Xem bộ giá trị miễn phí")+
  '</div></section>'+
 
  '<section class="sec">'+heading("Tin đăng chính chủ 3D có Luật sư kiểm tra pháp lý","Nhà đất gắn với từng thửa, minh bạch thông tin pháp lý.","listing")+
@@ -212,7 +212,7 @@ function home(){
  ].map(p=>'<div class="card"><h3>'+p[0]+'</h3><p>'+p[1]+'<br>'+p[2]+'</p></div>').join("")+'</div>')+
  fold("Gnhà trên báo chí & truyền thông","<ul>"+["ThS. LS Phan Quang Thắng giới thiệu Gnhà và công cụ kiểm tra pháp lý nhà đất","Chương trình HTV7 “Đời sống 360”","Chương trình HTVC Thuần Việt “Nhân vật truyền lửa”","Gnhà trên HTV9","Truyền hình Vĩnh Long"].map(x=>"<li>"+x+"</li>").join("")+"</ul>")+'</section>'+
 
- '<section class="sec"><div class="freebox"><div class="freeword">MIỄN PHÍ</div>'+heading("Bộ giá trị Gnhà","Bản đồ quy hoạch, quyết định phê duyệt và bảng giá đất Nhà nước 63 tỉnh.","free")+
+ '<section class="sec"><div class="freebox"><div class="freeword">MIỄN PHÍ</div>'+heading("Bộ giá trị Gnhà","Quyết định quy hoạch, bản đồ quy hoạch phân khu (QHPK), bảng giá đất, bản đồ quy hoạch 63 tỉnh và tra cứu hành chính.","free")+
  '<p>Tìm theo cả tên địa danh cũ và tên mới sau sáp nhập.</p><div class="actions">'+link("free","Vào kho 63 tỉnh →","btn")+'</div></div></section>'+
  '</div>'+footer();
 }
@@ -284,7 +284,7 @@ function parcelPage(p){
  '<h2 style="margin-top:24px">Kết quả kiểm tra chuyên sâu</h2><div id="paid-results"></div>'+
  '<section class="sec">'+heading("Thêm thông tin cho thửa này")+
  '<div class="grid grid3">'+product("navy","Hồ sơ","Sổ đỏ Pro","Lưu hồ sơ định vị, tọa độ và ảnh của thửa.","sodo/"+p.id,"Mở Sổ đỏ Pro")+
- product("navy","Tài liệu","Bộ giá trị theo thửa","Quyết định quy hoạch, quy hoạch phân khu và bảng giá đất.","bundle/"+p.id,"Xem bộ giá trị")+
+ product("free","MIỄN PHÍ","Bộ giá trị Gnhà","Quyết định quy hoạch, bản đồ quy hoạch phân khu (QHPK), bảng giá đất, bản đồ quy hoạch 63 tỉnh và tra cứu hành chính.","bundle/"+p.id,"Xem bộ giá trị miễn phí")+
  product("navy","Luật sư","Tư vấn từng thửa","Nhờ luật sư đọc giấy tờ và giải đáp trước khi đặt cọc.","lawyer/"+p.id,"Hỏi luật sư")+'</div></section>',"parcel");
 }
 function cleanup(){
@@ -485,11 +485,10 @@ function sodoPage(p){
  '<div class="actions" style="margin-top:16px">'+btn("print","In / lưu hồ sơ PDF","btn primary")+btn("consult","Nhờ Gnhà lập hồ sơ")+'</div>'+contacts+'</div>',"sodo");
 }
 function bundlePage(p){
- const locked=!opened(p.id,"qh");
- return page("Bộ giá trị theo thửa",'<p>Đối chiếu các quyết định quy hoạch, quy hoạch phân khu và bảng giá đất của cùng một khu vực trước khi đặt cọc.</p>'+
- '<div class="card"><h2>'+esc(p.name)+'</h2><p>'+esc(p.addr)+'</p><ol class="steps"><li><b>Bộ 3 quyết định quy hoạch:</b> Gnhà xác nhận danh mục và cung cấp các quyết định theo hồ sơ của từng thửa.</li><li><b>Quy hoạch phân khu:</b> loại đất và phạm vi quy hoạch tại thửa.</li><li><b>Bảng giá đất:</b> giá Nhà nước dùng để đối chiếu định giá và thuế.</li></ol><p>Liên hệ Gnhà để nhận báo giá trọn bộ tài liệu.</p>'+btn("consult","Đăng ký nhận tư vấn bộ tài liệu","btn primary full")+'</div>'+
- '<div id="bundle-data" class="sec sec"></div>'+
- '<section style="margin-top:20px">'+heading("Tài liệu chung miễn phí")+freeCards()+'</section>',"value","narrow");
+ return page("Bộ giá trị miễn phí",'<p>Bộ giá trị gồm tài liệu quy hoạch và giá đất chung của các địa phương. Anh/chị xem miễn phí, không cần mở khóa.</p>'+
+ '<div class="card"><span class="tag free">Miễn phí</span><h2 style="margin-top:10px">Kho tài liệu quy hoạch Gnhà</h2><ol class="steps"><li><b>Quyết định quy hoạch:</b> văn bản phê duyệt quy hoạch của địa phương.</li><li><b>Bản đồ quy hoạch phân khu (QHPK):</b> quy hoạch theo từng khu vực.</li><li><b>Bảng giá đất:</b> bảng giá đất Nhà nước để tham khảo.</li><li><b>Bản đồ quy hoạch 63 tỉnh:</b> xem bản đồ theo tỉnh.</li><li><b>Tra cứu hành chính:</b> đối chiếu tên địa danh cũ và tên mới sau sáp nhập.</li></ol><div class="actions">'+link("free","Mở kho tài liệu miễn phí","btn primary")+link("search","Tra cứu địa chỉ cũ và mới")+'</div></div>'+
+ '<section style="margin-top:20px">'+heading("Tài liệu chung miễn phí")+freeCards()+'</section>'+
+ '<div id="bundle-data" class="sec sec"></div>',"value","narrow");
 }
 function freeCards(){
  return '<div class="grid grid3">'+
@@ -537,7 +536,7 @@ function packagesPage(){
  '<section>'+heading("Cho người mua và chủ nhà","<span>Kiểm tra một thửa trước khi đặt cọc.</span>")+'<div class="grid grid3">'+["le","expert","full"].map(packCard).join("")+'</div></section>'+
  '<section style="margin-top:28px">'+heading("Gói nhiều lượt",saved.member?"Đã áp dụng giảm 20% cho Hội viên.":"Hội viên Môi giới được giảm 20%.")+'<div class="grid grid4">'+["m1","m3","m6","m12"].map(packCard).join("")+'</div></section>'+
  '<section style="margin-top:28px">'+heading("Dành cho môi giới")+'<div class="grid">'+packCard("member")+'<div class="card"><h3>Tin đăng 3D</h3><p>Hội viên có thể tạo trang tin đăng 3D cho nhà đất. Bản mẫu cho phép thử tạo và xem trước tin đăng.</p>'+link("post","Tạo tin đăng 3D")+'</div></div></section>'+
- '<section style="margin-top:28px">'+heading("Hồ sơ và tài liệu bổ sung")+'<div class="grid">'+product("navy","Liên hệ báo giá","Sổ đỏ Pro","Hồ sơ định vị tài sản từ sổ đỏ.","sodo","Mở Sổ đỏ Pro")+product("navy","Liên hệ báo giá","Bộ quyết định, QHPK và bảng giá","Đối chiếu tài liệu quy hoạch và giá đất.","bundle","Mở bộ tài liệu")+'</div></section>',"tools");
+ '<section style="margin-top:28px">'+heading("Hồ sơ và tài liệu bổ sung")+'<div class="grid">'+product("navy","Liên hệ báo giá","Sổ đỏ Pro","Hồ sơ định vị tài sản từ sổ đỏ.","sodo","Mở Sổ đỏ Pro")+product("free","Miễn phí","Bộ giá trị Gnhà","Quyết định quy hoạch, bản đồ quy hoạch phân khu (QHPK), bảng giá đất, bản đồ quy hoạch 63 tỉnh và tra cứu hành chính.","free","Mở bộ giá trị miễn phí")+'</div></section>',"tools");
 }
 function accountPage(){
  const count=Object.values(saved.open).reduce((a,x)=>a+x.length,0);
@@ -549,7 +548,7 @@ function accountPage(){
 function allServices(){
  const groups=[
  ["Tra cứu",[["search","Tìm thửa đất"],["map/"+region,"Bản đồ quy hoạch"],["parcel/lvs","Xem thửa mẫu 3D"],["free","Kho tài liệu miễn phí 63 tỉnh"],["bai-viet","Bài viết: kiểm tra nhà đất trước khi đặt cọc"],["luat-su","Đặt lịch luật sư tư vấn từng thửa"]]],
- ["Hồ sơ và giao dịch",[["bang-gia","Bảng giá đầy đủ"],["sodo","Sổ đỏ Pro"],["bundle","Bộ quyết định, QHPK và bảng giá"],["listings","Tin đăng nhà đất"],["post","Đăng tin 3D"],["packages","Gói tra cứu và Hội viên"]]],
+ ["Hồ sơ và giao dịch",[["bang-gia","Bảng giá đầy đủ"],["sodo","Sổ đỏ Pro"],["bundle","Bộ giá trị miễn phí"],["listings","Tin đăng nhà đất"],["post","Đăng tin 3D"],["packages","Gói tra cứu và Hội viên"]]],
  ["Pháp lý",[["lawyer","Tư vấn luật sư theo từng thửa"],...services.map((s,i)=>["service/"+i,s[0]])]]
  ];
  modal("Tất cả dịch vụ Gnhà",groups.map((g,i)=>fold(g[0],'<div class="list">'+g[1].map(x=>'<a class="row" href="#/'+x[0]+'">'+x[1]+'</a>').join("")+'</div>',true)).join(""));
@@ -600,7 +599,7 @@ function pricingTable(){
  ["Tra cứu từng thửa","6 tháng","1.200.000 đ","90 lượt",btn("buy","Chọn","btn secondary","m6")],
  ["Tra cứu từng thửa","12 tháng","1.500.000 đ","240 lượt",btn("buy","Chọn","btn secondary","m12")],
  ["Tin đăng 3D","Tin đăng trong gói Hội viên Môi giới","Gồm trong 1.990.000 đ/năm","Trang tin có 3D thửa đất và ảnh thật; liên hệ qua hotline, Zalo hoặc chính chủ",link("tin-3d","Xem tin mẫu")],
- ["Bộ tài liệu","Bộ 3 quyết định + QHPK + bảng giá","Liên hệ báo giá","Quyết định quy hoạch, quy hoạch phân khu và bảng giá đất theo thửa",link("bundle/lvs","Xem bộ tài liệu")],
+ ["Bộ giá trị","Kho tài liệu quy hoạch","Miễn phí","Quyết định quy hoạch, bản đồ quy hoạch phân khu (QHPK), bảng giá đất, bản đồ quy hoạch 63 tỉnh và tra cứu hành chính",link("free","Xem miễn phí")],
  ["Sổ Đỏ Pro","Hồ sơ từ sổ đỏ","Liên hệ báo giá","Tải sổ một lần để tạo hồ sơ định vị, tọa độ và hình ảnh",link("so-do-pro","Mở Sổ Đỏ Pro")],
  ["VIP","Hội viên Môi giới 12 tháng","1.990.000 đ/năm","Tin đăng 3D; giảm 20% khi mua gói lượt tra cứu",btn("buy","Chọn","btn secondary","member")],
  ["VIP","Chuyên gia 1–1","1.000.000 đ","Tư vấn trực tiếp về hồ sơ nhà đất",link("luat-su/lvs","Đặt lịch")],
@@ -611,7 +610,7 @@ function pricingTable(){
  rows.map(r=>'<tr>'+r.map((c,i)=>'<td data-label="'+heads[i]+'">'+c+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
 }
 function packagesPageV2(){
- return page("Bảng giá các gói Gnhà",'<p>Xem 3D, cao độ nền, ngập ước tính và ảnh thật miễn phí trước khi chọn gói.</p>'+pricingTable()+
+ return page("Bảng giá các gói Gnhà",'<p>Xem 3D, cao độ nền, ngập ước tính, ảnh thật và kho tài liệu quy hoạch miễn phí trước khi chọn gói.</p>'+pricingTable()+
  '<p class="note">Mỗi lượt tra cứu mở 1 mục thông tin. Trong bản mẫu, quy hoạch và lộ giới được gộp thành một mục. Hội viên được giảm 20% khi mua gói lượt tra cứu.</p>'+
  fold("Chọn gói theo nhu cầu",'<div class="grid grid3">'+
  cardFeature("Mua một căn nhà hoặc một thửa","Xem 3D miễn phí, sau đó chọn tra cứu lẻ hoặc trọn gói có Luật sư.","search","Tìm thửa đất")+
@@ -686,7 +685,7 @@ function articlePage(p){
  '<section><h2>Đọc tiếp</h2><div class="list">'+
  '<a class="row" href="https://gnha.vn/tin-tuc/du-dien-tich-toi-thieu-da-chac-tach-thua-duoc-chua" target="_blank" rel="noopener">Đủ diện tích tối thiểu đã chắc tách thửa được chưa?</a>'+
  '<a class="row" href="https://gnha.vn/tin-tuc/hoi-dap-kiem-tra-the-chap-so-do" target="_blank" rel="noopener">Kiểm tra thế chấp sổ đỏ trước khi đặt cọc</a>'+
- '<a class="row" href="#/bundle/lvs">Đối chiếu bộ 3 quyết định, quy hoạch phân khu và bảng giá</a></div></section>'+
+ '<a class="row" href="#/free">Xem miễn phí quyết định quy hoạch, bản đồ QHPK và bảng giá đất</a></div></section>'+
  '<div class="byline"><div class="avatar">LS</div><div><b>ThS. LS Phan Quang Thắng</b><br>Cùng đội ngũ Luật sư Gnhà và Văn phòng Luật sư Lại Thị Lệ Thanh hỗ trợ kiểm tra pháp lý nhà đất.</div></div>'+
  '</article>',"","narrow");
 }
@@ -707,11 +706,11 @@ function soDoAutoPage(p){
  ["Tọa độ VN2000 (số mẫu)",p.vn?"X "+num(p.vn[0])+" / Y "+num(p.vn[1]):"Chưa có dữ liệu"],
  ["Kinh tuyến trục (số mẫu)",p.ktt?num(p.ktt)+"°":"Chưa có dữ liệu"],
  ["Ảnh hiện trạng",p.photos&&p.photos.length?"Đã gắn ảnh thật":"Chưa có dữ liệu"],
- ["Quyết định quy hoạch, QHPK, bảng giá","Mở theo gói tra cứu hoặc bộ tài liệu"]
+ ["Quyết định quy hoạch, QHPK, bảng giá","Kho tài liệu chung: miễn phí. Thông tin riêng của thửa: mở theo gói tra cứu"]
  ])+
  '<div id="certificate-view"></div>'+
  '<label class="check" style="margin-top:16px"><input type="checkbox" id="sodo-confirm"> Tôi đã đối chiếu thông tin với sổ đỏ</label>'+
- '<div class="actions">'+btn("print","In / lưu hồ sơ PDF","btn primary")+link("bundle/"+encodeURIComponent(p.id),"Xem bộ 3 quyết định + QHPK + bảng giá")+link("luat-su/"+encodeURIComponent(p.id),"Nhờ luật sư kiểm tra")+'</div></div></div>'+
+ '<div class="actions">'+btn("print","In / lưu hồ sơ PDF","btn primary")+link("free","Xem bộ giá trị miễn phí")+link("luat-su/"+encodeURIComponent(p.id),"Nhờ luật sư kiểm tra")+'</div></div></div>'+
  '<section style="margin-top:20px" class="card"><h3>Dịch vụ lập và kiểm tra hồ sơ Sổ Đỏ Pro</h3><p>Liên hệ Gnhà để nhận báo giá.</p>'+contacts+'</section>',"sodo");
 }
 
@@ -837,7 +836,7 @@ async function render(){
    const s=services[Number(route.id)];if(!s)throw new Error("Không tìm thấy dịch vụ");
    html=page(esc(s[0]),'<div class="card"><p>'+esc(s[1])+'</p>'+consultForm(s[0],samples[0])+contacts+'</div>',"legal","narrow");
  }
- else if(name==="free")html=page("Bộ giá trị miễn phí",'<div class="freeword">MIỄN PHÍ</div><p>Gnhà cung cấp bản đồ quy hoạch, quyết định phê duyệt và bảng giá đất Nhà nước 63 tỉnh. Có thể tìm theo tên cũ và tên mới sau sáp nhập.</p>'+freeCards()+'<div class="actions" style="margin-top:20px"><a class="btn primary" href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener">Vào kho bản đồ 63 tỉnh</a>'+link("map/"+region,"Mở bản đồ Gnhà")+'</div><p class="note">Tài liệu bên trên là mẫu để xem thử. Thông tin chi tiết của từng thửa được cung cấp theo gói tra cứu.</p>',"free");
+ else if(name==="free")html=page("Bộ giá trị miễn phí",'<div class="freeword">MIỄN PHÍ</div><p>Bộ giá trị Gnhà miễn phí gồm quyết định quy hoạch, bản đồ quy hoạch phân khu (QHPK), bảng giá đất, bản đồ quy hoạch 63 tỉnh và tra cứu hành chính. Có thể tìm theo tên cũ và tên mới sau sáp nhập.</p>'+freeCards()+'<div class="actions" style="margin-top:20px"><a class="btn primary" href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener">Vào kho bản đồ 63 tỉnh</a>'+link("map/"+region,"Mở bản đồ Gnhà")+link("search","Tra cứu hành chính: địa chỉ cũ và mới")+'</div><p class="note">Tài liệu bên trên là mẫu để xem thử. Thông tin chi tiết của từng thửa được cung cấp theo gói tra cứu.</p>',"free");
  else if(name==="bai-viet"){active=await loadParcel(route.id||"lvs");mode="3d";photo=0;html=articlePage(active);visual=true}
  else if(name==="account")html=accountPage();
  else throw new Error("Không tìm thấy trang");
