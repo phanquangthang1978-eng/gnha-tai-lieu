@@ -1,0 +1,741 @@
+{
+  "ten": "TT16 bản sáng",
+  "huy_hieu": "Chuẩn TT16/2025 Bộ Xây dựng",
+  "mac_dinh": true,
+  "mo_ta": "Bảng màu hiển thị đề xuất. Giữ mã ký hiệu, tên, nhóm màu và mã ACI gốc của TT16. Chỉ thay màu hiển thị trên web/app; không thay dữ liệu màu chuẩn.",
+  "nguon": "/workspace/publish-v4-2912/assets/bang_mau_web_gnha_2_che_do.json",
+  "do_trong_suot": {
+    "mac_dinh": 0.75,
+    "toi_thieu": 0.7,
+    "toi_da": 0.8
+  },
+  "mau_chu_tren_lop": "#171717",
+  "ky_hieu": {
+    "DAT_O_Nhomnhao": {
+      "ten": "Nhóm nhà ở",
+      "nhom": "O",
+      "tt16": "#a57c00",
+      "aci": 42,
+      "sang": "#FFC71F",
+      "hsl_tt16": {
+        "h": 45.1,
+        "s": 100.0,
+        "l": 32.4
+      },
+      "hsl_sang": {
+        "h": 45.0,
+        "s": 100.0,
+        "l": 56.1
+      },
+      "phu_tren_nen_xam": {
+        "70": "#EAC24B",
+        "75": "#EDC343",
+        "80": "#F1C43C"
+      }
+    },
+    "DAT_O_Honhop_Nhomo": {
+      "ten": "Hỗn hợp nhóm nhà ở và dịch vụ",
+      "nhom": "O",
+      "tt16": "#a52900",
+      "aci": 22,
+      "sang": "#FF6633",
+      "hsl_tt16": {
+        "h": 14.9,
+        "s": 100.0,
+        "l": 32.4
+      },
+      "hsl_sang": {
+        "h": 15.0,
+        "s": 100.0,
+        "l": 60.0
+      },
+      "phu_tren_nen_xam": {
+        "70": "#EA7F58",
+        "75": "#ED7A52",
+        "80": "#F1764C"
+      }
+    },
+    "DAT_O_Langxom": {
+      "ten": "Làng xóm, dân cư nông thôn",
+      "nhom": "O",
+      "tt16": "#4c4c26",
+      "aci": 57,
+      "sang": "#FBFB51",
+      "hsl_tt16": {
+        "h": 60.0,
+        "s": 33.3,
+        "l": 22.4
+      },
+      "hsl_sang": {
+        "h": 60.0,
+        "s": 95.5,
+        "l": 65.1
+      },
+      "phu_tren_nen_xam": {
+        "70": "#E7E76E",
+        "75": "#EAEA69",
+        "80": "#EEEE64"
+      }
+    },
+    "DAT_HTXH_Yte": {
+      "ten": "Y tế",
+      "nhom": "HTXH",
+      "tt16": "#ff00bf",
+      "aci": 220,
+      "sang": "#FF3DCE",
+      "hsl_tt16": {
+        "h": 315.1,
+        "s": 100.0,
+        "l": 50.0
+      },
+      "hsl_sang": {
+        "h": 315.2,
+        "s": 100.0,
+        "l": 62.0
+      },
+      "phu_tren_nen_xam": {
+        "70": "#EA62C5",
+        "75": "#ED5CC6",
+        "80": "#F156C8"
+      }
+    },
+    "DAT_HTXH_Vanhoa": {
+      "ten": "Văn hóa",
+      "nhom": "HTXH",
+      "tt16": "#a55267",
+      "aci": 243,
+      "sang": "#FB6A8F",
+      "hsl_tt16": {
+        "h": 344.8,
+        "s": 33.6,
+        "l": 48.4
+      },
+      "hsl_sang": {
+        "h": 344.7,
+        "s": 94.8,
+        "l": 70.0
+      },
+      "phu_tren_nen_xam": {
+        "70": "#E78199",
+        "75": "#EA7E97",
+        "80": "#EE7A96"
+      }
+    },
+    "DAT_HTXH_Theducthethao": {
+      "ten": "Thể dục thể thao",
+      "nhom": "HTXH",
+      "tt16": "#007f00",
+      "aci": 94,
+      "sang": "#0FFF0F",
+      "hsl_tt16": {
+        "h": 120.0,
+        "s": 100.0,
+        "l": 24.9
+      },
+      "hsl_sang": {
+        "h": 120.0,
+        "s": 100.0,
+        "l": 52.9
+      },
+      "phu_tren_nen_xam": {
+        "70": "#42EA3F",
+        "75": "#39ED37",
+        "80": "#31F12F"
+      }
+    },
+    "DAT_HTXH_TruongTHPT": {
+      "ten": "Giáo dục - Trường THPT",
+      "nhom": "HTXH",
+      "tt16": "#7f1f00",
+      "aci": 24,
+      "sang": "#FF8B66",
+      "hsl_tt16": {
+        "h": 14.6,
+        "s": 100.0,
+        "l": 24.9
+      },
+      "hsl_sang": {
+        "h": 14.5,
+        "s": 100.0,
+        "l": 70.0
+      },
+      "phu_tren_nen_xam": {
+        "70": "#EA987C",
+        "75": "#ED9678",
+        "80": "#F19475"
+      }
+    },
+    "DAT_HTXH_CayxanhCC": {
+      "ten": "Cây xanh sử dụng công cộng",
+      "nhom": "HTXH",
+      "tt16": "#52a500",
+      "aci": 72,
+      "sang": "#84FF0A",
+      "hsl_tt16": {
+        "h": 90.2,
+        "s": 100.0,
+        "l": 32.4
+      },
+      "hsl_sang": {
+        "h": 90.1,
+        "s": 100.0,
+        "l": 52.0
+      },
+      "phu_tren_nen_xam": {
+        "70": "#94EA3C",
+        "75": "#91ED34",
+        "80": "#8EF12B"
+      }
+    },
+    "DAT_Cayxanhhanche": {
+      "ten": "Cây xanh sử dụng hạn chế",
+      "nhom": "Cayxanhhanche",
+      "tt16": "#007f00",
+      "aci": 94,
+      "sang": "#4DFF4D",
+      "hsl_tt16": {
+        "h": 120.0,
+        "s": 100.0,
+        "l": 24.9
+      },
+      "hsl_sang": {
+        "h": 120.0,
+        "s": 100.0,
+        "l": 65.1
+      },
+      "phu_tren_nen_xam": {
+        "70": "#6DEA6B",
+        "75": "#68ED66",
+        "80": "#62F161"
+      }
+    },
+    "DAT_Cayxanhchuyendung": {
+      "ten": "Cây xanh chuyên dụng",
+      "nhom": "Cayxanhchuyendung",
+      "tt16": "#004c39",
+      "aci": 126,
+      "sang": "#0AFFC2",
+      "hsl_tt16": {
+        "h": 165.0,
+        "s": 100.0,
+        "l": 14.9
+      },
+      "hsl_sang": {
+        "h": 165.1,
+        "s": 100.0,
+        "l": 52.0
+      },
+      "phu_tren_nen_xam": {
+        "70": "#3EEABD",
+        "75": "#36EDBE",
+        "80": "#2DF1BE"
+      }
+    },
+    "DAT_SX_Congnghiep": {
+      "ten": "Sản xuất công nghiệp, kho bãi",
+      "nhom": "SX",
+      "tt16": "#5200a5",
+      "aci": 192,
+      "sang": "#B266FF",
+      "hsl_tt16": {
+        "h": 269.8,
+        "s": 100.0,
+        "l": 32.4
+      },
+      "hsl_sang": {
+        "h": 269.8,
+        "s": 100.0,
+        "l": 70.0
+      },
+      "phu_tren_nen_xam": {
+        "70": "#B47FE7",
+        "75": "#B47AEB",
+        "80": "#B376EF"
+      }
+    },
+    "DAT_SX_Vatlieu": {
+      "ten": "Khai thác, chế biến khoáng sản, sản xuất vật liệu xây dựng",
+      "nhom": "SX",
+      "tt16": "#3f3f7f",
+      "aci": 175,
+      "sang": "#8888FC",
+      "hsl_tt16": {
+        "h": 240.0,
+        "s": 33.7,
+        "l": 37.3
+      },
+      "hsl_sang": {
+        "h": 240.0,
+        "s": 95.1,
+        "l": 76.1
+      },
+      "phu_tren_nen_xam": {
+        "70": "#9696E5",
+        "75": "#9494E9",
+        "80": "#9292ED"
+      }
+    },
+    "DAT_DaotaoNC": {
+      "ten": "Đào tạo, nghiên cứu",
+      "nhom": "DaotaoNC",
+      "tt16": "#005f7f",
+      "aci": 144,
+      "sang": "#24C8FF",
+      "hsl_tt16": {
+        "h": 195.1,
+        "s": 100.0,
+        "l": 24.9
+      },
+      "hsl_sang": {
+        "h": 195.1,
+        "s": 100.0,
+        "l": 57.1
+      },
+      "phu_tren_nen_xam": {
+        "70": "#50C3E7",
+        "75": "#49C4EB",
+        "80": "#42C5EF"
+      }
+    },
+    "DAT_Coquan": {
+      "ten": "Cơ quan, trụ sở",
+      "nhom": "Coquan",
+      "tt16": "#7f3f00",
+      "aci": 34,
+      "sang": "#FF8914",
+      "hsl_tt16": {
+        "h": 29.8,
+        "s": 100.0,
+        "l": 24.9
+      },
+      "hsl_sang": {
+        "h": 29.9,
+        "s": 100.0,
+        "l": 53.9
+      },
+      "phu_tren_nen_xam": {
+        "70": "#EA9743",
+        "75": "#ED953B",
+        "80": "#F19233"
+      }
+    },
+    "DAT_Dichvu": {
+      "ten": "Khu dịch vụ",
+      "nhom": "Dichvu",
+      "tt16": "#a50000",
+      "aci": 12,
+      "sang": "#FF3333",
+      "hsl_tt16": {
+        "h": 0.0,
+        "s": 100.0,
+        "l": 32.4
+      },
+      "hsl_sang": {
+        "h": 0.0,
+        "s": 100.0,
+        "l": 60.0
+      },
+      "phu_tren_nen_xam": {
+        "70": "#EA5B58",
+        "75": "#ED5452",
+        "80": "#F14E4C"
+      }
+    },
+    "DAT_Dulich": {
+      "ten": "Khu dịch vụ du lịch",
+      "nhom": "Dulich",
+      "tt16": "#ff00ff",
+      "aci": 210,
+      "sang": "#FF5CFF",
+      "hsl_tt16": {
+        "h": 300.0,
+        "s": 100.0,
+        "l": 50.0
+      },
+      "hsl_sang": {
+        "h": 300.0,
+        "s": 100.0,
+        "l": 68.0
+      },
+      "phu_tren_nen_xam": {
+        "70": "#EA78E7",
+        "75": "#ED73EB",
+        "80": "#F16EEF"
+      }
+    },
+    "DAT_Ditich_tongiao": {
+      "ten": "Di tích, tôn giáo",
+      "nhom": "Ditich",
+      "tt16": "#4c0000",
+      "aci": 16,
+      "sang": "#FF7575",
+      "hsl_tt16": {
+        "h": 0.0,
+        "s": 100.0,
+        "l": 14.9
+      },
+      "hsl_sang": {
+        "h": 0.0,
+        "s": 100.0,
+        "l": 72.9
+      },
+      "phu_tren_nen_xam": {
+        "70": "#EA8987",
+        "75": "#ED8684",
+        "80": "#F18281"
+      }
+    },
+    "DAT_Anninh": {
+      "ten": "An ninh",
+      "nhom": "Anninh",
+      "tt16": "#5f7f00",
+      "aci": 64,
+      "sang": "#CEFF3D",
+      "hsl_tt16": {
+        "h": 75.1,
+        "s": 100.0,
+        "l": 24.9
+      },
+      "hsl_sang": {
+        "h": 75.2,
+        "s": 100.0,
+        "l": 62.0
+      },
+      "phu_tren_nen_xam": {
+        "70": "#C7EA60",
+        "75": "#C8ED5A",
+        "80": "#CAF154"
+      }
+    },
+    "DAT_Quocphong": {
+      "ten": "Quốc phòng",
+      "nhom": "Quocphong",
+      "tt16": "#1c2613",
+      "aci": 79,
+      "sang": "#AFFB6A",
+      "hsl_tt16": {
+        "h": 91.6,
+        "s": 33.3,
+        "l": 11.2
+      },
+      "hsl_sang": {
+        "h": 91.4,
+        "s": 94.8,
+        "l": 70.0
+      },
+      "phu_tren_nen_xam": {
+        "70": "#B2E77F",
+        "75": "#B1EA7C",
+        "80": "#B1EE78"
+      }
+    },
+    "DAT_HTKT_DuongGT": {
+      "ten": "Đường giao thông",
+      "nhom": "HTKT",
+      "tt16": "#656565",
+      "aci": 251,
+      "sang": "#F2F2F2",
+      "hsl_tt16": {
+        "h": 0.0,
+        "s": 0.0,
+        "l": 39.6
+      },
+      "hsl_sang": {
+        "h": 0.0,
+        "s": 0.0,
+        "l": 94.9
+      },
+      "phu_tren_nen_xam": {
+        "70": "#E1E1DE",
+        "75": "#E4E4E2",
+        "80": "#E6E6E5"
+      }
+    },
+    "DAT_HTKT_Baidoxe": {
+      "ten": "Đất bãi đỗ xe",
+      "nhom": "HTKT",
+      "tt16": "#666666",
+      "aci": 252,
+      "sang": "#CCCCCC",
+      "hsl_tt16": {
+        "h": 0.0,
+        "s": 0.0,
+        "l": 40.0
+      },
+      "hsl_sang": {
+        "h": 0.0,
+        "s": 0.0,
+        "l": 80.0
+      },
+      "phu_tren_nen_xam": {
+        "70": "#C6C6C4",
+        "75": "#C7C7C5",
+        "80": "#C8C8C6"
+      }
+    },
+    "DAT_HTKT_Nghiatrang": {
+      "ten": "Nghĩa trang",
+      "nhom": "HTKT",
+      "tt16": "#656565",
+      "aci": 251,
+      "sang": "#DEDEDE",
+      "hsl_tt16": {
+        "h": 0.0,
+        "s": 0.0,
+        "l": 39.6
+      },
+      "hsl_sang": {
+        "h": 0.0,
+        "s": 0.0,
+        "l": 87.1
+      },
+      "phu_tren_nen_xam": {
+        "70": "#D3D3D0",
+        "75": "#D4D4D2",
+        "80": "#D6D6D5"
+      }
+    },
+    "DAT_HTKT_Hatangkhac": {
+      "ten": "Hạ tầng kỹ thuật khác",
+      "nhom": "HTKT",
+      "tt16": "#1c1358",
+      "aci": 199,
+      "sang": "#9283FC",
+      "hsl_tt16": {
+        "h": 247.8,
+        "s": 64.5,
+        "l": 21.0
+      },
+      "hsl_sang": {
+        "h": 247.4,
+        "s": 95.3,
+        "l": 75.1
+      },
+      "phu_tren_nen_xam": {
+        "70": "#9D93E5",
+        "75": "#9C90E9",
+        "80": "#9A8EED"
+      }
+    },
+    "DAT_NN_Nongnghiep": {
+      "ten": "Sản xuất nông nghiệp",
+      "nhom": "NN",
+      "tt16": "#00ff00",
+      "aci": 3,
+      "sang": "#33FF33",
+      "hsl_tt16": {
+        "h": 120.0,
+        "s": 100.0,
+        "l": 50.0
+      },
+      "hsl_sang": {
+        "h": 120.0,
+        "s": 100.0,
+        "l": 60.0
+      },
+      "phu_tren_nen_xam": {
+        "70": "#5BEA58",
+        "75": "#54ED52",
+        "80": "#4EF14C"
+      }
+    },
+    "DAT_NN_Thuysan": {
+      "ten": "Nuôi trồng thủy sản",
+      "nhom": "NN",
+      "tt16": "#007fff",
+      "aci": 150,
+      "sang": "#3399FF",
+      "hsl_tt16": {
+        "h": 210.1,
+        "s": 100.0,
+        "l": 50.0
+      },
+      "hsl_sang": {
+        "h": 210.0,
+        "s": 100.0,
+        "l": 60.0
+      },
+      "phu_tren_nen_xam": {
+        "70": "#5BA2E7",
+        "75": "#54A1EB",
+        "80": "#4E9FEF"
+      }
+    },
+    "DAT_KHAC_Chuasudung": {
+      "ten": "Chưa sử dụng",
+      "nhom": "KHAC",
+      "tt16": "#c0c0c0",
+      "aci": 9,
+      "sang": "#FCFCFC",
+      "hsl_tt16": {
+        "h": 0.0,
+        "s": 0.0,
+        "l": 75.3
+      },
+      "hsl_sang": {
+        "h": 0.0,
+        "s": 0.0,
+        "l": 98.8
+      },
+      "phu_tren_nen_xam": {
+        "70": "#E8E8E5",
+        "75": "#EBEBE9",
+        "80": "#EEEEED"
+      }
+    },
+    "DAT_KHAC_Honuoc": {
+      "ten": "Hồ, ao, đầm",
+      "nhom": "KHAC",
+      "tt16": "#003f7f",
+      "aci": 154,
+      "sang": "#1A8BFF",
+      "hsl_tt16": {
+        "h": 210.2,
+        "s": 100.0,
+        "l": 24.9
+      },
+      "hsl_sang": {
+        "h": 210.4,
+        "s": 100.0,
+        "l": 55.1
+      },
+      "phu_tren_nen_xam": {
+        "70": "#4998E7",
+        "75": "#4296EB",
+        "80": "#3A94EF"
+      }
+    },
+    "DAT_KHAC_Songsuoi": {
+      "ten": "Sông, suối, kênh, rạch",
+      "nhom": "KHAC",
+      "tt16": "#0052a5",
+      "aci": 152,
+      "sang": "#47A3FF",
+      "hsl_tt16": {
+        "h": 210.2,
+        "s": 100.0,
+        "l": 32.4
+      },
+      "hsl_sang": {
+        "h": 210.0,
+        "s": 100.0,
+        "l": 63.9
+      },
+      "phu_tren_nen_xam": {
+        "70": "#69A9E7",
+        "75": "#63A8EB",
+        "80": "#5EA7EF"
+      }
+    },
+    "DAT_KHAC_Matnuocbien": {
+      "ten": "Mặt nước ven biển",
+      "nhom": "KHAC",
+      "tt16": "#0052a5",
+      "aci": 152,
+      "sang": "#75BAFF",
+      "hsl_tt16": {
+        "h": 210.2,
+        "s": 100.0,
+        "l": 32.4
+      },
+      "hsl_sang": {
+        "h": 210.0,
+        "s": 100.0,
+        "l": 72.9
+      },
+      "phu_tren_nen_xam": {
+        "70": "#89B9E7",
+        "75": "#86BAEB",
+        "80": "#82BAEF"
+      }
+    },
+    "DAT_HTXH_Truonghoc": {
+      "ten": "Trường THCS, tiểu học, mầm non",
+      "nhom": "HTXH",
+      "tt16": "#7f3f3f",
+      "aci": 15,
+      "sang": "#FC9292",
+      "hsl_tt16": {
+        "h": 0.0,
+        "s": 33.7,
+        "l": 37.3
+      },
+      "hsl_sang": {
+        "h": 0.0,
+        "s": 94.6,
+        "l": 78.0
+      },
+      "phu_tren_nen_xam": {
+        "70": "#E89D9B",
+        "75": "#EB9C9A",
+        "80": "#EE9A98"
+      }
+    },
+    "DAT_NN_Rungdacdung": {
+      "ten": "Rừng đặc dụng",
+      "nhom": "NN",
+      "tt16": "#001c26",
+      "aci": 148,
+      "sang": "#52D1FF",
+      "hsl_tt16": {
+        "h": 195.8,
+        "s": 100.0,
+        "l": 7.5
+      },
+      "hsl_sang": {
+        "h": 196.0,
+        "s": 100.0,
+        "l": 66.1
+      },
+      "phu_tren_nen_xam": {
+        "70": "#71CAE7",
+        "75": "#6CCBEB",
+        "80": "#66CCEF"
+      }
+    },
+    "DAT_NN_Rungphongho": {
+      "ten": "Rừng phòng hộ",
+      "nhom": "NN",
+      "tt16": "#135858",
+      "aci": 129,
+      "sang": "#10F9F9",
+      "hsl_tt16": {
+        "h": 180.0,
+        "s": 64.5,
+        "l": 21.0
+      },
+      "hsl_sang": {
+        "h": 180.0,
+        "s": 95.1,
+        "l": 52.0
+      },
+      "phu_tren_nen_xam": {
+        "70": "#42E6E3",
+        "75": "#3AE9E7",
+        "80": "#32ECEA"
+      }
+    },
+    "DAT_NN_Rungsanxuat": {
+      "ten": "Rừng sản xuất",
+      "nhom": "NN",
+      "tt16": "#264c2f",
+      "aci": 107,
+      "sang": "#15F94B",
+      "hsl_tt16": {
+        "h": 134.2,
+        "s": 33.3,
+        "l": 22.4
+      },
+      "hsl_sang": {
+        "h": 134.2,
+        "s": 95.0,
+        "l": 52.9
+      },
+      "phu_tren_nen_xam": {
+        "70": "#46E669",
+        "75": "#3EE964",
+        "80": "#36EC5F"
+      }
+    }
+  }
+}

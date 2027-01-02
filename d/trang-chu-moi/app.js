@@ -102,7 +102,7 @@ const listings=[
 listings[3].id="cuxa";
 const banners=[
  ["Trước khi đặt cọc, hãy kiểm tra đúng thửa","Mở thửa mẫu để xem 3D, cao độ nền và ảnh thực tế.","parcel/lvs","Xem thửa mẫu"],
- ["Cần luật sư đọc hồ sơ cùng bạn?","Gửi thửa đất và giấy tờ để được tư vấn theo từng trường hợp.","lawyer","Hỏi luật sư"],
+ ["Kiểm tra nhà đất trước khi đặt cọc","Đọc hướng dẫn của ThS. LS Phan Quang Thắng.","bai-viet","Đọc bài viết"],
  ["Đăng nhà đất bằng hình ảnh 3D","Kết hợp mô hình thửa đất với ảnh thật để người mua dễ hình dung.","post","Tạo tin đăng"],
  ["Kho tài liệu quy hoạch miễn phí","Bản đồ, quyết định và bảng giá đất Nhà nước 63 tỉnh.","free","Mở kho tài liệu"]
 ];
@@ -132,7 +132,7 @@ function allListings(){return [...posts,...listings]}
 function parcelLinks(action=""){return '<div class="list">'+samples.map(s=>'<a class="row" href="#/parcel/'+s.id+'"><span><b>'+esc(s.name)+'</b><br><span class="muted">'+esc(s.addr)+(s.to?' · Tờ '+esc(s.to)+', thửa '+esc(s.thua):'')+'</span></span></a>').join("")+'</div>'}
 function listingCard(l){
  return '<article class="card listing">'+(l.img?'<img class="cover" loading="lazy" src="'+esc(l.img)+'" alt="'+esc(l.title)+'">':'<div class="note">'+ic("home2")+' Tin đăng minh họa từ mẫu trang chủ Gnhà</div>')+
- '<span class="tag '+(l.sample?'free':'navy')+'">'+(l.sample?'3D và ảnh thật':l.local?'Bản nháp trên máy':'Nhà đất chính chủ')+'</span><h3 style="margin-top:10px">'+esc(l.title)+'</h3><p class="muted">'+esc(l.place)+'</p><div class="price">'+esc(l.price)+'</div><p>'+esc(l.area)+'</p><div class="specs">'+l.specs.map(x=>'<span class="tag navy">'+esc(x)+'</span>').join("")+'</div>'+link("listing/"+l.id,l.sample?"Xem tin đăng 3D →":"Xem chi tiết →","btn secondary full")+'</article>';
+ '<span class="tag '+(l.sample?'free':'navy')+'">'+(l.sample?'3D và ảnh thật':l.local?'Bản nháp trên máy':'Nhà đất chính chủ')+'</span><h3 style="margin-top:10px">'+esc(l.title)+'</h3><p class="muted">'+esc(l.place)+'</p><div class="price">'+esc(l.price)+'</div><p>'+esc(l.area)+' <small class="sample-label">số mẫu</small></p><div class="specs">'+l.specs.map(x=>'<span class="tag navy">'+esc(x)+'</span>').join("")+'</div>'+link("listing/"+l.id,l.sample?"Xem tin đăng 3D →":"Xem chi tiết →","btn secondary full")+'</article>';
 }
 function regionName(k){return ({lvs:"Trường Sa, TP. Hồ Chí Minh",kb:"Khánh Bình, Cà Mau",hv:"Hàng Vịnh, Cà Mau",ln:"Lộc Ninh, Cà Mau",dl:"Đà Lạt, Lâm Đồng"})[k]||""}
 function mapWidget(){
@@ -224,7 +224,7 @@ function footer(){
  '<div class="actions" style="margin-top:12px">'+[
  ["https://gnha.vn/","gnha.vn"],["https://giaiphaptaichinh.net/","giaiphaptaichinh.net"],["https://gtaichinh.vn/","gtaichinh.vn"],
  ["https://gnha.vn/tin-tuc/gnha-la-gi","Gnhà là gì?"],["https://gnha.vn/tin-tuc","Tin tức BĐS"],["https://gnha.vn/huong-dan","Hướng dẫn"]
- ].map(x=>'<a href="'+x[0]+'" target="_blank" rel="noopener">'+x[1]+'</a>').join("")+'</div>'+contacts+
+ ].map(x=>'<a href="'+x[0]+'" target="_blank" rel="noopener">'+x[1]+'</a>').join("")+'</div>'+contacts+'<p style="margin-top:14px"><a href="./index-v1.html">Xem bản mẫu trước (v1)</a></p>'+
  '<p class="demo" style="color:#e5e8ef">Bản mẫu thử nghiệm Gnhà · Các giao dịch mua gói chỉ là mô phỏng.</p></div></footer>';
 }
 function page(title,body,guide="",cls=""){
@@ -269,14 +269,14 @@ async function loadParcel(id){
 function opened(id,k){return !!(saved.open[id]&&saved.open[id].includes(k))}
 function floodText(p){return ({binh_thuong:"Không ghi nhận cảnh báo",vung_trung_ngap:"Vùng trũng, có nguy cơ ngập",dat_doc:"Địa hình dốc"})[p.flood]||"Chưa có dữ liệu"}
 function statsHTML(p){
- return '<div class="stats">'+[["Tờ / thửa",p.to&&p.thua?esc(p.to)+" / "+esc(p.thua):"Chưa có dữ liệu"],["Diện tích",p.area!=null?num(p.area)+" m²":"Chưa có dữ liệu"],["Cao độ nền",p.elev!=null?num(p.elev)+" m":"Chưa có dữ liệu"],["Ngập ước tính",'<span id="flood-value" style="color:inherit;font-weight:700">'+floodText(p)+'</span>']].map(x=>'<div class="stat"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("")+'</div>';
+ return '<div class="stats">'+[["Tờ / thửa",p.to&&p.thua?esc(p.to)+" / "+esc(p.thua):"Chưa có dữ liệu"],["Diện tích",p.area!=null?num(p.area)+" m²":"Chưa có dữ liệu"],["Cao độ nền",p.elev!=null?num(p.elev)+" m":"Chưa có dữ liệu"],["Ngập ước tính",'<span id="flood-value" style="color:inherit;font-weight:700">'+floodText(p)+'</span>']].map(x=>'<div class="stat"><span>'+x[0]+(x[1]!=="Chưa có dữ liệu"?' <small class="sample-label">số mẫu</small>':'')+'</span><b>'+x[1]+'</b></div>').join("")+'</div>';
 }
 function visualHTML(){
- return '<div class="visual"><div class="tabs" role="tablist" aria-label="Chế độ xem thửa đất">'+[["3d","3D"],["2d","2D"],["photo","Ảnh thật"],["sat","Vệ tinh"]].map(t=>'<button type="button" role="tab" data-action="mode" data-arg="'+t[0]+'" class="'+(mode===t[0]?"active":"")+'">'+t[1]+'</button>').join("")+'</div><div id="view3d"></div><div id="view2d" hidden></div><div id="view-photo" hidden></div><p id="view-status" class="status">Đang mở mô hình 3D của thửa đất…</p><div class="badge-row" style="margin-bottom:0">'+badge+'</div></div>';
+ return '<div class="visual"><div class="tabs" role="tablist" aria-label="Chế độ xem thửa đất">'+[["3d","3D"],["2d","2D"],["photo","Ảnh thật"],["sat","Vệ tinh"]].map(t=>'<button type="button" role="tab" data-action="mode" data-arg="'+t[0]+'" class="'+(mode===t[0]?"active":"")+'">'+t[1]+'</button>').join("")+'</div><div id="view3d"></div><div id="view2d" hidden></div><div id="view-photo" hidden></div><p id="view-status" class="status">Đang mở mô hình 3D của thửa đất…</p><div class="badge-row" style="margin-bottom:0">'+badge+'</div>'+valuationHTML(active)+'</div>';
 }
 function parcelPage(p){
  return page(esc(p.name),'<p class="muted">'+esc(p.addr)+'</p>'+visualHTML()+statsHTML(p)+
- '<div class="toolbar"><span class="tag free">Thông tin trên: miễn phí</span><span class="muted">Cao độ và ngập chỉ để tham khảo.</span></div>'+
+ '<div class="toolbar"><span class="tag free">3D và thông tin thửa: miễn phí</span><span class="muted">Cao độ và ngập chỉ để tham khảo.</span></div>'+
  fold("1. Thông tin bất động sản miễn phí",'<table><tbody><tr><th>Địa chỉ hiện tại</th><td>'+esc(p.addr)+'</td></tr>'+(p.old?'<tr><th>Địa chỉ cũ</th><td>'+esc(p.old)+'</td></tr>':'')+'<tr><th>Tọa độ VN2000</th><td>'+(p.vn?"X: "+num(p.vn[0])+"<br>Y: "+num(p.vn[1])+"<br>Kinh tuyến trục: "+num(p.ktt)+"°":"Chưa có dữ liệu")+'</td></tr><tr><th>Độ lún</th><td>Đang cập nhật</td></tr></tbody></table>'+
  (p.id==="ln"?'<p class="note">Dữ liệu Lộc Ninh hiện là vùng quy hoạch mẫu, chưa phải ranh thửa địa chính.</p>':"")+
  (p.id==="dl"?'<p class="note">Vị trí Đà Lạt chưa có ranh thửa trong bộ dữ liệu mẫu.</p>':"")+
@@ -548,8 +548,8 @@ function accountPage(){
 }
 function allServices(){
  const groups=[
- ["Tra cứu",[["search","Tìm thửa đất"],["map/"+region,"Bản đồ quy hoạch"],["parcel/lvs","Xem thửa mẫu 3D"],["free","Kho tài liệu miễn phí 63 tỉnh"]]],
- ["Hồ sơ và giao dịch",[["sodo","Sổ đỏ Pro"],["bundle","Bộ quyết định, QHPK và bảng giá"],["listings","Tin đăng nhà đất"],["post","Đăng tin 3D"],["packages","Gói tra cứu và Hội viên"]]],
+ ["Tra cứu",[["search","Tìm thửa đất"],["map/"+region,"Bản đồ quy hoạch"],["parcel/lvs","Xem thửa mẫu 3D"],["free","Kho tài liệu miễn phí 63 tỉnh"],["bai-viet","Bài viết: kiểm tra nhà đất trước khi đặt cọc"],["luat-su","Đặt lịch luật sư tư vấn từng thửa"]]],
+ ["Hồ sơ và giao dịch",[["bang-gia","Bảng giá đầy đủ"],["sodo","Sổ đỏ Pro"],["bundle","Bộ quyết định, QHPK và bảng giá"],["listings","Tin đăng nhà đất"],["post","Đăng tin 3D"],["packages","Gói tra cứu và Hội viên"]]],
  ["Pháp lý",[["lawyer","Tư vấn luật sư theo từng thửa"],...services.map((s,i)=>["service/"+i,s[0]])]]
  ];
  modal("Tất cả dịch vụ Gnhà",groups.map((g,i)=>fold(g[0],'<div class="list">'+g[1].map(x=>'<a class="row" href="#/'+x[0]+'">'+x[1]+'</a>').join("")+'</div>',true)).join(""));
@@ -558,12 +558,12 @@ function navigation(){
  const n=route.name;
  $("#header").innerHTML='<div class="wrap bar">'+btn("all","☰","iconbtn").replace("<button ",'<button aria-label="Danh mục" ')+
  '<a class="brand" href="#/home" aria-label="Gnhà – Trang chủ"><img src="img/logo.png" alt="">Gnhà</a><span class="spacer"></span>'+
- '<div class="topnav"><a href="#/map/'+region+'" class="'+(n==="map"?"active":"")+'">Quy hoạch</a><a href="#/search">Tra cứu</a><a href="#/packages">Bảng giá</a><a href="#/post">Đăng tin</a></div>'+
+ '<div class="topnav"><a href="#/map/'+region+'" class="'+(n==="map"?"active":"")+'">Quy hoạch</a><a href="#/search">Tra cứu</a><a href="#/bang-gia">Bảng giá</a><a href="#/bai-viet">Tin tức</a><a href="#/post">Đăng tin</a></div>'+
  link("search",ic("search"),"iconbtn").replace("<a ",'<a aria-label="Tìm kiếm" ')+
  link("account","Tài khoản","btn secondary").replace('class="btn secondary"','class="btn secondary" style="padding:7px 10px"')+
  '</div>';
  let links;
- if(["search","map","parcel"].includes(n))links=[["search","search","Tìm thửa"],["map/"+region,"map","Bản đồ"],["parcel/"+(active?active.id:"lvs"),"cube","Thửa đất"],["packages","layers","Gói tra cứu"],["home","home","Trang chủ"]];
+ if(["search","map","parcel","sodo","bai-viet"].includes(n))links=[["search","search","Tìm thửa"],["map/"+region,"map","Bản đồ"],["parcel/"+(active?active.id:"lvs"),"cube","Thửa đất"],["packages","layers","Gói tra cứu"],["home","home","Trang chủ"]];
  else if(["listings","listing","post"].includes(n))links=[["listings","home2","Tin đăng"],["post","file","Đăng tin"],["sodo","cube","Sổ đỏ Pro"],["packages","layers","Gói Hội viên"],["home","home","Trang chủ"]];
  else if(["lawyer","service"].includes(n))links=[["lawyer","scale","Hỏi luật sư"],["search","search","Tra cứu"],["sodo","file","Sổ đỏ Pro"],["packages","layers","Bảng giá"],["home","home","Trang chủ"]];
  else links=[["home","home","Trang chủ"],["map/"+region,"map","Bản đồ"],["search","search","Tra cứu"],["listings","home2","Nhà đất"],["packages","layers","Gói dịch vụ"]];
@@ -574,12 +574,243 @@ function navigation(){
    return '<a href="#/'+l[0]+'" class="'+(activeNav?"active":"")+'"'+(activeNav?' aria-current="page"':"")+'><span class="ico">'+ic(l[1])+'</span><span>'+l[2]+'</span></a>';
  }).join("");
 }
+
+const sampleTag='<span class="tag navy sample-tag">số mẫu</span>';
+
+function valuationHTML(p){
+ if(!p)return "";
+ let body;
+ if(p.id==="lvs"){
+   body='<div class="valuation-main"><div><span>Giá trị ước tính '+sampleTag+'</span><strong>8.698.318.174 đ</strong></div>'+
+   '<div><span>Theo bảng giá Nhà nước '+sampleTag+'</span><strong>2.584.888.564 đ</strong></div></div>'+
+   '<details class="inner"><summary>Xem cách tính và thuế dự kiến</summary><div class="detail-body">'+
+   table([["Giá trị đất (số mẫu)","8.171.818.174 đ"],["Giá trị xây dựng (số mẫu)","526.500.000 đ"],["Đơn giá đất ở (số mẫu)","khoảng 52,8 triệu đ/m²"],["Thuế TNCN nếu khai 5,5 tỷ (số mẫu)","2% · 110.000.000 đ"],["Lệ phí trước bạ nếu khai 5,5 tỷ (số mẫu)","0,5% · 27.500.000 đ"]])+
+   '</div></details>';
+ }else body='<p>Chưa có dữ liệu định giá của vị trí này trong bản mẫu.</p>';
+ return '<section class="valuation" aria-label="Định giá tự động"><div class="toolbar"><h3 style="margin:0">Định giá tự động</h3>'+sampleTag+'</div>'+body+
+ '<p class="muted" style="margin:8px 0 0">Thông tin minh họa để tham khảo. Không dùng thay chứng thư thẩm định giá.</p></section>';
+}
+
+function cardFeature(t,d,r,l){return '<article class="card product"><h3>'+t+'</h3><p>'+d+'</p>'+link(r,l+" →")+'</article>'}
+function pricingTable(){
+ const rows=[
+ ["Tra cứu từng thửa","Tra cứu lẻ","99.000 đ/lượt","Mở 1 thông tin của 1 thửa",btn("buy","Chọn","btn secondary","le")],
+ ["Tra cứu từng thửa","1 tháng","300.000 đ","10 lượt",btn("buy","Chọn","btn secondary","m1")],
+ ["Tra cứu từng thửa","3 tháng","750.000 đ","36 lượt",btn("buy","Chọn","btn secondary","m3")],
+ ["Tra cứu từng thửa","6 tháng","1.200.000 đ","90 lượt",btn("buy","Chọn","btn secondary","m6")],
+ ["Tra cứu từng thửa","12 tháng","1.500.000 đ","240 lượt",btn("buy","Chọn","btn secondary","m12")],
+ ["Tin đăng 3D","Tin đăng trong gói Hội viên Môi giới","Gồm trong 1.990.000 đ/năm","Trang tin có 3D thửa đất và ảnh thật; liên hệ qua hotline, Zalo hoặc chính chủ",link("tin-3d","Xem tin mẫu")],
+ ["Bộ tài liệu","Bộ 3 quyết định + QHPK + bảng giá","Liên hệ báo giá","Quyết định quy hoạch, quy hoạch phân khu và bảng giá đất theo thửa",link("bundle/lvs","Xem bộ tài liệu")],
+ ["Sổ Đỏ Pro","Hồ sơ từ sổ đỏ","Liên hệ báo giá","Tải sổ một lần để tạo hồ sơ định vị, tọa độ và hình ảnh",link("so-do-pro","Mở Sổ Đỏ Pro")],
+ ["VIP","Hội viên Môi giới 12 tháng","1.990.000 đ/năm","Tin đăng 3D; giảm 20% khi mua gói lượt tra cứu",btn("buy","Chọn","btn secondary","member")],
+ ["VIP","Chuyên gia 1–1","1.000.000 đ","Tư vấn trực tiếp về hồ sơ nhà đất",link("luat-su/lvs","Đặt lịch")],
+ ["VIP","Trọn gói có Luật sư","3.000.000 đ/thửa","Quy hoạch, định giá, giá khai thuế, giá Nhà nước, xây dựng và hạn chế pháp lý",btn("buy","Chọn","btn primary","full")]
+ ];
+ const heads=["Sản phẩm","Gói","Giá","Quyền lợi","Thao tác"];
+ return '<div class="pricing-wrap"><table class="pricing"><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join("")+'</tr></thead><tbody>'+
+ rows.map(r=>'<tr>'+r.map((c,i)=>'<td data-label="'+heads[i]+'">'+c+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+}
+function packagesPageV2(){
+ return page("Bảng giá các gói Gnhà",'<p>Xem 3D, cao độ nền, ngập ước tính và ảnh thật miễn phí trước khi chọn gói.</p>'+pricingTable()+
+ '<p class="note">Mỗi lượt tra cứu mở 1 mục thông tin. Trong bản mẫu, quy hoạch và lộ giới được gộp thành một mục. Hội viên được giảm 20% khi mua gói lượt tra cứu.</p>'+
+ fold("Chọn gói theo nhu cầu",'<div class="grid grid3">'+
+ cardFeature("Mua một căn nhà hoặc một thửa","Xem 3D miễn phí, sau đó chọn tra cứu lẻ hoặc trọn gói có Luật sư.","search","Tìm thửa đất")+
+ cardFeature("Chuẩn bị hồ sơ ngân hàng","Tải sổ đỏ lên Sổ Đỏ Pro để gom thông tin vị trí và hồ sơ tài sản.","so-do-pro","Tải sổ đỏ")+
+ cardFeature("Đăng bán hoặc cho thuê","Tạo tin đăng 3D cùng ảnh thật của nhà đất.","post","Tạo tin đăng 3D")+'</div>',true),"tools");
+}
+
+function listingPageV2(l,p){
+ let b='<div class="toolbar"><span class="tag navy">Chính chủ · '+(l.local?"Bản nháp":"Tin minh họa")+'</span>'+link("listings","← Các tin đăng","link")+'</div>';
+ if(p)b+=visualHTML()+statsHTML(p);
+ else b+='<div class="note">Tin đăng này được lấy từ mẫu trang chủ. Chưa có ranh thửa để dựng 3D trong bản thử.</div>';
+ b+='<div class="card"><span class="muted">Giá rao</span><div class="price" style="margin-top:0">'+esc(l.price)+'</div><p>'+esc(l.place)+'</p>'+
+ table([
+ ["Diện tích (số mẫu)",l.area],
+ ["Tờ / thửa (số mẫu)",p&&p.to?p.to+" / "+p.thua:"Chưa có dữ liệu"],
+ ["Địa chỉ cũ",p&&p.old?p.old:"Chưa có dữ liệu"],
+ ["Đặc điểm (số mẫu)",l.specs.join(" · ")||"Chưa có dữ liệu"]
+ ])+
+ '<h2 style="margin-top:20px">Mô tả nhà đất</h2><p>'+esc(l.desc||(p&&p.id==="lvs"?"Nhà 4 tầng trong hẻm Trường Sa. Anh/chị có thể xoay mô hình 3D và xem ảnh thật của mặt tiền, hẻm và các phòng bên dưới.":"Liên hệ Gnhà để xem thông tin và sắp xếp thời gian xem nhà."))+'</p>'+
+ '<h3>Liên hệ xem nhà</h3><p><span class="tag navy">Chính chủ</span></p>'+contacts+
+ '<div style="margin-top:10px">'+btn("owner","Nhờ liên hệ chính chủ","btn light full",p?p.id:"lvs")+'</div></div>';
+ if(p){
+ b+=fold("Thư viện ảnh thật",p.photos.length?'<div class="photos">'+p.photos.map(x=>'<figure><img loading="lazy" src="'+esc(x[0])+'" alt="'+esc(x[1])+'"><figcaption>'+esc(x[1])+'</figcaption></figure>').join("")+'</div>':'<p>Chưa có ảnh thật của thửa đất này.</p>',true);
+ b+='<div class="unlock"><h3>Kiểm tra pháp lý trước khi đặt cọc</h3><p>Quy hoạch chi tiết, lộ giới và các hạn chế pháp lý của thửa được cung cấp theo gói tra cứu.</p><div class="actions">'+
+ btn("unlock","Mở khóa thông tin thửa đất","btn primary",p.id)+link("luat-su/"+encodeURIComponent(p.id),"Đặt lịch luật sư")+'</div></div>';
+ b+='<div class="grid">'+cardFeature("Sổ Đỏ Pro","Gom thông tin định vị và hồ sơ của thửa đất.","so-do-pro/"+encodeURIComponent(p.id),"Mở Sổ Đỏ Pro")+
+ cardFeature("Đọc trước khi đặt cọc","Những việc cần kiểm tra khi mua nhà đất có thể nằm trong quy hoạch.","bai-viet","Đọc bài của luật sư")+'</div>';
+ }
+ return page(esc(l.title),b,"listing");
+}
+
+function articleCTA(title,text,route,label){
+ return '<aside class="article-cta"><h3>'+title+'</h3><p>'+text+'</p>'+link(route,label,"btn primary")+'</aside>';
+}
+function articlePage(p){
+ return page("Mua nhà đất có thể dính quy hoạch: kiểm tra gì trước khi đặt cọc?", 
+ '<article class="article">'+
+ '<nav class="breadcrumb" aria-label="Đường dẫn"><a href="#/home">Trang chủ</a> → <span>Tin tức</span> → <span>Pháp lý nhà đất</span></nav>'+
+ '<div class="byline"><div class="avatar">LS</div><div><b>ThS. LS Phan Quang Thắng</b><br><span>Thạc sĩ, Luật sư – Chủ tịch HĐQT Gnhà<br>Bài viết mẫu · 03/01/2027</span></div></div>'+
+ '<p class="note">Bài viết mẫu để duyệt bố cục. Luật sư cần rà soát nội dung và hiệu lực văn bản trước khi đăng chính thức.</p>'+
+ '<section class="answer"><h2>Trả lời ngắn</h2><p>Trước khi đặt cọc, Anh/chị nên xác định đúng thửa, đối chiếu sổ với quy hoạch và lộ giới, kiểm tra điều kiện chuyển nhượng, rồi ghi rõ cách xử lý tiền cọc nếu thông tin khác với thỏa thuận.</p></section>'+
+ articleCTA("Kiểm tra thửa bạn định mua","Xem 3D miễn phí. Mở thông tin chuyên sâu từ 99.000 đ cho mỗi lượt.","search","Tra cứu thửa đất · 99.000 đ/lượt")+
+ '<section id="bai-can-cu"><h2>Căn cứ pháp lý</h2><table><thead><tr><th>Văn bản</th><th>Nội dung cần đối chiếu</th></tr></thead><tbody>'+
+ '<tr><td><a href="https://vanban.chinhphu.vn/?pageid=27160&amp;docid=209493" target="_blank" rel="noopener">Luật Đất đai 31/2024/QH15</a></td><td>Điều 45: điều kiện chuyển nhượng quyền sử dụng đất. Điều 220: điều kiện tách thửa đất, hợp thửa đất.</td></tr>'+
+ '<tr><td><a href="https://vanban.chinhphu.vn/?pageid=27160&amp;docid=183188" target="_blank" rel="noopener">Bộ luật Dân sự 91/2015/QH13</a></td><td>Điều 328: đặt cọc và xử lý tài sản đặt cọc.</td></tr>'+
+ '<tr><td>Quyết định quy hoạch và bảng giá đất của địa phương</td><td>Đối chiếu số quyết định, thời điểm áp dụng, ranh quy hoạch và vị trí của đúng thửa đất.</td></tr>'+
+ '</tbody></table></section>'+
+ '<details open><summary>Nội dung bài viết</summary><div class="detail-body"><ol class="toc-list">'+
+ [["bai-3d","Xem thửa trên bản đồ và 3D"],["bai-dieu-kien","Điều kiện chuyển nhượng"],["bai-tinh-huong","Các tình huống thường gặp"],["bai-dat-coc","Ghi gì trong giấy đặt cọc?"],["bai-hoi-dap","Câu hỏi thường gặp"]].map(x=>'<li><button data-action="scroll" data-arg="'+x[0]+'">'+x[1]+'</button></li>').join("")+
+ '</ol></div></details>'+
+ '<section id="bai-3d"><h2>Xác định đúng thửa trước khi đọc quy hoạch</h2><p>Sổ cấp trước khi sắp xếp đơn vị hành chính có thể ghi tên phường, quận cũ. Hãy đối chiếu số tờ, số thửa, diện tích và tọa độ để tránh kiểm tra nhầm thửa. Khung dưới đây dùng thửa minh họa tại Trường Sa.</p>'+
+ visualHTML()+statsHTML(p)+
+ articleCTA("Tải sổ đỏ một lần để lập hồ sơ","Sổ Đỏ Pro gom vị trí, tọa độ VN2000, ảnh vệ tinh và các thông tin cần đối chiếu vào cùng một hồ sơ.","so-do-pro","Gom hồ sơ bằng Sổ Đỏ Pro")+'</section>'+
+ '<section id="bai-dieu-kien"><h2>Điều kiện chuyển nhượng cần kiểm tra</h2><p>Theo Điều 45 Luật Đất đai 2024, người chuyển nhượng cần có Giấy chứng nhận hoặc thuộc trường hợp luật quy định khác; đất không có tranh chấp hoặc tranh chấp đã được giải quyết; quyền sử dụng đất không bị kê biên để bảo đảm thi hành án; đất còn trong thời hạn sử dụng.</p>'+
+ '<p>Có sổ chưa đủ để kết luận thửa đất không bị ảnh hưởng bởi quy hoạch. Anh/chị cần xem thêm quyết định áp dụng cho khu vực, phần diện tích liên quan và quy định xây dựng. Nếu dự định tách thửa, cần đối chiếu Điều 220 và quy định về diện tích, kích thước của địa phương.</p></section>'+
+ '<section id="bai-tinh-huong"><h2>Các tình huống thường gặp</h2><table><thead><tr><th>Tình huống</th><th>Việc nên làm</th></tr></thead><tbody>'+
+ '<tr><td>Tên phường trên sổ khác tên hiện nay</td><td>Đối chiếu địa chỉ cũ và mới, số tờ, số thửa và tọa độ.</td></tr>'+
+ '<tr><td>Một phần thửa nằm trong lộ giới</td><td>Xác định diện tích bị ảnh hưởng và phần còn lại; hỏi cơ quan có thẩm quyền trước khi giao dịch.</td></tr>'+
+ '<tr><td>Diện tích thực tế khác diện tích trên sổ</td><td>Đề nghị đo đạc, kiểm tra mốc giới và thống nhất cách xử lý trước khi đặt cọc.</td></tr>'+
+ '<tr><td>Sổ ghi nhận thế chấp hoặc có dấu hiệu tranh chấp</td><td>Yêu cầu giấy tờ bổ sung và nhờ luật sư xem hồ sơ.</td></tr></tbody></table></section>'+
+ articleCTA("Xem quy hoạch, lộ giới của đúng thửa","Bản đồ tổng quan giúp Anh/chị hình dung khu vực. Báo cáo theo thửa cho biết loại đất, phần ảnh hưởng và căn cứ áp dụng.","parcel/lvs","Mở trang kiểm tra thửa mẫu")+
+ '<section id="bai-dat-coc"><h2>Ghi gì trong giấy đặt cọc?</h2><p>Điều 328 Bộ luật Dân sự 2015 quy định về đặt cọc. Nếu hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại hoặc trừ vào nghĩa vụ trả tiền. Khi một bên từ chối giao kết hoặc thực hiện hợp đồng, việc xử lý tài sản đặt cọc thực hiện theo thỏa thuận và điều luật này.</p>'+
+ '<ul class="steps"><li>Ghi rõ thửa đất, số Giấy chứng nhận, giá chuyển nhượng và thời hạn ký hợp đồng.</li><li>Ghi thỏa thuận nếu phát hiện thửa bị quy hoạch, lộ giới, thế chấp hoặc tranh chấp.</li><li>Giữ chứng từ chuyển tiền và bản giấy đặt cọc có chữ ký của các bên.</li></ul></section>'+
+ '<section class="card" id="bai-san-pham"><h2>Chọn hỗ trợ phù hợp</h2><div class="grid grid3">'+
+ cardFeature("Tra cứu trả phí","Từ 99.000 đ/lượt, hoặc chọn gói nhiều lượt.","bang-gia","Xem bảng giá")+
+ cardFeature("Sổ Đỏ Pro","Tạo hồ sơ định vị từ sổ đỏ. Liên hệ để nhận báo giá.","so-do-pro","Mở Sổ Đỏ Pro")+
+ cardFeature("Luật sư tư vấn pháp lý từng thửa","Chuyên gia 1–1: 1.000.000 đ. Trọn gói có Luật sư: 3.000.000 đ/thửa.","luat-su/lvs","Đặt lịch tư vấn")+'</div></section>'+
+ '<section id="bai-hoi-dap"><h2>Câu hỏi thường gặp</h2>'+
+ fold("Sổ đỏ có cho biết đất không nằm trong quy hoạch không?","<p>Không. Cần đối chiếu thêm quy hoạch và quyết định áp dụng tại thời điểm giao dịch.</p>")+
+ fold("Có thể dùng giá ước tính để quyết định giá mua không?","<p>Giá ước tính chỉ để tham khảo. Anh/chị nên so sánh thêm hiện trạng, giấy tờ và giao dịch tương tự.</p>")+
+ fold("Khi nào nên nhờ luật sư?","<p>Nên hỏi luật sư trước khi đặt cọc nếu phát hiện tranh chấp, thế chấp, chênh lệch diện tích hoặc thông tin quy hoạch chưa rõ.</p>")+'</section>'+
+ '<section><h2>Đọc tiếp</h2><div class="list">'+
+ '<a class="row" href="https://gnha.vn/tin-tuc/du-dien-tich-toi-thieu-da-chac-tach-thua-duoc-chua" target="_blank" rel="noopener">Đủ diện tích tối thiểu đã chắc tách thửa được chưa?</a>'+
+ '<a class="row" href="https://gnha.vn/tin-tuc/hoi-dap-kiem-tra-the-chap-so-do" target="_blank" rel="noopener">Kiểm tra thế chấp sổ đỏ trước khi đặt cọc</a>'+
+ '<a class="row" href="#/bundle/lvs">Đối chiếu bộ 3 quyết định, quy hoạch phân khu và bảng giá</a></div></section>'+
+ '<div class="byline"><div class="avatar">LS</div><div><b>ThS. LS Phan Quang Thắng</b><br>Cùng đội ngũ Luật sư Gnhà và Văn phòng Luật sư Lại Thị Lệ Thanh hỗ trợ kiểm tra pháp lý nhà đất.</div></div>'+
+ '</article>',"","narrow");
+}
+
+function soDoAutoPage(p){
+ return page("Sổ Đỏ Pro",'<p>Tải sổ đỏ một lần. Gnhà tự động gom vị trí, tọa độ và hình ảnh thành một hồ sơ để Anh/chị đối chiếu.</p>'+
+ '<div class="card upload-card"><label for="certificate" class="upload-zone"><span class="pathicon">'+ic("file")+'</span><b>Tải ảnh hoặc PDF sổ đỏ</b><span>Chọn tệp trên điện thoại hoặc máy tính</span></label>'+
+ '<input type="file" id="certificate" accept="image/*,application/pdf" aria-label="Tải ảnh hoặc PDF sổ đỏ">'+
+ '<div class="toolbar"><span class="muted">Tệp chỉ xử lý trên thiết bị trong bản thử.</span>'+btn("sodo-demo","Dùng sổ đỏ mẫu","btn primary")+'</div>'+
+ '<div id="certificate-error" class="error" role="alert"></div></div>'+
+ '<div id="sodo-progress" class="card" hidden aria-live="polite"></div>'+
+ '<div id="sodo-result" hidden><div class="toolbar" style="margin-top:20px"><h2 style="margin:0">Hồ sơ thửa đất</h2>'+sampleTag+'</div>'+
+ '<p class="note">Đây là quy trình minh họa bằng thửa mẫu '+esc(p.name)+'. Bản thử chưa đọc nội dung tệp Anh/chị tải lên.</p>'+
+ visualHTML()+statsHTML(p)+
+ '<div class="card"><h2>Thông tin đã gom</h2>'+table([
+ ["Địa chỉ hiện tại",p.addr],
+ ["Địa chỉ cũ",p.old||"Chưa có dữ liệu"],
+ ["Tọa độ VN2000 (số mẫu)",p.vn?"X "+num(p.vn[0])+" / Y "+num(p.vn[1]):"Chưa có dữ liệu"],
+ ["Kinh tuyến trục (số mẫu)",p.ktt?num(p.ktt)+"°":"Chưa có dữ liệu"],
+ ["Ảnh hiện trạng",p.photos&&p.photos.length?"Đã gắn ảnh thật":"Chưa có dữ liệu"],
+ ["Quyết định quy hoạch, QHPK, bảng giá","Mở theo gói tra cứu hoặc bộ tài liệu"]
+ ])+
+ '<div id="certificate-view"></div>'+
+ '<label class="check" style="margin-top:16px"><input type="checkbox" id="sodo-confirm"> Tôi đã đối chiếu thông tin với sổ đỏ</label>'+
+ '<div class="actions">'+btn("print","In / lưu hồ sơ PDF","btn primary")+link("bundle/"+encodeURIComponent(p.id),"Xem bộ 3 quyết định + QHPK + bảng giá")+link("luat-su/"+encodeURIComponent(p.id),"Nhờ luật sư kiểm tra")+'</div></div></div>'+
+ '<section style="margin-top:20px" class="card"><h3>Dịch vụ lập và kiểm tra hồ sơ Sổ Đỏ Pro</h3><p>Liên hệ Gnhà để nhận báo giá.</p>'+contacts+'</section>',"sodo");
+}
+
+async function runSodo(file,demo=false){
+ const err=$("#certificate-error"),progress=$("#sodo-progress"),result=$("#sodo-result");
+ if(!progress||!result)return;
+ err.textContent="";
+ if(!demo){
+   if(!file)return;
+   if(!(file.type.startsWith("image/")||file.type==="application/pdf")){err.textContent="Tệp chưa đúng định dạng. Vui lòng chọn ảnh hoặc PDF của sổ đỏ.";return;}
+   if(file.size>15*1024*1024){err.textContent="Tệp lớn hơn 15 MB. Vui lòng chọn tệp nhỏ hơn.";return;}
+ }
+ token++;
+ if(k3){try{k3.state.map.remove()}catch{}k3=null}
+ if(lmap){try{lmap.remove()}catch{}lmap=null}
+ const my=token;
+ result.hidden=true;progress.hidden=false;
+ const steps=["Nhận và kiểm tra tệp","Xác định vị trí thửa","Đối chiếu địa chỉ cũ và mới","Dựng 3D và gom hình ảnh","Chuẩn bị định giá tự động","Hoàn thành hồ sơ"];
+ for(let i=0;i<steps.length;i++){
+   if(my!==token)return;
+   progress.innerHTML='<h2>Đang tạo hồ sơ…</h2><ol class="process">'+steps.map((s,j)=>'<li class="'+(j<i?"done":j===i?"running":"")+'"><span>'+(j<i?"✓":j+1)+'</span>'+s+'</li>').join("")+'</ol>';
+   await new Promise(r=>setTimeout(r,250));
+ }
+ if(my!==token)return;
+ progress.innerHTML='<h2 style="margin:0">Đã tạo hồ sơ minh họa</h2>';
+ result.hidden=false;
+ const view=$("#certificate-view");
+ if(demo)view.innerHTML=fold("Ảnh sổ đỏ mẫu",'<img class="doc" src="img/so-mau.jpg" alt="Sổ đỏ mẫu">');
+ else if(file.type.startsWith("image/"))view.innerHTML=fold("Tệp Anh/chị đã tải lên",'<img class="doc" alt="Ảnh sổ đỏ đã tải lên" src="'+URL.createObjectURL(file)+'">');
+ else view.innerHTML='<p class="note" style="margin-top:12px">Đã nhận tệp PDF: '+esc(file.name)+'</p>';
+ mode="3d";photo=0;setMode("3d");mountVisual(active,my);
+ progress.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function bookingPage(p){
+ const today=new Date();const local=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ return page("Luật sư tư vấn pháp lý từng thửa",'<p>Đặt lịch để luật sư xem giấy tờ và giải đáp những vấn đề pháp lý của đúng thửa đất trước khi Anh/chị đặt cọc.</p>'+
+ '<div class="byline"><div class="avatar">LS</div><div><b>ThS. LS Phan Quang Thắng</b><br>Thạc sĩ, Luật sư – Chủ tịch HĐQT<br>Văn phòng Luật sư Lại Thị Lệ Thanh đồng hành cùng Gnhà</div></div>'+
+ visualHTML()+statsHTML(p)+
+ '<div class="card"><h2>Đặt lịch tư vấn</h2><form data-form="booking">'+
+ '<fieldset class="plain"><legend><b>Chọn dịch vụ</b></legend>'+
+ option("booking-service","expert","Chuyên gia 1–1 – 1.000.000 đ","Trao đổi trực tiếp về giấy tờ và rủi ro của thửa đất.",true)+
+ option("booking-service","full","Trọn gói có Luật sư – 3.000.000 đ/thửa","Kiểm tra quy hoạch, định giá, giá khai thuế, giá Nhà nước, xây dựng và hạn chế pháp lý.",false)+
+ '</fieldset>'+parcelsSelect(p)+
+ '<div class="grid2"><label>Họ và tên<input name="customer" autocomplete="name" maxlength="80" required></label>'+
+ '<label>Số điện thoại<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912 345 678" required></label></div>'+
+ '<div class="grid2"><label>Ngày hẹn<input type="date" name="date" min="'+local+'" value="'+local+'" required></label>'+
+ '<label>Giờ mong muốn<select name="time"><option>08:30</option><option>09:30</option><option>10:30</option><option>14:00</option><option>15:00</option><option>16:00</option></select></label></div>'+
+ '<label>Hình thức<select name="method"><option>Trực tiếp tại văn phòng</option><option>Gọi điện thoại</option><option>Gọi video qua Zalo</option></select></label>'+
+ '<label>Vấn đề cần tư vấn<textarea name="message" maxlength="1500" required placeholder="Ví dụ: Tôi chuẩn bị đặt cọc và muốn kiểm tra quy hoạch, lộ giới của thửa đất."></textarea></label>'+
+ '<label>Giấy tờ kèm theo (không bắt buộc)<input type="file" name="attachment" accept="image/*,application/pdf" multiple></label>'+
+ '<label class="check"><input type="checkbox" name="agree" required> Đồng ý lưu lịch hẹn trên thiết bị để thử bản mẫu.</label>'+
+ '<div class="error form-error" role="alert"></div><button class="btn primary full" type="submit">Đặt lịch tư vấn mô phỏng</button></form>'+contacts+'</div>'+
+ fold("Nên chuẩn bị gì trước buổi tư vấn?","<ul class='steps'><li>Giấy chứng nhận quyền sử dụng đất hoặc giấy tờ hiện có.</li><li>Dự thảo giấy đặt cọc hoặc hợp đồng, nếu đã nhận.</li><li>Các câu hỏi về quy hoạch, lộ giới, tranh chấp hoặc thủ tục.</li></ul>",true),"legal","narrow");
+}
+
+packagesPage=packagesPageV2;
+listingPage=listingPageV2;
+sodoPage=soDoAutoPage;
+lawyerPage=bookingPage;
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-action]");if(!b)return;
+ if(b.dataset.action==="sodo-demo")runSodo(null,true);
+ if(b.dataset.action==="scroll"){const t=document.getElementById(b.dataset.arg);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});}
+});
+document.addEventListener("change",e=>{
+ if(e.target.id==="certificate")runSodo(e.target.files[0],false);
+});
+document.addEventListener("submit",async e=>{
+ const f=e.target;if(f.dataset.form!=="booking")return;
+ e.preventDefault();
+ const d=new FormData(f),err=f.querySelector(".form-error");
+ const ph=String(d.get("phone")||"").replace(/[ .-]/g,"");
+ if(!String(d.get("customer")||"").trim()){err.textContent="Vui lòng nhập họ và tên.";return;}
+ if(!/^(0|\+84)\d{9,10}$/.test(ph)){err.textContent="Số điện thoại chưa đúng. Hãy nhập lại số gồm 10 chữ số, ví dụ 0912345678.";return;}
+ const date=String(d.get("date")||"");
+ if(!date||date<f.elements.namedItem("date").min){err.textContent="Vui lòng chọn hôm nay hoặc một ngày sau đó.";return;}
+ const p=await loadParcel(String(d.get("parcel")));
+ const service=packs[String(d.get("booking-service"))];
+ saved.consult.push({kind:"Đặt lịch luật sư",parcel:p.id});persist();
+ modal("Đã ghi nhận lịch hẹn mô phỏng",table([
+ ["Dịch vụ",service.name],
+ ["Giá",money(service.price)],
+ ["Thửa đất",p.name],
+ ["Thời gian",String(d.get("time"))+" · "+date.split("-").reverse().join("/")],
+ ["Hình thức",String(d.get("method"))]
+ ])+'<p class="note">Lịch hẹn chưa được gửi đến Gnhà và chưa thu tiền. Để đặt lịch thực tế, Anh/chị gọi '+phone+'.</p>'+contacts);
+});
+
 async function render(){
  closeModal();cleanup();
  const my=token;
  const raw=location.hash.replace(/^#\/?/,"")||"home";
  const [path,qs]=raw.split("?");
- const [name,...rest]=path.split("/");
+ const parts=path.split("/");
+ const aliases={"bang-gia":"packages","tin-3d":"listing","so-do-pro":"sodo","luat-su":"lawyer"};
+ if(aliases[parts[0]]){parts[0]=aliases[parts[0]];if(parts[0]==="listing"&&!parts[1])parts.push("lvs");}
+ const [name,...rest]=parts;
  route={name,id:decodeURIComponent(rest.join("/")),query:new URLSearchParams(qs||"")};
  active=null;
  try{
@@ -592,9 +823,9 @@ async function render(){
  else if(name==="map"){if(["lvs","kb","hv","ln","dl"].includes(route.id))region=route.id;html=mapPage()}
  else if(name==="parcel"){active=await loadParcel(route.id||"lvs");mode="3d";photo=0;region=active.xa||active.id;html=parcelPage(active);visual=true}
  else if(name==="packages")html=packagesPage();
- else if(name==="sodo"){active=await loadParcel(route.id||"lvs");mode="3d";photo=0;html=sodoPage(active);visual=true}
+ else if(name==="sodo"){active=await loadParcel(route.id||"lvs");mode="3d";photo=0;html=sodoPage(active);visual=false}
  else if(name==="bundle"){active=await loadParcel(route.id||"lvs");html=bundlePage(active)}
- else if(name==="lawyer"){active=await loadParcel(route.id||"lvs");html=lawyerPage(active)}
+ else if(name==="lawyer"){active=await loadParcel(route.id||"lvs");mode="3d";photo=0;html=lawyerPage(active);visual=true}
  else if(name==="post")html=postPage();
  else if(name==="listings")html=page("Nhà đất chính chủ",'<div class="toolbar"><p style="margin:0">Tin mua bán và cho thuê gắn với từng thửa đất.</p>'+link("post","＋ Đăng tin 3D","btn primary")+'</div><div class="grid grid3">'+allListings().map(listingCard).join("")+'</div>',"listing");
  else if(name==="listing"){
@@ -607,10 +838,12 @@ async function render(){
    html=page(esc(s[0]),'<div class="card"><p>'+esc(s[1])+'</p>'+consultForm(s[0],samples[0])+contacts+'</div>',"legal","narrow");
  }
  else if(name==="free")html=page("Bộ giá trị miễn phí",'<div class="freeword">MIỄN PHÍ</div><p>Gnhà cung cấp bản đồ quy hoạch, quyết định phê duyệt và bảng giá đất Nhà nước 63 tỉnh. Có thể tìm theo tên cũ và tên mới sau sáp nhập.</p>'+freeCards()+'<div class="actions" style="margin-top:20px"><a class="btn primary" href="https://gnha.vn/kho-ban-do-quy-hoach" target="_blank" rel="noopener">Vào kho bản đồ 63 tỉnh</a>'+link("map/"+region,"Mở bản đồ Gnhà")+'</div><p class="note">Tài liệu bên trên là mẫu để xem thử. Thông tin chi tiết của từng thửa được cung cấp theo gói tra cứu.</p>',"free");
+ else if(name==="bai-viet"){active=await loadParcel(route.id||"lvs");mode="3d";photo=0;html=articlePage(active);visual=true}
  else if(name==="account")html=accountPage();
  else throw new Error("Không tìm thấy trang");
  if(my!==token)return;
- $("#app").innerHTML=html;navigation();
+ $("#app").innerHTML='<div class="sample-notice"><div class="wrap">Bản mẫu Gnhà v2 · Các thông tin thửa đất, định giá và tin đăng hiển thị là <b>số mẫu</b>. Giá gói dịch vụ là giá Gnhà hiện hành.</div></div>'+html;navigation();
+ const titles={"packages":"bang-gia"};
  document.title=(name==="home"?"Gnhà – Tra cứu pháp lý nhà đất trước khi đặt cọc":($("h1")?.textContent||"Gnhà")+" – Gnhà");
  window.scrollTo({top:0,behavior:"instant"});
  if(name==="search"){searchFields();if(route.query.get("q"))showSearchResults(route.query.get("q"))}
@@ -624,9 +857,6 @@ async function render(){
      const d=await paidData(p);if(my!==token)return;
      $("#bundle-data").innerHTML=fold("Quy hoạch đã mở của thửa",table([["Quyết định",d.qd||"Chưa có dữ liệu"],["Loại đất",(d.parts||[]).map(x=>x.n||"Chưa phân loại").join("; ")||"Chưa có dữ liệu"]]),true);
    }else $("#bundle-data").innerHTML='<div class="unlock"><h3>Thông tin riêng của thửa đang được khóa</h3><p>Mở khóa để xem quy hoạch, lộ giới và quyết định áp dụng.</p>'+btn("unlock","Mở khóa thông tin thửa đất","btn primary full",p.id)+'</div>';
- }
- if(name==="sodo"){
-   $("#certificate").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")){toast("Vui lòng chọn một tệp hình ảnh.");return}$("#certificate-view").innerHTML='<img class="doc" alt="Ảnh sổ đỏ đã chọn" src="'+URL.createObjectURL(f)+'">'});
  }
  if(name==="home"){
    const footerEl=$("#app footer");
