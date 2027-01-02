@@ -318,7 +318,7 @@
   }
   function chonCodec(w, h, fps) {
     var list = ['avc1.640033', 'avc1.640028', 'avc1.4d0033', 'avc1.4d0028', 'avc1.42003e', 'avc1.42001f'];
-    function next(i) { if (i >= list.length) return Promise.resolve(null); var c = { codec: list[i], width: w, height: h, bitrate: Math.round(w * h * fps * 0.18), framerate: fps, avc: { format: 'avc' } };
+    function next(i) { if (i >= list.length) return Promise.resolve(null); var c = { codec: list[i], width: w, height: h, bitrate: Math.round(w * h * fps * 0.09), framerate: fps, avc: { format: 'avc' } };
       return VideoEncoder.isConfigSupported(c).then(function (r) { return r.supported ? c : next(i + 1); }, function () { return next(i + 1); }); }
     return next(0);
   }
