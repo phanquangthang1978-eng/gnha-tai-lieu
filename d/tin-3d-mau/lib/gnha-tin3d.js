@@ -408,7 +408,7 @@
   function mocDuong(B, moKhoa) {
     var v = B.vao, M = []; if (!v) return M;
     if (v.matTien) M.push({ t: 'Mặt tiền ' + (v.tenDuong || 'đường lớn'), p: v.uoc[0], u: 0 });
-    else { if (v.mtTen) M.push({ t: 'Mặt tiền đường ' + v.mtTen, p: v.uoc[0], u: 0.95 }); if (v.cachM >= 5 && v.re) M.push({ t: (v.mtTen ? 'Cách đường lớn ' : 'Cách mặt tiền ') + (v.tenDuong ? v.tenDuong + ' ' : '') + fmt(v.cachM) + ' m', p: v.re, u: 0 }); }
+    else { if (v.mtTen) M.push({ t: (/^đường/i.test(v.mtTen) ? 'Mặt tiền ' : 'Mặt tiền đường ') + v.mtTen, p: v.uoc[0], u: 0.95 }); if (v.cachM >= 5 && v.re) M.push({ t: (v.mtTen ? 'Cách đường lớn ' : 'Cách mặt tiền ') + (v.tenDuong ? v.tenDuong + ' ' : '') + fmt(v.cachM) + ' m', p: v.re, u: 0 }); }
     var laHem = function (hw, ten) { return /^(hẻm|hem|ngõ|ngách|kiệt|kiet)/i.test(ten || '') || (!ten && !/^(trunk|primary|secondary|tertiary)/.test(hw || '')) || /^(service|footway|path|living_street|alley|track)$/.test(hw || ''); };
     var dr = v.doRong; if (dr && dr.nho && !(dr.truoc && Math.abs(dr.truoc - dr.nho.w) < 0.35)) { var dn = (v.doan || []).reduce(function (x, y) { return !x || Math.abs(y.u - dr.nho.u) < Math.abs(x.u - dr.nho.u) ? y : x; }, null); M.push({ t: (dn && !laHem(dn.hw, dn.ten) ? 'Đường nhỏ nhất ≈ ' : 'Hẻm nhỏ nhất ≈ ') + fmt(dr.nho.w, 1) + ' m', p: dr.nho.p, u: dr.nho.u }); }
     var hem = dr && dr.nho ? [] : (v.doan || []).filter(function (d) { return d.rong && d.hang >= 2; }); if (hem.length) { var mn = hem.reduce(function (x, y) { return y.rong < x.rong ? y : x; }); if (!v.truoc || v.truoc.rong !== mn.rong || hem.length > 1) M.push({ t: 'Hẻm nhỏ nhất ' + fmt(mn.rong, 1) + ' m', p: mn.p, u: mn.u }); }
@@ -718,7 +718,7 @@
         return d;
       });
       if (!B) return;
-      var tenVao = B.vao ? (B.vao.matTien ? 'Mặt tiền ' + B.vao.tenDuong : (B.vao.mtTen ? 'Mặt tiền đường ' + B.vao.mtTen + ' · ' : '') + (B.vao.cachM >= 5 ? 'Cách mặt tiền ' + (B.vao.tenDuong || 'đường chính') + ' ≈ ' + fmt(B.vao.cachM) + ' m' : 'Gần ' + (B.vao.tenDuong || 'đường chính'))) : 'Chưa tính được';
+      var tenVao = B.vao ? (B.vao.matTien ? 'Mặt tiền ' + B.vao.tenDuong : (B.vao.mtTen ? (/^đường/i.test(B.vao.mtTen) ? 'Mặt tiền ' : 'Mặt tiền đường ') + B.vao.mtTen + ' · ' : '') + (B.vao.cachM >= 5 ? 'Cách mặt tiền ' + (B.vao.tenDuong || 'đường chính') + ' ≈ ' + fmt(B.vao.cachM) + ' m' : 'Gần ' + (B.vao.tenDuong || 'đường chính'))) : 'Chưa tính được';
       addCard('3d', '🧭', 'Khối 3D & đường vào', tenVao, function () {
         var d = el('div');
         d.innerHTML = '<button class="gk3-btn" data-a="xoay">⟳ Xoay 360°</button><button class="gk3-btn n" data-a="dv">🚩 Bay theo đường vào</button><button class="gk3-btn g" data-a="gps">📍 Tôi đang ở thửa</button><div class="gk3-note" data-gps></div>' +
