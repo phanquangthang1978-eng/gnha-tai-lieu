@@ -1,99 +1,51 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tin 3D mẫu · Thửa 508 Bình An · Gnhà</title><meta name="robots" content="noindex">
-<meta property="og:image" content="video/bia.jpg">
+<title>Tin 3D · Gnhà</title><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="../so-do-pro-gnha/lib/proj4.js"></script>
 <script src="../so-do-pro-gnha/lib/api/sodo-api.js"></script>
-<script src="gnha-khoi-3d.js?v=2"></script>
-<script>
-window.GK3_508 = {
-  base: '', thua: 'data/thua508.geojson', duongVao: 'data/duong_vao.geojson', duongOsm: 'data/duong_osm.geojson',
-  poiApi: 'https://api.gnha.vn/poi?lat=10.78674&lon=106.72789&r=800&limit=100', poiTinh: 'data/poi508.json',
-  tieuDe: 'Thửa 508 · Tờ 27 · 155,71 m²', phuDe: 'Hẻm 18 Đường Số 35, P. An Khánh, TP.HCM', nhanThua: 'Thửa 508',
-  video: 'video/tin3d-508-binhan.mp4',
-  linkKiemTra: '../so-do-pro-gnha/cong-cu.html?motnut=binhan508',
-  thuaVN2000: { kt: 105.75, mui: 3, toa_do: [{x:1193049.06,y:606746.39},{x:1193044.50,y:606741.16},{x:1193040.23,y:606740.76},{x:1193030.48,y:606749.36},{x:1193037.02,y:606756.93}] },
-  info: {
-    caoDo1: '≈ 6 m · tham khảo (SRTM 30 m)',
-    caoDoHtml: '<table><tr><td>Cao độ tại thửa</td><td>≈ 6 m</td></tr><tr><td>Quanh thửa 300 m</td><td>0 – 6 m</td></tr><tr><td>Nguồn</td><td>SRTM GL1 30 m (USGS)</td></tr></table><p class="gk3-note">Số đo từ vệ tinh là cao độ bề mặt, có thể lẫn mái nhà, cây. Cần đo thực địa trước khi xây dựng.</p>',
-    ngap1: 'Điểm ngập triều gần nhất cách ≈ 1,15 km',
-    ngapHtml: '<table><tr><td>Đỉnh triều Phú An (06/11/2025)</td><td>1,78 m</td></tr><tr><td>Cao độ nền (tham khảo)</td><td>≈ 6 m</td></tr><tr><td>Điểm ngập triều gần nhất</td><td>≈ 1,15 km</td></tr></table><p class="gk3-note">Điểm gần nhất: Đường Mai Chí Thọ, trước chung cư New City (danh sách điểm ngập triều TP.HCM). Ước tính tham khảo, không thay khảo sát thực địa.</p>'
-  }
-};
-</script>
-
+<script src="lib/mp4-muxer.min.js"></script>
+<script src="lib/gnha-tin3d.js?v=2"></script>
 <style>
 :root{--cam:#F37021;--navy:#14213D;--kem:#FFF7EF;--xam:#64748b}
 *{box-sizing:border-box}html,body{margin:0;background:#fff;color:var(--navy);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding-bottom:84px}
-.mau{background:#FEF3C7;color:#92400E;font-size:16px;text-align:center;padding:6px 10px}
-#k{height:min(74svh,620px);padding:8px}
-.sec{padding:12px 14px}
-.gia{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.gia b{font-size:26px;color:var(--cam)}.gia span{font-size:16px;color:var(--xam)}
+.wrap{max-width:760px;margin:0 auto;padding-bottom:84px}.mau{background:#FEF3C7;color:#92400E;text-align:center;padding:6px 10px}
+#k{height:min(76svh,640px);padding:8px}.sec{padding:10px 14px}
+.gia{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.gia b{font-size:24px;color:var(--cam)}.gia span{color:var(--xam)}
 h1{font-size:20px;margin:4px 0 0;line-height:1.3}
-.tom{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;background:var(--kem);border-radius:14px;padding:10px}
-.tom div{font-size:16px}.tom div b{display:block;font-size:17px}
+.tom{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;background:var(--kem);border-radius:14px;padding:10px}.tom b{display:block;font-size:17px}
 .card{border-radius:14px;box-shadow:0 1px 5px rgba(20,33,61,.15);margin:10px 0;overflow:hidden;border-top:4px solid var(--cam)}
 .card>h3{margin:0;padding:12px 14px;font-size:17px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
-.card>h3 small{font-weight:400;color:var(--xam);font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card>h3 .ar{margin-left:auto;color:#94a3b8}.card>.bd{display:none;padding:0 14px 14px}.card.mo>.bd{display:block}
-.card.khoa{border-top-color:var(--navy)}
-.card table{width:100%;border-collapse:collapse}.card td{padding:6px 2px;border-bottom:1px solid #f1f5f9}.card td:last-child{text-align:right;font-weight:700}
-.gtri{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 6px;scrollbar-width:none}
-.gtri button{scroll-snap-align:start;flex:0 0 auto;min-height:48px;border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:6px 14px;font:700 16px system-ui;color:var(--navy);cursor:pointer}
+.card>h3 small{font-weight:400;color:var(--xam);font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card>h3 .ar{margin-left:auto;color:#94a3b8}
+.card>.bd{display:none;padding:0 14px 14px}.card.mo>.bd{display:block}.card.khoa{border-top-color:var(--navy)}
+.card td{padding:6px 2px;border-bottom:1px solid #f1f5f9}.card td:last-child{text-align:right;font-weight:700}.card table{width:100%;border-collapse:collapse}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--cam);color:#fff;font:700 16px system-ui;text-decoration:none;cursor:pointer}.btn.n{background:var(--navy)}
-.badge{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:2px 10px;font-size:16px;font-weight:700}
-.mg{display:flex;gap:12px;align-items:center}.mg .av{width:56px;height:56px;border-radius:50%;background:var(--kem);display:flex;align-items:center;justify-content:center;font-size:26px;flex:0 0 auto}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.12)}
-.bar a{flex:1;min-height:52px;font-size:17px}
-.note{color:var(--xam);font-size:16px}
-@media (min-width:900px){#k{height:min(78vh,640px)}}
+.badge{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:2px 10px;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.12)}.bar a{flex:1;min-height:52px;font-size:17px}
+.note{color:var(--xam)}
 </style></head><body><div class="wrap">
-<div class="mau">Tin mẫu để duyệt · giá, môi giới là số liệu mẫu</div>
+<div class="mau">Tin 3D tự dựng · giá và người đăng do môi giới/chủ nhà nhập</div>
 <div id="k"></div>
-
-<div class="sec">
-  <div class="gia"><b>16,5 tỷ</b><span>giá mẫu · ≈ 106 triệu/m²</span></div>
-  <h1>Bán đất thổ cư 155,71 m² có sổ · hẻm Đường Số 35, P. An Khánh (Thủ Thiêm), TP.HCM</h1>
-</div>
-
+<div class="sec"><div class="gia"><b id="gia">Giá: chưa nhập</b><span id="giam2"></span></div><h1 id="td">Chạm vào một thửa trên bản đồ để dựng tin 3D</h1></div>
+<div class="sec" style="padding-top:0"><div class="tom"><div>Diện tích<b id="dt">—</b></div><div>Tờ / thửa<b id="tt">—</b></div><div>Khu vực<b id="kv">—</b></div><div>Pháp lý<b>🔒 Gnhà kiểm tra</b></div></div></div>
 <div class="sec" style="padding-top:0">
-  <div class="tom">
-    <div>Diện tích<b>155,71 m²</b></div><div>Tờ / thửa<b>27 / 508</b></div>
-    <div>Giá đất nhà nước<b>88,6 tr/m²</b></div><div>Pháp lý<b>Có sổ · 🔒 kiểm tra</b></div>
-  </div>
-</div>
-
-<div class="sec" style="padding-top:0">
-  <div class="card" data-c><h3>📋 Chi tiết <small>Vị trí, hướng vào, giá nhà nước</small><span class="ar">▼</span></h3><div class="bd"><table>
-    <tr><td>Địa chỉ</td><td>18/2 Đường Số 35, P. An Khánh</td></tr>
-    <tr><td>Đường vào</td><td>Từ Đường Số 35 vào hẻm ≈ 44 m</td></tr>
-    <tr><td>Giá đất ở nhà nước (VT1 Đường Số 35)</td><td>88.600.000 đ/m²</td></tr>
-    <tr><td>Theo bảng giá nhà nước × diện tích</td><td>≈ 13,80 tỷ</td></tr>
-    <tr><td>Hệ tọa độ</td><td>VN2000, KTT 105°45'</td></tr></table>
-    <p class="note">Giá nhà nước theo Nghị quyết 87/2025/NQ-HĐND TP.HCM. Giá rao 16,5 tỷ là giá mẫu.</p></div></div>
-
-  <div class="card" data-c><h3>🎁 Miễn phí trong tin <small>3D · ngập · cao độ · tiện ích · vệ tinh</small><span class="ar">▼</span></h3><div class="bd">
-    <div class="gtri"><button data-go="3d">🧭 3D</button><button data-go="ngap">🌊 Ngập</button><button data-go="cao">⛰ Cao độ nền</button><button data-go="lun">↧ Độ lún</button><button data-go="ti">🏫 Tiện ích</button><button data-go="vt">🛰 Vệ tinh</button></div>
-    <p class="note">Chạm để mở thẻ tương ứng trong khung 3D phía trên.</p></div></div>
-
-  <div class="card khoa" data-c><h3>🔒 Pháp lý & quy hoạch <small>Đã khoá · Gnhà kiểm tra</small><span class="ar">▼</span></h3><div class="bd">
-    <p><span class="badge">Chuẩn TT16/2025 Bộ Xây dựng</span></p>
-    <p>Số quyết định quy hoạch, loại đất quy hoạch, lộ giới và tình trạng pháp lý của thửa chỉ được máy chủ Gnhà trả về khi bạn yêu cầu kiểm tra. Gnhà là đơn vị pháp lý nhà đất.</p>
-    <a class="btn n" href="../so-do-pro-gnha/cong-cu.html?motnut=binhan508" target="_blank" rel="noopener">🔒 Kiểm tra pháp lý</a></div></div>
-
-  <div class="card" data-c><h3>👤 Người đăng <small>Môi giới mẫu · xem trang</small><span class="ar">▼</span></h3><div class="bd">
-    <div class="mg"><div class="av">👤</div><div><b>Môi giới mẫu</b><br><span class="note">Thành viên Gnhà · số liệu mẫu</span></div></div>
-    <p><a class="btn" href="#trang-moi-gioi-mau">Xem trang môi giới</a></p></div></div>
-</div>
-</div>
+ <div class="card" data-c><h3>🎁 Miễn phí trong tin <small>3D · ngập · cao độ · lún · tiện ích · vệ tinh</small><span class="ar">▼</span></h3><div class="bd"><p class="note">Các thẻ ngay dưới khung 3D: chạm để mở, vuốt xuống để thu gọn. Vệ tinh và các lớp bản đồ ở nút «Nền» góc dưới trái.</p></div></div>
+ <div class="card khoa" data-c><h3>🔒 Pháp lý & quy hoạch <small>Đã khoá · Gnhà kiểm tra</small><span class="ar">▼</span></h3><div class="bd"><p><span class="badge">Chuẩn TT16/2025 Bộ Xây dựng</span></p><p>Quyết định quy hoạch, loại đất, lộ giới và pháp lý chỉ được máy chủ Gnhà trả về khi yêu cầu kiểm tra (không gửi sẵn về trang). Gnhà là đơn vị pháp lý nhà đất.</p><a class="btn n" href="../so-do-pro-gnha/cong-cu.html" target="_blank" rel="noopener">🔒 Kiểm tra pháp lý</a></div></div>
+ <div class="card" data-c><h3>👤 Người đăng <small>Thẻ môi giới · xem trang</small><span class="ar">▼</span></h3><div class="bd"><p class="note">Môi giới đăng tin sẽ hiện ở đây kèm link trang riêng.</p></div></div>
+</div></div>
 <div class="bar"><a class="btn" href="tel:1900588857">📞 1900 58 88 57</a><a class="btn n" href="https://zalo.me/4433141900103138309" target="_blank" rel="noopener">💬 Zalo</a></div>
 <script>
-var o=Object.assign({},GK3_508,{moVideo:true}); window.GK3=GnhaKhoi3D.mount(document.getElementById('k'),o);
+var q=new URLSearchParams(location.search);
+function nf(n,d){return Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d||0})}
+var K=window.K3=GnhaTin3D.mount(document.getElementById('k'),{center:[106.7009,10.7769],zoom:15,onThua:function(B){var t=B.thua;
+ document.getElementById('td').textContent='Đất '+(t.dien_tich?nf(t.dien_tich,1)+' m² ':'')+'· '+[t.xa,t.tinh].filter(Boolean).join(', ')+(B.vao&&B.vao.tenDuong?' · gần '+B.vao.tenDuong:'');
+ document.getElementById('dt').textContent=t.dien_tich?nf(t.dien_tich,2)+' m²':'—';document.getElementById('tt').textContent=(t.so_to||'—')+' / '+(t.so_thua||'—');document.getElementById('kv').textContent=t.xa||'—';
+ var g=+q.get('gia');if(g){document.getElementById('gia').textContent=nf(g/1e9,2)+' tỷ';if(t.dien_tich)document.getElementById('giam2').textContent='≈ '+nf(g/t.dien_tich/1e6,1)+' triệu/m²';}
+ history.replaceState(null,'','?lat='+B.c[1].toFixed(6)+'&lon='+B.c[0].toFixed(6)+(g?'&gia='+g:''));}});
+K.ready.then(function(){
+ if(q.get('lat')&&q.get('lon')) K.chamThua(+q.get('lon'),+q.get('lat'));
+ else if(q.get('to')&&q.get('thua')) GnhaTin3D.TimThua.soTo({to:q.get('to'),thua:q.get('thua'),ten_xa:q.get('xa')||'',ma_xa:q.get('ma_xa')||'',ma_tinh:q.get('tinh')||''}).then(K.dung);
+ else GnhaTin3D.TimThua.vn2000([{x:'1193049.06',y:'606746.39'},{x:'1193044.50',y:'606741.16'},{x:'1193040.23',y:'606740.76'},{x:'1193030.48',y:'606749.36'},{x:'1193037.02',y:'606756.93'}],105.75,'79').then(K.dung);
+});
 document.querySelectorAll('[data-c]>h3').forEach(function(h){h.onclick=function(){var c=h.parentNode;c.classList.toggle('mo');h.querySelector('.ar').textContent=c.classList.contains('mo')?'▲':'▼';};});
-document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){var k=b.dataset.go;document.getElementById('k').scrollIntoView({behavior:'smooth'});
- var v=document.querySelector('.gk3-video.mo button'); if(v) v.click();
- if(k==='vt'){var t=document.querySelector('.gk3-ib[data-tip^="Vệ tinh"]'); if(t) t.click(); return;}
- var c=document.querySelector('.gk3-card[data-k="'+k+'"]'); if(c){c.dispatchEvent(new PointerEvent('pointerdown',{clientY:0}));c.dispatchEvent(new PointerEvent('pointerup',{clientY:0}));}};});
 </script></body></html>
