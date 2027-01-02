@@ -753,7 +753,7 @@
     function themAnh(files) {
       return Promise.all(files.map(function (f) { var p = S.gps && W.GnhaSodoAPI ? W.GnhaSodoAPI.dongDauAnh(f, S.gps) : Promise.resolve(URL.createObjectURL(f)); return p.then(function (u) { return loadImg(u).then(function (im) { if (/^anh-thu/i.test(f.name || '')) im.__thu = true; S.anh.push(im); S.anhUrl.push(u); }); }); })).then(function () { veCards(); veGal(); S.map.triggerRepaint(); if (o.onAnh) o.onAnh(S.anh); });
     }
-    function taoVideo(tl, cao, tt) { if (typeof cao === 'function') { tt = cao; cao = 720; } if (!S.B) return Promise.reject(new Error('Chưa chọn thửa')); return quayVideo(S.B, { ti_le: tl, cao: cao || 720, anh: S.hien.anh === false ? [] : S.anh, hien: S.hien, tienTrinh: tt }).then(function (r) { S.video = r; return r; }); }
+    function taoVideo(tl, cao, tt) { dung3(); if (typeof cao === 'function') { tt = cao; cao = 720; } if (!S.B) return Promise.reject(new Error('Chưa chọn thửa')); return quayVideo(S.B, { ti_le: tl, cao: cao || 720, anh: S.hien.anh === false ? [] : S.anh, hien: S.hien, tienTrinh: tt }).then(function (r) { S.video = r; return r; }); }
     function showVideo(u) { vbox.innerHTML = '<video src="' + u + '" autoplay muted playsinline controls loop></video><button class="gk3-btn n" type="button">Xem 3D tương tác</button>'; vbox.classList.add('mo'); vbox.querySelector('button').onclick = function () { vbox.classList.remove('mo'); vbox.innerHTML = ''; }; }
     return { ready: ready, dung: dung, chamThua: chamThua, themAnh: themAnh, taoVideo: taoVideo, showVideo: showVideo, state: S };
   }
