@@ -38,13 +38,13 @@ h1{font-size:20px;margin:4px 0 0;line-height:1.3}
 var q=new URLSearchParams(location.search);
 function nf(n,d){return Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d||0})}
 var K=window.K3=GnhaTin3D.mount(document.getElementById('k'),{center:[106.7009,10.7769],zoom:15,onThua:function(B){var t=B.thua;
- document.getElementById('td').textContent='Đất '+(t.dien_tich?nf(t.dien_tich,1)+' m² ':'')+'· '+[t.xa,t.tinh].filter(Boolean).join(', ')+(B.vao&&B.vao.tenDuong?' · gần '+B.vao.tenDuong:'');
+ document.getElementById('td').textContent='Đất '+(t.dien_tich?nf(t.dien_tich,1)+' m² ':'')+'· '+[t.xa,t.tinh].filter(Boolean).join(', ')+(B.vao&&B.vao.tenDuong?' · gần '+B.vao.tenDuong:'')+(q.get('gan')==='1'?' · ⚠ Vị trí gần đúng theo địa chỉ, chưa xác định thửa':'');
  document.getElementById('dt').textContent=t.dien_tich?nf(t.dien_tich,2)+' m²':'—';document.getElementById('tt').textContent=(t.so_to||'—')+' / '+(t.so_thua||'—');document.getElementById('kv').textContent=t.xa||'—';
  var g=+q.get('gia');if(g){document.getElementById('gia').textContent=nf(g/1e9,2)+' tỷ';if(t.dien_tich)document.getElementById('giam2').textContent='≈ '+nf(g/t.dien_tich/1e6,1)+' triệu/m²';}
- history.replaceState(null,'','?lat='+B.c[1].toFixed(6)+'&lon='+B.c[0].toFixed(6)+(g?'&gia='+g:''));}});
+ history.replaceState(null,'','?lat='+B.c[1].toFixed(6)+'&lon='+B.c[0].toFixed(6)+(g?'&gia='+g:'')+(q.get('gan')==='1'?'&gan=1':''));}});
 K.ready.then(function(){
  if(q.get('lat')&&q.get('lon')) K.chamThua(+q.get('lon'),+q.get('lat'));
- else if(q.get('to')&&q.get('thua')) GnhaTin3D.TimThua.soTo({to:q.get('to'),thua:q.get('thua'),ten_xa:q.get('xa')||'',ma_xa:q.get('ma_xa')||'',ma_tinh:q.get('tinh')||''}).then(K.dung);
+ else if(q.get('to')&&q.get('thua')) GnhaTin3D.TimThua.soTo({to:q.get('to'),thua:q.get('thua'),ten_xa:q.get('xa')||'',ma_xa:q.get('ma_xa')||'',ma_tinh:q.get('tinh')||'',xa_cu:q.get('xa_cu')||'',dien_tich:+q.get('dt')||0}).then(K.dung,function(e){document.getElementById('td').textContent=e.message;});
  else GnhaTin3D.TimThua.vn2000([{x:'1193049.06',y:'606746.39'},{x:'1193044.50',y:'606741.16'},{x:'1193040.23',y:'606740.76'},{x:'1193030.48',y:'606749.36'},{x:'1193037.02',y:'606756.93'}],105.75,'79').then(K.dung);
 });
 document.querySelectorAll('[data-c]>h3').forEach(function(h){h.onclick=function(){var c=h.parentNode;c.classList.toggle('mo');h.querySelector('.ar').textContent=c.classList.contains('mo')?'▲':'▼';};});
