@@ -363,13 +363,13 @@
     if (v.matTien) M.push({ t: 'Mặt tiền ' + (v.tenDuong || 'đường lớn'), p: v.uoc[0], u: 0 });
     else if (v.cachM >= 5 && v.re) M.push({ t: 'Cách mặt tiền ' + (v.tenDuong ? v.tenDuong + ' ' : '') + fmt(v.cachM) + ' m', p: v.re, u: 0 });
     var hem = (v.doan || []).filter(function (d) { return d.rong && d.hang >= 2; }); if (hem.length) { var mn = hem.reduce(function (x, y) { return y.rong < x.rong ? y : x; }); if (!v.truoc || v.truoc.rong !== mn.rong || hem.length > 1) M.push({ t: 'Hẻm nhỏ nhất ' + fmt(mn.rong, 1) + ' m', p: mn.p, u: mn.u }); }
-    if (B.loGioi && moKhoa) M.push({ t: 'Lộ giới ' + fmt(B.loGioi, 1) + ' m', p: v.uoc[0], u: 0.9 }); else M.push({ t: 'Lộ giới 🔒', p: v.uoc[0], u: 0.9, khoa: true });
+    if (B.loGioi && moKhoa) M.push({ t: 'Lộ giới ' + fmt(B.loGioi, 1) + ' m', p: v.uoc[0], u: 0.9 }); else M.push({ t: 'Lộ giới 🔒', p: (v.duong && v.duong.length > 1 && lineLen(v.duong) > 25) ? along(v.duong, Math.max(0.5, 1 - 18 / lineLen(v.duong))).p : v.uoc[0], u: 0.85, khoa: true });
     if (v.truoc && v.truoc.rong) M.push({ t: (v.matTien ? 'Đường trước nhà ' : 'Hẻm trước nhà hiện hữu ') + fmt(v.truoc.rong, 1) + ' m', p: v.uoc[0], u: 1 });
     return M;
   }
   function veMoc(ctx, map, B, tien, pr, rects) {
     var M = B.moc || []; if (!M.length) return; var cho = {};
-    M.forEach(function (m) { if (tien < m.u - 1e-6) return; var s = map.project(m.p), x = s.x * pr, y = s.y * pr, key = Math.round(x / 40) + ',' + Math.round(y / 40), k = cho[key] = (cho[key] || 0) + 1;
+    M.forEach(function (m) { if (tien < m.u - 1e-6) return; var s = map.project(m.p), x = s.x * pr, y = s.y * pr; if (x < 0 || y < 0 || x > ctx.canvas.width || y > ctx.canvas.height) return; var key = Math.round(x / 40) + ',' + Math.round(y / 40), k = cho[key] = (cho[key] || 0) + 1;
       var fs = 16 * pr; ctx.save(); ctx.font = '700 ' + fs + 'px system-ui,sans-serif'; var tw = ctx.measureText(m.t).width, w = tw + fs * 1.2, h = fs * 1.9, bx = x - w / 2, by = y - 18 * pr - k * (h + 6 * pr);
       var cw = ctx.canvas.width, chh = ctx.canvas.height; bx = Math.max(6 * pr, Math.min(cw - w - 6 * pr, bx)); by = Math.max(6 * pr, Math.min(chh - h - 6 * pr, by));
       ctx.strokeStyle = m.khoa ? '#64748B' : NAVY; ctx.lineWidth = 2 * pr; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(bx + w / 2, by + h); ctx.stroke(); ctx.fillStyle = m.khoa ? '#64748B' : NAVY; ctx.beginPath(); ctx.arc(x, y, 4.5 * pr, 0, 7); ctx.fill();
