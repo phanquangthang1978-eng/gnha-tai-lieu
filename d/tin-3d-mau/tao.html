@@ -5,7 +5,7 @@
 <script src="../so-do-pro-gnha/lib/proj4.js"></script>
 <script src="../so-do-pro-gnha/lib/api/sodo-api.js"></script>
 <script src="lib/mp4-muxer.min.js"></script>
-<script src="lib/gnha-tin3d.js?v=5"></script>
+<script src="lib/gnha-tin3d.js?v=6"></script>
 <style>html,body{margin:0;height:100%;background:#FFF7EF}#k{height:100svh;padding:0}</style></head>
 <body><div id="k"></div><script>
 var q=new URLSearchParams(location.search);
@@ -15,4 +15,8 @@ K.ready.then(function(){
   else if(q.get('to')&&q.get('thua')) GnhaTin3D.TimThua.soTo({to:q.get('to'),thua:q.get('thua'),ten_xa:q.get('xa')||'',ma_xa:q.get('ma_xa')||'',ma_tinh:q.get('tinh')||''}).then(K.dung,function(e){alert(e.message)});
   else if(q.get('vn')) GnhaTin3D.TimThua.vn2000(q.get('vn').split(';').map(function(s){var a=s.split(',');return{x:a[0],y:a[1]};}),q.get('kt')?+q.get('kt'):null).then(K.dung);
 });
+</script><script>
+(function(){var q=new URLSearchParams(location.search);if(q.get('anhthu')!=='1')return;
+ var iv=setInterval(function(){if(!(window.__gk3&&__gk3.B))return;clearInterval(iv);
+  Promise.all([1,2,3].map(function(i){return fetch('anh-thu/anh-thu-'+i+'.jpg').then(function(r){return r.blob()}).then(function(b){return new File([b],'anh-thu-'+i+'.jpg',{type:'image/jpeg'})})})).then(function(fs){K3.themAnh(fs)});},500);})();
 </script></body></html>
