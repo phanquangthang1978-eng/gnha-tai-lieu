@@ -182,7 +182,7 @@
     var B = { thua: thua, ring: ring, c: c, feature: { type: 'Feature', geometry: thua.geometry, properties: {} } };
     return Promise.all([duongOSM(c).catch(function () { return duongTuNgoi(map, c).then(function (w) { if (w) B.nguonDuong = 'ngoi'; return w; }); }), tienIch(c), caoDo(c)]).then(function (R) {
       B.ways = R[0]; B.poi = R[1]; B.cao = R[2];
-      B.vao = R[0] ? tinhDuongVao(R[0], ring) : null; B.moc = mocDuong(B, false);
+      B.vao = R[0] ? tinhDuongVao(R[0], ring) : null; B.moc = mocDuong(B, false); (function () { var xs = ring.map(function (q) { return q[0]; }), ys = ring.map(function (q) { return q[1]; }), dg = dM([Math.min.apply(0, xs), Math.min.apply(0, ys)], [Math.max.apply(0, xs), Math.max.apply(0, ys)]); B.dz = Math.max(-5, Math.min(0.4, -Math.log2(Math.max(dg, 8) / 26))); CAO_KHOI_B(B, dg); })();
       B.poi && B.poi.forEach(function (p) { p.d = dM([p.lon, p.lat], c); }); B.poi && B.poi.sort(function (a, b) { return a.d - b.d; });
       return ngap(c, thua.ma_tinh, B.cao).then(function (n) { B.ngap = n; return B; });
     });
@@ -255,7 +255,7 @@
     map.addLayer({ id: 'gk3-thua-sang', type: 'line', source: 'thua', paint: { 'line-color': '#FFB36B', 'line-width': 14, 'line-blur': 8, 'line-opacity': 0.9 } });
     map.addLayer({ id: 'gk3-thua-cham', type: 'circle', source: 'tam', maxzoom: 16.5, paint: { 'circle-radius': 14, 'circle-color': CAM, 'circle-opacity': 0.85, 'circle-stroke-color': '#fff', 'circle-stroke-width': 3, 'circle-blur': 0.1 } });
     if (!map.__nhip) map.__nhip = setInterval(function () { try { if (W.__gk3Quay && !map.__quay) return; if (!map.style || !map.getLayer('gk3-thua-sang')) return; } catch (e) { clearInterval(map.__nhip); return; } var t = (performance.now() % 1600) / 1600, k = 0.5 + 0.5 * Math.sin(t * 2 * Math.PI); map.setPaintProperty('gk3-thua-sang', 'line-width', 10 + 10 * k); map.setPaintProperty('gk3-thua-sang', 'line-opacity', 0.55 + 0.4 * k); map.setPaintProperty('gk3-thua-cham', 'circle-radius', 12 + 6 * k); }, 90);
-    map.addLayer({ id: 'gk3-thua-3d', type: 'fill-extrusion', source: 'thua', paint: { 'fill-extrusion-color': CAM, 'fill-extrusion-height': 9, 'fill-extrusion-opacity': 0.88 } });
+    map.addLayer({ id: 'gk3-thua-3d', type: 'fill-extrusion', source: 'thua', paint: { 'fill-extrusion-color': CAM, 'fill-extrusion-height': B.caoKhoi || 9, 'fill-extrusion-opacity': 0.88 } });
     map.addLayer({ id: 'gk3-thua-vien', type: 'line', source: 'thua', paint: { 'line-color': '#FFFFFF', 'line-width': 3 } });
     map.addLayer({ id: 'gk3-thua-vien2', type: 'line', source: 'thua', paint: { 'line-color': CAM, 'line-width': 2, 'line-dasharray': [2, 1] } });
     map.addLayer({ id: 'gk3-dv-dau', type: 'symbol', source: 'dv', filter: ['==', ['get', 'loai'], 'dau'], layout: { 'text-field': ['get', 't'], 'text-font': ['Noto Sans Bold'], 'text-size': 17, 'text-anchor': 'bottom', 'text-offset': [0, -0.6], 'text-allow-overlap': true, 'text-max-width': 14 }, paint: { 'text-color': '#0369A1', 'text-halo-color': '#fff', 'text-halo-width': 2.4 } });
@@ -275,12 +275,13 @@
     var c = B.c, dv = (B.vao && B.vao.duong.length > 1) ? B.vao.duong.slice() : [c, c];
     var hasRoute = lineLen(dv) > 8, b0 = hasRoute ? bearing(dv[0], dv[dv.length - 1]) : 0, last = hasRoute ? along(dv, 1).b : 0;
     var Lr = lineLen(dv), t1 = T >= 20 ? 3 : 2, t2 = hasRoute ? t1 + (T >= 20 ? Math.max(4, Math.min(9, Lr / 45)) : Math.max(3, Math.min(5, Lr / 60))) : t1, t3 = T - (T >= 20 ? 3 : 2.5);
-    var F = function (t) {
+    var dz = B.dz || 0; var F0 = function (t) {
       if (t < t1) { var u = ease(t / t1), s = hasRoute ? dv[0] : c; return { center: [s[0] + (c[0] - s[0]) * (1 - u) * 0.5, s[1] + (c[1] - s[1]) * (1 - u) * 0.5], zoom: 16.2 + u * 2.3, pitch: 30 + u * 30, bearing: lerpAng(0, b0, u) }; }
       if (t < t2) { var a = along(dv, ease((t - t1) / (t2 - t1))); return { center: a.p, zoom: (Lr > 250 ? 17.9 : 18.5) + (t - t1) / (t2 - t1) * (Lr > 250 ? 1.0 : 0.4), pitch: 62, bearing: lerpAng(b0, a.b, 0.5) }; }
       if (t < t3) { var e = ease((t - t2) / (t3 - t2)); return { center: c, zoom: 18.9 - 1.5 * e, pitch: 60 - 8 * e, bearing: last + 360 * e }; }
       var w = ease(Math.min(1, (t - t3) / (T >= 20 ? 2.5 : 2.2))); return { center: c, zoom: 17.4 - w * 1.1, pitch: 52 - w * 52, bearing: (last + 360) * (1 - w) };
     };
+    var F = function (t) { var v = F0(t); v.zoom += (t < t1 ? dz * ease(t / t1) : dz); return v; };
     F.tienDo = function (t) { if (t < t1 * 0.6) return -1; if (t < t1) return 0; if (t < t2) return ease((t - t1) / (t2 - t1)); return 1; };
     return F;
   }
@@ -310,7 +311,7 @@
 
 
   /** Ảnh thật dán thẳng lên khối thửa: ảnh 1 lên mặt tiền (cạnh nhìn ra đường vào), ảnh 2–4 lên các mặt còn lại; nhìn từ trên xuống thì ảnh 1 phủ mái. */
-  var CAO_KHOI = 9;
+  var CAO_KHOI = 9; function CAO_KHOI_B(B, dg) { B.caoKhoi = dg > 80 ? Math.min(30, 9 * dg / 80) : 9; }
   function matKhoi(B) { // các cạnh của thửa, mặt tiền trước
     var r = B.ring, n = r.length - 1, c = B.c, f = B.vao && B.vao.uoc ? B.vao.uoc[1] : null, E = [];
     for (var i = 0; i < n; i++) { var a = r[i], b = r[i + 1], L = dM(a, b); if (L < 1.5) continue; var m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], k = kx(m[1]);
@@ -344,16 +345,16 @@
     var nhan = function (im, q) { if (!im.__thu) return; var fs = 15 * pr; ctx.save(); ctx.font = '700 ' + fs + 'px system-ui,sans-serif'; var tw = ctx.measureText('Ảnh thử').width, x = Math.min(q[0][0], q[3][0]), y = Math.min(q[3][1], q[2][1]); ctx.fillStyle = 'rgba(243,112,33,.92)'; ctx.fillRect(x, y, tw + fs * 0.8, fs * 1.45); ctx.fillStyle = '#fff'; ctx.fillText('Ảnh thử', x + fs * 0.4, y + fs * 1.08); ctx.restore(); };
     var hop = function (q, im) { var xs = q.map(function (p) { return p[0] / pr; }), ys = q.map(function (p) { return p[1] / pr; }); if (rects) rects.push({ x: Math.min.apply(0, xs), y: Math.min.apply(0, ys), w: Math.max.apply(0, xs) - Math.min.apply(0, xs), h: Math.max.apply(0, ys) - Math.min.apply(0, ys), im: im }); };
     if (pitch < 22) { // nhìn từ trên: ảnh 1 phủ mái (cắt theo ranh)
-      var im = anh[0], R = B.ring.map(function (p) { return P(p, CAO_KHOI); }), xs = R.map(function (p) { return p[0]; }), ys = R.map(function (p) { return p[1]; }), x0 = Math.min.apply(0, xs), y0 = Math.min.apply(0, ys), w = Math.max.apply(0, xs) - x0, h = Math.max.apply(0, ys) - y0;
+      var im = anh[0], R = B.ring.map(function (p) { return P(p, (B.caoKhoi || CAO_KHOI)); }), xs = R.map(function (p) { return p[0]; }), ys = R.map(function (p) { return p[1]; }), x0 = Math.min.apply(0, xs), y0 = Math.min.apply(0, ys), w = Math.max.apply(0, xs) - x0, h = Math.max.apply(0, ys) - y0;
       if (w < 6 || h < 6) return; ctx.save(); ctx.beginPath(); R.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.clip(); var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, s = Math.max(w / iw, h / ih); ctx.globalAlpha = 0.95; ctx.drawImage(im, x0 + (w - iw * s) / 2, y0 + (h - ih * s) / 2, iw * s, ih * s); ctx.restore();
       ctx.save(); ctx.strokeStyle = CAM; ctx.lineWidth = 3 * pr; ctx.beginPath(); R.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.stroke(); ctx.restore();
       var q0 = [[x0, y0 + h], [x0 + w, y0 + h], [x0 + w, y0], [x0, y0]]; nhan(im, q0); hop(q0, im); return;
     }
     var ve = M.map(function (e, i) { return { e: e, im: anh[i % anh.length], i: i, vis: (e.nx * vx + e.ny * vy) < -0.08 }; }).filter(function (o) { return o.vis && o.i < anh.length; });
     ve.forEach(function (o) { var e = o.e, a = e.a, b = e.b; // hướng trái→phải khi nhìn vào mặt
-      var Q = [P(a, 0), P(b, 0), P(b, CAO_KHOI), P(a, CAO_KHOI)]; if (Q[1][0] < Q[0][0]) Q = [Q[1], Q[0], Q[3], Q[2]];
+      var Q = [P(a, 0), P(b, 0), P(b, B.caoKhoi || CAO_KHOI), P(a, B.caoKhoi || CAO_KHOI)]; if (Q[1][0] < Q[0][0]) Q = [Q[1], Q[0], Q[3], Q[2]];
       if (Math.abs(Q[1][0] - Q[0][0]) < 8 * pr) return;
-      dan4(ctx, o.im, Q, Math.max(0.4, Math.min(3, e.L / CAO_KHOI)));
+      dan4(ctx, o.im, Q, Math.max(0.4, Math.min(3, e.L / (B.caoKhoi || CAO_KHOI))));
       ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5 * pr; ctx.beginPath(); ctx.moveTo(Q[0][0], Q[0][1]); Q.forEach(function (p) { ctx.lineTo(p[0], p[1]); }); ctx.closePath(); ctx.stroke(); ctx.restore();
       nhan(o.im, Q); hop(Q, o.im); });
   }
@@ -583,7 +584,7 @@
       S.btn.d3 = ib('<span>3D</span>', 'Chuyển 2D / 3D', function (b) { var d3 = !b.classList.contains('on'); b.classList.toggle('on', d3); b.querySelector('span').textContent = d3 ? '3D' : '2D'; dung3(); map.easeTo({ pitch: d3 ? 58 : 0, bearing: d3 ? map.getBearing() : 0, duration: 700 }); ['gk3-nha', 'gk3-thua-3d'].forEach(function (id) { if (map.getLayer(id)) map.setPaintProperty(id, 'fill-extrusion-opacity', d3 ? (id === 'gk3-nha' ? 0.82 : 0.88) : 0); }); }, true);
       ib('<span>＋</span>', 'Phóng to (giữ thửa ở giữa)', function (b) { nhay(b); dung3(); map.easeTo(S.B ? { center: S.B.c, zoom: map.getZoom() + 1, duration: 350 } : { zoom: map.getZoom() + 1, duration: 350 }); });
       ib('<span>－</span>', 'Thu nhỏ (giữ thửa ở giữa)', function (b) { nhay(b); dung3(); map.easeTo(S.B ? { center: S.B.c, zoom: map.getZoom() - 1, duration: 350 } : { zoom: map.getZoom() - 1, duration: 350 }); });
-      ib('<span>⌖</span>', 'Về thửa', function (b) { nhay(b); if (S.B) map.flyTo({ center: S.B.c, zoom: 18.6, duration: 900 }); });
+      ib('<span>⌖</span>', 'Về thửa', function (b) { nhay(b); if (S.B) map.flyTo({ center: S.B.c, zoom: 18.6 + (S.B.dz || 0), duration: 900 }); });
       bangNen(map); chips(map);
       S.btn.duong = ib('<span>🛣</span>', 'Đường & tên đường (bật/tắt)', function (b) { var on = !b.classList.contains('on'); b.classList.toggle('on', on); map.getStyle().layers.forEach(function (l) { if (l.metadata && l.metadata.gk3 === 'duong') map.setLayoutProperty(l.id, 'visibility', on ? 'visible' : 'none'); }); }, true);
       S.btn.chon = ib('<span>🔍</span>', 'Chọn thửa khác', function (b) { S.chonThua = !S.chonThua; b.classList.toggle('on', S.chonThua); if (S.chonThua) { dung3(); say('Chạm vào thửa cần xem trên bản đồ', 2500); map.easeTo({ pitch: 0, zoom: Math.max(map.getZoom(), 17.5), duration: 600 }); } });
@@ -651,7 +652,7 @@
     var spinning = false, touring = false;
     function syncXoay() { if (S.btn) S.btn.xoay.classList.toggle('on', spinning || touring); }
     function dung3() { spinning = false; touring = false; syncXoay(); }
-    function spin() { touring = false; if (!S.B) return; spinning = true; syncXoay(); var m = S.map; if (S.btn && !S.btn.d3.classList.contains('on')) S.btn.d3.click(); m.easeTo({ center: S.B.c, zoom: 18.6, pitch: 58, duration: 700 }); var b = m.getBearing(); setTimeout(function st() { if (!spinning) return; b += 0.35; m.setBearing(b); requestAnimationFrame(st); }, 720); }
+    function spin() { touring = false; if (!S.B) return; spinning = true; syncXoay(); var m = S.map; if (S.btn && !S.btn.d3.classList.contains('on')) S.btn.d3.click(); m.easeTo({ center: S.B.c, zoom: 18.6 + (S.B.dz || 0), pitch: 58, duration: 700 }); var b = m.getBearing(); setTimeout(function st() { if (!spinning) return; b += 0.35; m.setBearing(b); requestAnimationFrame(st); }, 720); }
     function tour(plan) { spinning = false; touring = true; syncXoay(); var t0 = performance.now(); (function st() { if (!touring) { S.tienDo = 1; return; } var t = (performance.now() - t0) / 1000; if (t > 24) { touring = false; S.tienDo = 1; spin(); return; } S.tienDo = plan.tienDo ? plan.tienDo(t) : 1; S.map.jumpTo(plan(t)); requestAnimationFrame(st); })(); }
     function veCards() {
       cards.innerHTML = ''; var B = S.B;
