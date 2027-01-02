@@ -214,8 +214,8 @@
     var T = {}; return Promise.all(keys.map(function (kk) { var xy = kk.split(','); return tileAlpha(ma, +xy[0], +xy[1]).then(function (a) { T[kk] = a; }); })).then(function () {
       function al(p) { var w = wpx(p), tx = Math.floor(w[0] / 256), ty = Math.floor(w[1] / 256), a = T[tx + ',' + ty]; if (a === undefined) return -1; if (!a) return 0; return a[Math.floor(w[1] - ty * 256) * 256 + Math.floor(w[0] - tx * 256)]; }
       var ok = S.map(function (q) { if (al(q.p) > 100) return null; var d = [0, 0]; [1, -1].forEach(function (sd, j) { for (var t = STEP; t <= MAXD; t += STEP) { if (al(q.off(sd, t)) > 100) { d[j] = t; break; } } });
-        if (!d[0] || !d[1]) return null; var w = d[0] + d[1]; return w >= 1.2 && w <= 30 ? { w: w, p: q.p, u: q.u, den: q.den } : null; });
-      var hl = ok.filter(Boolean), res = { mau: S.length, hopLe: hl.length };
+        if (!d[0] || !d[1]) return null; var w = d[0] + d[1]; return w >= 1.2 && w <= 30 ? { w: w, p: q.p, u: q.u, den: q.den, a: q.off(1, d[0]), b: q.off(-1, d[1]) } : null; });
+      var hl = ok.filter(Boolean), res = { mau: S.length, hopLe: hl.length, ds: hl };
       var hem = hl.filter(function (q) { return q.den > 10 || v.matTien; });
       if (!v.matTien && hem.length >= 3 && hem.length >= S.length * 0.4) { var so = hem.slice().sort(function (x, y) { return x.w - y.w; }), m = so[so.length >= 4 ? 1 : 0]; res.nho = { w: Math.round(m.w * 10) / 10, p: m.p, u: m.u }; }
       var tr = hl.filter(function (q) { return q.den <= 20; }).map(function (q) { return q.w; }).sort(function (x, y) { return x - y; });
